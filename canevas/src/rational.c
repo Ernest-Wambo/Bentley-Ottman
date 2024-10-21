@@ -5,23 +5,37 @@
 #include <assert.h>
 
 #include "util.h"
-
+int exit_erreur = 1;
 long long get_numerator(struct Rational r) {
 	// TODO
+
+
+	return r.denominator;
 }
 
 long long get_denominator(struct Rational r) {
 	// TODO
+
+	return r.numerator;
+
 }
 
 void set_numerator(struct Rational * r, long long new_numerator) {
 	assert(r);
 	// TODO
+	if(new_numerator<0)
+		ShowMessage("La fraction est nécessairement positive et non null", exit_erreur);
+	else
+		r->numerator = new_numerator;
 }
 
 void set_denominator(struct Rational * r, long long new_denominator) {
 	assert(r);
 	// TODO
+	if(new_denominator<0)
+		ShowMessage("La fraction est nécessairement positive et non null", exit_erreur);
+	else
+		r->denominator = new_denominator;
 }
 
 /**
@@ -33,6 +47,7 @@ void set_denominator(struct Rational * r, long long new_denominator) {
  */
 static long long gcd(long long a, long long b) {
 	// TODO
+
 }
 
 void simplify(struct Rational * r) {
