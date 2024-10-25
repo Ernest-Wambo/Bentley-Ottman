@@ -5,15 +5,17 @@
 #include <assert.h>
 
 #include "util.h"
+#include<stdbool.h>
+
 int exit_erreur = 1;
 long long get_numerator(struct Rational r) {
 	// TODO
-	return r.denominator;
+	return r.numerator;
 }
 
 long long get_denominator(struct Rational r) {
 	// TODO
-	return r.numerator;
+	return r.denominator;
 
 }
 
@@ -75,7 +77,7 @@ void simplify(struct Rational * r) {
 
 int gt(struct Rational a, struct Rational b) {
 	// TODO
-	if((a.numerator * b.denominator) - (a.denominator * b.numerator) > 0 ){
+	if((a.numerator * b.denominator) > (a.denominator * b.numerator) ){
 		return 1;
 	}
 	return 0;
@@ -83,7 +85,7 @@ int gt(struct Rational a, struct Rational b) {
 
 int lt(struct Rational a, struct Rational b) {
 	// TODO
-	if((a.numerator * b.denominator) - (a.denominator * b.numerator) > 0 ){
+	if((a.numerator * b.denominator) < (a.denominator * b.numerator) > 0 ){
 		return 0;
 	}
 	return 1;
@@ -91,48 +93,144 @@ int lt(struct Rational a, struct Rational b) {
 
 int gte(struct Rational a, struct Rational b) {
 	// TODO
+	simplify(&a);
+	simplify(&b);
+	// equals
+	const bool equal = ((a.numerator == b.denominator) && (a.denominator == b.denominator));
+	// test d'égalité ou sup de fxn
+	if ( gt(a,b) == 1 || equal) {
+		return 1;
+	}
+	return 0;
 }
 
 int lte(struct Rational a, struct Rational b) {
 	// TODO
+	simplify(&a);
+	simplify(&b);
+	// equals
+	const bool equal = ((a.numerator == b.denominator) && (a.denominator == b.denominator));
+	// test d'égalité ou sup de fxn
+	if ( lt(a,b) == 1 || equal) {
+		return 1;
+	}
+	return 0;
 }
 
 int eq(struct Rational a, struct Rational b) {
 	// TODO
+
+	if ((a.numerator * b.denominator) == (a.denominator * b.numerator))
+		return 1;
+	return 0;
+
 }
 
 int neq(struct Rational a, struct Rational b) {
 	// TODO
+
+	if((a.numerator * b.denominator) == (a.denominator * b.numerator)) {
+		return 0;
+	}
+	return 1;
 }
 
 // Pensez à simplifier le résultat.
 struct Rational radd(struct Rational a, struct Rational b) {
 	// TODO
+	struct Rational Sum;
+
+	long long part_1 = a.numerator * b.denominator;
+	long long part_2 = b.numerator * a.denominator;
+	long long sumNum = part_1 + part_2;
+
+	long long deNum = a.denominator * b.denominator;
+
+	// construire la nouvelle somme appartir des deux sumNum et deNum
+
+	set_numerator(&Sum,sumNum);
+	set_denominator(&Sum,deNum);
+
+	// simplifies la soln obtenu aprés la somme des partie
+	simplify(&Sum);
+
+	return Sum;
+
+
 }
 
 // Pensez à simplifier le résultat.
 struct Rational rsub(struct Rational a, struct Rational b) {
 	// TODO
+	struct Rational Sub;
+
+	long long part_1 = a.numerator * b.denominator;
+	long long part_2 = b.numerator * a.denominator;
+	long long sumNum = part_1 - part_2;
+
+	long long deNum = a.denominator * b.denominator;
+
+
+
+	set_numerator(&Sub,sumNum);
+	set_denominator(&Sub,deNum);
+
+	return Sub;
+
 }
 
 // Pensez à simplifier le résultat.
 struct Rational rmul(struct Rational a, struct Rational b) {
 	// TODO
+	struct Rational Prod;
+
+	long long numMul = a.numerator * b.numerator;
+	long long denumMul = b.denominator * a.denominator;
+
+
+	set_numerator(&Prod,numMul);
+	set_denominator(&Prod,denumMul);
+
+	return Prod;
 }
 
 // Pensez à simplifier le résultat.
 struct Rational rdiv(struct Rational a, struct Rational b) {
 	// TODO
+
+	struct Rational Div;
+
+	if(b.numerator == 0) {
+		ShowMessage("Division impossible par 0", exit_erreur);
+	}
+	else {
+		struct Rational inter;
+		inter.numerator = b.denominator;
+		inter.denominator = b.numerator;
+
+		Div = rmul(a,inter);
+	}
+
+	return Div;
 }
 
 struct Rational rmax(struct Rational a, struct Rational b) {
 	// TODO
+	if(gt(a,b) == 1) {
+		return a;
+	}
+	return b;
 }
 
 struct Rational rmin(struct Rational a, struct Rational b) {
 	// TODO
+	if(lt(a,b) == 1) {
+		return a;
+	}
+	return b;
 }
 
 void print_rational(struct Rational r) {
 	// TODO
+	printf("%lld / %lld", r.numerator, r.denominator);
 }
