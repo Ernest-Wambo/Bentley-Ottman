@@ -76,7 +76,7 @@ void simplify(struct Rational * r) {
 int gt(struct Rational a, struct Rational b) {
 	// TODO
 	if((a.numerator * b.denominator) - (a.denominator * b.numerator) > 0 ){
-	return 1;
+		return 1;
 	}
 	return 0;
 }
