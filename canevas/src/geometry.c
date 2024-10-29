@@ -10,6 +10,9 @@ int exit_erreur = 1;
 struct Point * new_point(struct Rational x, struct Rational y) {
 	// TODO
 	struct Point * p = malloc(sizeof(struct Point));
+	if(p == NULL) {
+		ShowMessage("L'allocation de la memoire à échoue pour la creation d'un nouveau point", exit_erreur);
+	}
 	p->x = x;
 	p->y = y;
 	return p;
@@ -56,6 +59,9 @@ void print_point(const void * p) {
 struct Segment * new_segment(struct Point * endpoint1, struct Point * endpoint2) {
 	// TODO
 	struct Segment * s = malloc(sizeof(struct Segment));
+	if(s == NULL) {
+		ShowMessage("L'allocation de la memoire pour le nouveau segment à échouer", exit_erreur);
+	}
 	s->endpoint1 = endpoint1;
 	s->endpoint2 = endpoint2;
 	return s;
@@ -64,6 +70,8 @@ struct Segment * new_segment(struct Point * endpoint1, struct Point * endpoint2)
 void free_segment(void * s) {
 	assert(s);
 	// TODO
+	free(((struct Segment *)s)->endpoint1);
+	free(((struct Segment *)s)->endpoint2);
 	free(s);
 }
 

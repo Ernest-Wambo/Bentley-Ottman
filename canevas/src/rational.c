@@ -232,5 +232,5 @@ struct Rational rmin(struct Rational a, struct Rational b) {
 
 void print_rational(struct Rational r) {
 	// TODO
-	printf("%lld / %lld", r.numerator, r.denominator);
+	printf("%lld/%lld", r.numerator, r.denominator);
 }
