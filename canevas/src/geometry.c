@@ -15,6 +15,7 @@ struct Point * new_point(struct Rational x, struct Rational y) {
 	}
 	p->x = x;
 	p->y = y;
+
 	return p;
 }
 
@@ -64,6 +65,7 @@ struct Segment * new_segment(struct Point * endpoint1, struct Point * endpoint2)
 	}
 	s->endpoint1 = endpoint1;
 	s->endpoint2 = endpoint2;
+
 	return s;
 }
 
@@ -118,11 +120,24 @@ int point_precedes(const void * p1, const void * p2) {
 	assert(p1);
 	assert(p2);
 	// TODO
-	struct point * p1m = (struct point *)p1;
-	struct point * p2m = (struct point *)p2;
+	struct Point * p1p = (struct Point *)p1;
 
+	struct Point * p2p = (struct Point *)p2;
 
-	return NULL;
+/*	p1p->x = get_x(p1);
+	p1p->y = get_y(p1);
+
+	p2p->x = get_x(p2);
+	p2p->y = get_y(p2);
+
+	*/
+
+	if(lt(p1p->x, p2p->x) == 1) return 1;
+
+	if(eq(p1p->x, p2p->x) == 1 && gt(p1p->y, p2p->y) == 1) return 1;
+
+	return 0;
+
 }
 
 int segment_precedes(const struct Segment * s1, const struct Segment * s2, struct Rational x0) {
@@ -134,6 +149,7 @@ int segment_precedes(const struct Segment * s1, const struct Segment * s2, struc
 		   lte(x0, rmax(get_x(get_endpoint1(s2)), get_x(get_endpoint2(s2)))));
 
 	// TODO
+
 }
 
 /**
@@ -234,4 +250,11 @@ struct Point * get_intersection_point(const struct Segment * s1, const struct Se
 	assert(s2);
 
 	// TODO
+	int aux = do_intersect(s1, s2);
+	if (aux == 0) return NULL;
+	if (aux == 2)
+		ShowMessage("violation de l'hypothèse de notre algorithme : pas plus qu'un événement sur un seul point.", exit_erreur);
+	if (aux == 1)
+		return NULL;
+
 }
