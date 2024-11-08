@@ -6,76 +6,123 @@
 
 #include "rational.h"
 #include "util.h"
-
+int exit_erreur = 1;
 struct Point * new_point(struct Rational x, struct Rational y) {
 	// TODO
+	struct Point * p = malloc(sizeof(struct Point));
+	if(p == NULL) {
+		ShowMessage("L'allocation de la memoire à échoue pour la creation d'un nouveau point", exit_erreur);
+	}
+	p->x = x;
+	p->y = y;
+	return p;
 }
 
 struct Rational get_x(const struct Point * p) {
 	assert(p);
 	// TODO
+	return p->x;
 }
 
 struct Rational get_y(const struct Point * p) {
 	assert(p);
 	// TODO
+	return p->y;
 }
 
 void set_x(struct Point * p, struct Rational new_x) {
 	assert(p);
 	// TODO
+	p->x = new_x;
 }
 
 void set_y(struct Point * p, struct Rational new_y) {
 	assert(p);
 	// TODO
+	p->y = new_y;
 }
 
 void print_point(const void * p) {
 	assert(p);
 	// TODO
+	struct Point * pt = (struct Point *)p;
+
+	print_rational(pt->x);
+	printf(", ");
+
+	print_rational(pt->y);
+	printf("\n \n");
+
+
 }
 
 struct Segment * new_segment(struct Point * endpoint1, struct Point * endpoint2) {
 	// TODO
+	struct Segment * s = malloc(sizeof(struct Segment));
+	if(s == NULL) {
+		ShowMessage("L'allocation de la memoire pour le nouveau segment à échouer", exit_erreur);
+	}
+	s->endpoint1 = endpoint1;
+	s->endpoint2 = endpoint2;
+	return s;
 }
 
 void free_segment(void * s) {
 	assert(s);
 	// TODO
+	free(((struct Segment *)s)->endpoint1);
+	free(((struct Segment *)s)->endpoint2);
+	free(s);
 }
 
 struct Point * get_endpoint1(const struct Segment * s) {
 	assert(s);
 	// TODO
+	return s->endpoint1;
 }
 
 struct Point * get_endpoint2(const struct Segment * s) {
 	assert(s);
 	// TODO
+	return s->endpoint2;
 }
 
 void set_endpoint1(struct Segment * s, struct Point * new_endpoint) {
 	assert(s);
 	assert(new_endpoint);
 	// TODO
+	s->endpoint1 = new_endpoint;
 }
 
 void set_endpoint2(struct Segment * s, struct Point * new_endpoint) {
 	assert(s);
 	assert(new_endpoint);
 	// TODO
+	s->endpoint2 = new_endpoint;
 }
 
 void print_segment(const void * s) {
 	assert(s);
 	// TODO
+	struct Segment * seg = (struct Segment *)s;
+
+	printf("{");
+	print_point(seg->endpoint1);
+	printf(",");
+	print_point(seg->endpoint2);
+	printf("}\n");
+
 }
 
 int point_precedes(const void * p1, const void * p2) {
 	assert(p1);
 	assert(p2);
 	// TODO
+	struct point * p1m = (struct point *)p1;
+	struct point * p2m = (struct point *)p2;
+
+
+	return NULL;
 }
 
 int segment_precedes(const struct Segment * s1, const struct Segment * s2, struct Rational x0) {
