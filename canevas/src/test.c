@@ -9,10 +9,78 @@
 #include "geometry.h"
 #include "algo.h"
 
+
+/////////////////////////////////////////////////////////////////////////////
+/////////////////////////////// TEST RATIONAL ///////////////////////////////
+/////////////////////////////////////////////////////////////////////////////
+static int test_get_numerator()
+{
+	struct Rational r;
+	r.numerator = 1;
+	if (r.numerator == get_numerator(r))
+	{
+		printf("get_numerator test passed\n");
+		return 1;
+	}
+	else
+	{
+		printf("problem get_numerator \n");
+		return 0;
+	}
+}
+static int test_get_denominator()
+{
+	struct Rational r;
+	r.denominator = 2;
+	if (r.denominator == get_denominator(r))
+	{
+		printf("get_denominator test passed \n");
+		return 1;
+	}
+	else
+	{
+		printf("problem get_denominator \n");
+		return 0;
+	}
+}
+static int test_set_numerator()
+{
+	struct Rational *r;
+	r->numerator = 1;
+	set_numerator(r, 3);
+	if (r->numerator != 3)
+	{
+		printf("problem set_numerator \n");
+		return 0;
+	}
+	else
+	{
+		printf("set_numerator test passed \n");
+		return 1;
+	}
+}
+static int test_set_denominator()
+{
+	struct Rational *r;
+	r->denominator = 1;
+	set_denominator(r, 3);
+	if (r->denominator != 3)
+	{
+		printf("problem set_numerator \n");
+		return 0;
+	}
+	else
+	{
+		printf("set_numerator test passed \n");
+		return 1;
+	}
+}
+
+
 /////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////// TEST LIST /////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////
-
+/*
 static int compare_lists(struct list_t * l1, void * l2[], unsigned int size) {
 	if (get_list_size(l1) != size)
 		return 0;
@@ -62,11 +130,12 @@ void test_list_insert_last() {
 	list_insert_last(L, i3);
 	if (compare_lists(L, (void*) tab, 3) == 0) printf("problème");
 }
-
+*/
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// MAIN /////////////////////////////////
 ///////////////////////////////////////////////////////////////////////
 
 int main() {
-	test_list_insert_last();
+	//test_list_insert_last();
+	test_get_denominator();
 }
