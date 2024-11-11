@@ -79,51 +79,62 @@ struct list_t * new_list() {
 int list_is_empty(const struct list_t * L) {
 	assert(L);
 	// TODO
+	return L->size == 0;
 }
 
 unsigned int get_list_size(const struct list_t * L) {
 	assert(L);
 	// TODO
+	return L->size;
 }
 
 struct list_node_t * get_list_head(const struct list_t * L) {
 	assert(L);
 	// TODO
+	return L->head;
 }
 
 struct list_node_t * get_list_tail(const struct list_t * L) {
 	assert(L);
 	// TODO
+	return L->tail;
 }
 
 void increase_list_size(struct list_t * L) {
 	assert(L);
 	// TODO
+	L->size+=1;
 }
 
 void decrease_list_size(struct list_t * L) {
 	assert(L);
 	// TODO
+	if(L->size>0)
+		L->size-=1;
 }
 
 void set_list_size(struct list_t * L, unsigned int new_size) {
 	assert(L);
 	// TODO
+	L->size = new_size;
 }
 
 void set_list_head(struct list_t * L, struct list_node_t * new_head) {
 	assert(L);
 	// TODO
+	L->head = new_head;
 }
 
 void set_list_tail(struct list_t * L, struct list_node_t * new_tail) {
 	assert(L);
 	// TODO
+	L->tail = new_tail;
 }
 
 void delete_list(struct list_t * L, void (*freeData)(void *)) {
 	assert(L);
 	// TODO
+
 }
 
 void view_list(const struct list_t * L, void (*viewData)(const void *)) {
