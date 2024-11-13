@@ -134,17 +134,35 @@ void set_list_tail(struct list_t * L, struct list_node_t * new_tail) {
 void delete_list(struct list_t * L, void (*freeData)(void *)) {
 	assert(L);
 	// TODO
+		struct list_node_t * current = L->head;
 
+	while(current !=NULL){
+		struct list_node_t * next = current ->successor;
+		if(freeData != NULL) {
+			freeData(current->data);
+		}
+		free(current);
+		current = next;
+	}
 }
 
 void view_list(const struct list_t * L, void (*viewData)(const void *)) {
 	assert(L);
 	// TODO
+	struct list_node_t * current = L->head;
+
+	while(current !=NULL){
+		if(viewData != NULL) {
+			viewData(current->data);
+		}
+		current = current->successor;
+	}
 }
 
 void list_insert_first(struct list_t * L, void * data) {
 	assert(L);
 	// TODO
+
 }
 
 void list_insert_last(struct list_t * L, void * data) {
