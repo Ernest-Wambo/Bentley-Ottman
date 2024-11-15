@@ -22,9 +22,6 @@ long long get_denominator(struct Rational r) {
 void set_numerator(struct Rational * r, long long new_numerator) {
 	assert(r);
 	// TODO
-	if(new_numerator<0)
-		ShowMessage("Le numerateur doit être positif et numérique", exit_erreur);
-	else
 		r->numerator = new_numerator;
 }
 
@@ -96,7 +93,7 @@ int gte(struct Rational a, struct Rational b) {
 	simplify(&a);
 	simplify(&b);
 	// equals
-	const bool equal = ((a.numerator == b.denominator) && (a.denominator == b.denominator));
+	const bool equal = ((a.numerator == b.numerator) && (a.denominator == b.denominator));
 	// test d'égalité ou sup de fxn
 	if ( gt(a,b) == 1 || equal) {
 		return 1;
@@ -109,7 +106,7 @@ int lte(struct Rational a, struct Rational b) {
 	simplify(&a);
 	simplify(&b);
 	// equals
-	const bool equal = ((a.numerator == b.denominator) && (a.denominator == b.denominator));
+	const bool equal = ((a.numerator == b.numerator) && (a.denominator == b.denominator));
 	// test d'égalité ou sup de fxn
 	if ( lt(a,b) == 1 || equal) {
 		return 1;

@@ -144,12 +144,13 @@ void delete_list(struct list_t * L, void (*freeData)(void *)) {
 		free(current);
 		current = next;
 	}
+	L->size = 0;
 }
 
 void view_list(const struct list_t * L, void (*viewData)(const void *)) {
 	assert(L);
 	// TODO
-	struct list_node_t * current = L->head;
+	const struct list_node_t * current = L->head;
 
 	while(current !=NULL){
 		if(viewData != NULL) {
@@ -162,6 +163,16 @@ void view_list(const struct list_t * L, void (*viewData)(const void *)) {
 void list_insert_first(struct list_t * L, void * data) {
 	assert(L);
 	// TODO
+	struct  list_node_t * aux = malloc(sizeof(struct  list_node_t));
+	if(!aux) {
+		ShowMessage("fuite de memoire pour insertion", exit_erreur);
+	}
+	aux = new_list();
+	aux->data = data;
+	aux->successor = L->head;
+	L->head = aux;
+
+
 
 }
 
