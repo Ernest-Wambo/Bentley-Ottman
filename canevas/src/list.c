@@ -163,55 +163,154 @@ void view_list(const struct list_t * L, void (*viewData)(const void *)) {
 void list_insert_first(struct list_t * L, void * data) {
 	assert(L);
 	// TODO
-	struct  list_node_t * aux = malloc(sizeof(struct  list_node_t));
+	struct  list_node_t * aux = malloc(sizeof(struct list_node_t));
 	if(!aux) {
-		ShowMessage("fuite de memoire pour insertion", exit_erreur);
+		ShowMessage("fuite de memoire pour insertion au deb", exit_erreur);
 	}
-	aux = new_list();
+
 	aux->data = data;
 	aux->successor = L->head;
 	L->head = aux;
-
-
+	increase_list_size(L);
 
 }
 
 void list_insert_last(struct list_t * L, void * data) {
 	assert(L);
 	// TODO
+	struct list_node_t * aux = malloc(sizeof(struct list_node_t));
+	if(!aux) {
+		ShowMessage("fuite de memoire pour insertioin en fin", exit_erreur);
+	}
+
+	aux->data = data;
+	aux->successor = NULL;
+
+	if(L->head == NULL) {
+		L->head = aux;
+	}
+	struct list_node_t * aux2 = L->head;
+	while(aux2->successor != NULL){
+		aux2 = aux2->successor;
+	}
+	aux2->successor = aux;
+	increase_list_size(L);
+
 }
 
 void list_insert_after(struct list_t * L, void * data, struct list_node_t * node) {
 	assert(L);
 	assert(node);
 	// TODO
+	struct list_node_t * aux;
+	if(!node->successor) {
+		list_insert_last(L, data);
+	}
+	else if(!node->predecessor) {
+		list_insert_first(L, data);				///To be check later
+	}
+	else {
+		aux->successor = node->successor;
+		node->successor = aux;
+		aux->predecessor = node;
+		increase_list_size(L);
+
+	}
+
 }
 
 void * list_remove_first(struct list_t * L) {
 	assert(L);
 	assert(get_list_head(L) && get_list_tail(L));
 	// TODO
+	if(!L->head->successor) {
+		const struct list_t * aux = L->head->data;
+		free(L);
+		decrease_list_size(L);
+		return aux->head->data;
+
+	}
+	else {
+		struct list_node_t * auxData = L->head->data;
+		struct list_node_t * auxNoeud = L->head;
+		auxNoeud = auxNoeud->successor;
+		//L->head = L->head->successor;
+		free(L->head);
+		L->head = auxNoeud;
+		decrease_list_size(L);
+
+		return auxData;
+	}
+
 }
 
 void * list_remove_last(struct list_t * L) {
 	assert(L);
 	assert(get_list_head(L) && get_list_tail(L));
 	// TODO
+	if(!L->tail->predecessor) {
+		const struct list_t * aux = L->head->data;
+		free(L);
+		return aux->head->data;
+	}
+	else {
+		struct list_node_t * auxData = L->tail->data;
+		const struct list_node_t * auxNoeud = L->tail->predecessor;
+
+		//L->head = L->head->successor;
+		free(auxNoeud->successor);
+		decrease_list_size(L);
+
+		return auxData;
+	}
 }
 
 void * list_remove_node(struct list_t * L, struct list_node_t * node) {
 	assert(L);
 	assert(get_list_head(L) && get_list_tail(L));
 	// TODO
+	struct list_node_t * donne;
+
+	if(!node->predecessor) {
+		donne = list_remove_first(L);
+	}
+	else if(!node->successor) {
+		donne =	list_remove_last(L);
+	}
+	else {
+		donne = node->data;
+		struct list_node_t * before = node->predecessor;
+		struct list_node_t * after = node->successor;
+		free(node);
+		before->successor = after;
+		after->predecessor = before;
+		decrease_list_size(L);
+	}
+	return donne;
 }
 
 struct list_node_t * list_find_node(struct list_t * L, void * data) {
 	assert(L);
 	// TODO
+	struct list_t * aux = L;
+	while(aux->head != NULL) {
+		if(aux->head->data == data) {
+			return data;
+		}
+		else {
+			aux->head = aux->head->successor;
+		}
+	}
+	return NULL;
 }
 
 void list_swap_nodes_data(struct list_node_t * node1, struct list_node_t * node2) {
 	assert(node1);
 	assert(node2);
 	// TODO
+
+	void *aux = node1->data;
+	node1->data = node2->data;
+	node2->data = aux;
+
 }
