@@ -43,8 +43,11 @@ void set_denominator(struct Rational * r, long long new_denominator) {
  */
 static long long gcd(long long a, long long b) {
 	// TODO
-
-	if (a == 0)
+	if (a<0)
+          a=a*-1;
+	if (b<0)
+          b=b*-1;
+    if (a == 0)
 		return b;
 	if (b == 0)
 		return a;
@@ -82,7 +85,7 @@ int gt(struct Rational a, struct Rational b) {
 
 int lt(struct Rational a, struct Rational b) {
 	// TODO
-	if((a.numerator * b.denominator) < (a.denominator * b.numerator) > 0 ){
+	if((a.numerator * b.denominator) < (a.denominator * b.numerator)){
 		return 0;
 	}
 	return 1;
