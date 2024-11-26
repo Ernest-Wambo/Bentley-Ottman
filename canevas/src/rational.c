@@ -45,8 +45,6 @@ static long long gcd(long long a, long long b) {
 	// TODO
 	if (a<0)
           a=a*-1;
-	if (b<0)
-          b=b*-1;
     if (a == 0)
 		return b;
 	if (b == 0)
