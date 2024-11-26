@@ -558,45 +558,45 @@ int test_rdiv(){
    r3=rdiv(r1,r2);
   if(r3.numerator!=5||r3.denominator!=3){
     problem=1;
-    printf("problem rdiv with positives relative with the biggest one on the left\n");
+    printf("problem rdiv with positives rational with the biggest one on the left\n");
     }
   r3=rdiv(r2,r1);
   if(r3.numerator!=3||r3.denominator!=5){
     problem=1;
-    printf("problem rdiv with positives relative with the biggest one on the right\n");
+    printf("problem rdiv with positives rational with the biggest one on the right\n");
     }
   set_numerator(&r1,-10);
   r3=rdiv(r1,r2);
   if(r3.numerator!=-5||r3.denominator!=3){
     problem=1;
-    printf("problem rdiv with negative relative on the left\n");
+    printf("problem rdiv with negative rational on the left\n");
     }
   r3=rdiv(r2,r1);
   if(r3.numerator!=-3||r3.denominator!=5){
     problem=1;
-    printf("problem rdiv with negative relative on the right\n");
+    printf("problem rdiv with negative rational on the right\n");
     }
   set_numerator(&r2,-4);
   r3=rdiv(r1,r2);
   if(r3.numerator!=5||r3.denominator!=3){
     problem=1;
-    printf("problem rdiv with double negative relative with the biggest on the right\n");
+    printf("problem rdiv with double negative rational with the biggest on the right\n");
     }
   r3=rdiv(r2,r1);
   if(r3.numerator!=3||r3.denominator!=5){
     problem=1;
-    printf("problem rdiv with double negative relative with the biggest on the left\n");
+    printf("problem rdiv with double negative rational with the biggest on the left\n");
     }
   r3=rdiv(r1,r1);
   if(r3.numerator!=1||r3.denominator!=1){
     problem=1;
-    printf("problem rdiv with equals negative relative\n");
+    printf("problem rdiv with equals negative rational\n");
     }
   r3=rdiv(r1,r1);
   set_numerator(&r1,10);
   if(r3.numerator!=1||r3.denominator!=1){
     problem=1;
-    printf("problem rdiv with equals relative\n");
+    printf("problem rdiv with equals rational\n");
     }
   if(problem==1)
     printf("rdiv test failed\n");
@@ -659,45 +659,45 @@ int test_rmin(){
   r3=rmin(r1,r2);
   if(r3.numerator!=r2.numerator ||r3.denominator!=r2.denominator){
     problem=1;
-    printf("problem rmin with double positive relative with the smallest on the right\n");
+    printf("problem rmin with double positive rational with the smallest on the right\n");
   }
   r3=rmin(r2,r1);
   if(r3.numerator!=r2.numerator ||r3.denominator!=r2.denominator){
     problem=1;
-    printf("problem rmin with double positive relative with the smallest on the left\n");
+    printf("problem rmin with double positive rational with the smallest on the left\n");
   }
   set_numerator(&r1,-10);
   r3=rmin(r1,r2);
   if(r3.numerator!=r1.numerator ||r3.denominator!=r1.denominator){
     problem=1;
-    printf("problem rmin with negative relative on the left\n");
+    printf("problem rmin with negative rational on the left\n");
   }
   r3=rmin(r2,r1);
   if(r3.numerator!=r1.numerator ||r3.denominator!=r1.denominator){
     problem=1;
-    printf("problem rmin with negative relative on the right\n");
+    printf("problem rmin with negative rational on the right\n");
   }
   set_numerator(&r2,-8);
   r3=rmin(r1,r2);
   if(r3.numerator!=r1.numerator ||r3.denominator!=r1.denominator){
     problem=1;
-    printf("problem rmin with double negative relative with smallest on the left\n");
+    printf("problem rmin with double negative rational with smallest on the left\n");
   }
   r3=rmin(r2,r1);
   if(r3.numerator!=r1.numerator ||r3.denominator!=r1.denominator){
     problem=1;
-    printf("problem rmin with double negative relative with smallest on the right\n");
+    printf("problem rmin with double negative rational with smallest on the right\n");
   }
-  r3=rmin(r1,r1);
-  if(r3.numerator!=r1.numerator ||r3.denominator!=r1.denominator){
+  r3=rmin(r2,r2);
+  if(r3.numerator!=r2.numerator ||r3.denominator!=r2.denominator){
     problem=1;
-    printf("problem rmin with equals negative relative\n");
+    printf("problem rmin with equals negative rational\n");
   }
   set_numerator(&r2,8);
   r3=rmin(r2,r2);
   if(r3.numerator!=r2.numerator ||r3.denominator!=r2.denominator){
     problem=1;
-    printf("problem rmin with equals positive relative\n");
+    printf("problem rmin with equals positive rational\n");
   }
   if(problem==1)
     printf("test rmin failed\n");
@@ -705,6 +705,89 @@ int test_rmin(){
     printf("test rmin passed\n");
   return 0;
   }
+
+int test_rmax(){
+  int problem=0;
+  struct Rational r1,r2,r3;
+  set_numerator(&r1,10);
+  set_numerator(&r2,8);
+  set_denominator(&r1,3);
+  set_denominator(&r2,4);
+  r3=rmax(r1,r2);
+  if(r3.numerator!=r1.numerator ||r3.denominator!=r1.denominator){
+    problem=1;
+    printf("problem rmax with double positive rational with the biggest on the left\n");
+  }
+  r3=rmax(r2,r1);
+  if(r3.numerator!=r1.numerator ||r3.denominator!=r1.denominator){
+    problem=1;
+    printf("problem rmax with double positive rational with the biggest on the right\n");
+  }
+  set_numerator(&r1,-10);
+  r3=rmax(r1,r2);
+  if(r3.numerator!=r2.numerator ||r3.denominator!=r2.denominator){
+    problem=1;
+    printf("problem rmax with negative rational on the left\n");
+  }
+  r3=rmax(r2,r1);
+  if(r3.numerator!=r2.numerator ||r3.denominator!=r2.denominator){
+    problem=1;
+    printf("problem rmax with negative rational on the right\n");
+  }
+  set_numerator(&r2,-8);
+  r3=rmax(r1,r2);
+  if(r3.numerator!=r2.numerator ||r3.denominator!=r2.denominator){
+    problem=1;
+    printf("problem rmax with double negative rational with biggest on the right\n");
+  }
+  r3=rmax(r2,r1);
+  if(r3.numerator!=r2.numerator ||r3.denominator!=r2.denominator){
+    problem=1;
+    printf("problem rmax with double negative rational with biggest on the left\n");
+  }
+  r3=rmax(r1,r1);
+  if(r3.numerator!=r1.numerator ||r3.denominator!=r1.denominator){
+    problem=1;
+    printf("problem rmax with equals negative rational\n");
+  }
+  set_numerator(&r2,8);
+  r3=rmax(r2,r2);
+  if(r3.numerator!=r2.numerator ||r3.denominator!=r2.denominator){
+    problem=1;
+    printf("problem rmax with equals positive rational\n");
+  }
+  if(problem==1)
+    printf("test rmax failed\n");
+  else
+    printf("test rmax passed\n");
+  return 0;
+  }
+
+int test_rational(){
+  test_get_denominator();
+  test_set_denominator();
+  test_get_numerator();
+  test_set_numerator();
+  test_simplify();
+  test_gt();
+  test_lt();
+  test_gte();
+  test_lte();
+  test_eq();
+  test_neq();
+  test_radd();
+  test_rsub();
+  test_rmul();
+  test_rdiv();
+  test_rmin();
+  test_rmax();
+  struct Rational r;
+  set_numerator(&r,1);
+  set_denominator(&r,2);
+  print_rational(r);
+  printf("\n");
+  return 0;
+}
 
 
 ////////////////////////////////////////////////////////////////////////////
@@ -767,20 +850,5 @@ void test_list_insert_last() {
 
 int main(int argc, char*argv[]) {
 	//test_list_insert_last();
-	test_get_denominator();
-    test_set_denominator();
-    test_get_numerator();
-    test_set_numerator();
-   	test_simplify();
-    test_gt();
-    test_lt();
-    test_gte();
-    test_lte();
-    test_eq();
-    test_neq();
-    test_radd();
-    test_rsub();
-    test_rmul();
-    test_rdiv();
-    test_rmin();
+	test_rational();
 }
