@@ -230,16 +230,317 @@ int test_lt(){
 	else
 		printf("lt test failed\n");
 	return 0;
-
-
-
-
-
-
-    // faire avec les deux égaux
 }
 
-//int test_gte(){
+int test_gte(){
+  	int problem=0;
+	struct Rational r1;
+	set_numerator(&r1,10);
+	set_denominator(&r1,1);
+	struct Rational r2;
+	set_numerator(&r2,10);
+	set_denominator(&r2,2);
+    if (gte(r1,r2)==0){
+      problem=1;
+      printf("problem gte with bigger rational on the left\n");
+    }
+    if (gte(r2,r1)==1){
+      problem=1;
+      printf("problem gte with bigger rational on the right\n");
+    }
+	set_numerator(&r2,-10);
+	set_denominator(&r2,1);
+    if (gte(r1,r2)==0){
+      problem=1;
+      printf("problem gte with negative rational on the right\n");
+    }
+	if (gte(r2,r1)==1){
+		problem=1;
+		printf("problem gte with negative rational on the left\n");
+	}
+	set_numerator(&r1,-10);
+	set_denominator(&r1,2);
+    if (gte(r1,r2) == 0){
+      problem=1;
+      printf("problem gte with double negative rational with the bigger on the left\n");
+      }
+	if (gte(r2,r1) == 1){
+		problem=1;
+		printf("problem gte with double negative rational with the bigger on the right\n");
+	}
+    set_numerator(&r2,-10);
+	set_denominator(&r2,2);
+    if (gte(r1,r2)==0){
+      problem=1;
+      printf("problem gte with equals double negative rational\n");
+    }
+    set_numerator(&r2,10);
+	set_numerator(&r1,10);
+  	if (gte(r1,r2)==0){
+  		problem=1;
+  		printf("problem gte with equals rational\n");
+  	}
+	if (problem==0)
+		printf("gte test passed\n");
+	else
+		printf("gte test failed\n");
+	return 0;
+}
+int test_lte(){
+	int problem=0;
+	struct Rational r1;
+	set_numerator(&r1,10);
+	set_denominator(&r1,1);
+	struct Rational r2;
+	set_numerator(&r2,10);
+	set_denominator(&r2,2);
+	if (lte(r1,r2)==0){
+		problem=1;
+		printf("problem lte with bigger rational on the left\n");
+	}
+	if (lte(r2,r1)==1){
+		problem=1;
+		printf("problem lte with bigger rational on the right\n");
+	}
+	set_numerator(&r2,-10);
+	set_denominator(&r2,1);
+	if (lte(r1,r2)==0){
+		problem=1;
+		printf("problem lte with negative rational on the right\n");
+	}
+	if (lte(r2,r1)==1){
+		problem=1;
+		printf("problem lte with negative rational on the left\n");
+	}
+	set_numerator(&r1,-10);
+	set_denominator(&r1,2);
+	if (lte(r1,r2) == 0){
+		problem=1;
+		printf("problem lte with double negative rational with the bigger on the left\n");
+	}
+	if (lte(r2,r1) == 1){
+		problem=1;
+		printf("problem lte with double negative rational with the bigger on the right\n");
+	}
+    set_numerator(&r2,-10);
+	set_denominator(&r2,2);
+    if (lte(r1,r2)==0){
+      problem=1;
+      printf("problem lte with equals double negative rational\n");
+    }
+    set_numerator(&r2,10);
+	set_numerator(&r1,10);
+  	if (lte(r1,r2)==0){
+  		problem=1;
+  		printf("problem lte with equals rational\n");
+  	}
+    if (problem==0)
+		printf("lte test passed\n");
+	else
+		printf("lte test failed\n");
+	return 0;
+}
+
+int test_eq(){
+	int problem=0;
+	struct Rational r1;
+	set_numerator(&r1,10);
+	set_denominator(&r1,1);
+	struct Rational r2;
+	set_numerator(&r2,10);
+	set_denominator(&r2,2);
+	if (eq(r1,r2)==1){
+		problem=1;
+		printf("problem eq with bigger rational on the left\n");
+	}
+	if (eq(r2,r1)==1){
+		problem=1;
+		printf("problem eq with bigger rational on the right\n");
+	}
+	set_numerator(&r2,-10);
+	set_denominator(&r2,1);
+	if (eq(r1,r2)==1){
+		problem=1;
+		printf("problem eq with negative rational on the right\n");
+	}
+	if (eq(r2,r1)==1){
+		problem=1;
+		printf("problem eq with negative rational on the left\n");
+	}
+	set_numerator(&r1,-10);
+	set_denominator(&r1,2);
+	if (eq(r1,r2) == 1){
+		problem=1;
+		printf("problem eq with double negative rational with the bigger on the left\n");
+	}
+	if (eq(r2,r1) == 1){
+		problem=1;
+		printf("problem eq with double negative rational with the bigger on the right\n");
+	}
+    set_numerator(&r2,-10);
+	set_denominator(&r2,2);
+    if (eq(r1,r2)==0){
+      problem=1;
+      printf("problem eq with equals double negative rational\n");
+    }
+    set_numerator(&r2,10);
+	set_numerator(&r1,10);
+  	if (eq(r1,r2)==0){
+  		problem=1;
+  		printf("problem eq with equals rational\n");
+  	}
+    if (problem==0)
+		printf("eq test passed\n");
+	else
+		printf("eq test failed\n");
+	return 0;
+}
+
+int test_neq(){
+	int problem=0;
+	struct Rational r1;
+	set_numerator(&r1,10);
+	set_denominator(&r1,1);
+	struct Rational r2;
+	set_numerator(&r2,10);
+	set_denominator(&r2,2);
+	if (neq(r1,r2)==0){
+		problem=1;
+		printf("problem neq with bigger rational on the left\n");
+	}
+	if (neq(r2,r1)==0){
+		problem=1;
+		printf("problem neq with bigger rational on the right\n");
+	}
+	set_numerator(&r2,-10);
+	set_denominator(&r2,1);
+	if (neq(r1,r2)==0){
+		problem=1;
+		printf("problem neq with negative rational on the right\n");
+	}
+	if (neq(r2,r1)==0){
+		problem=1;
+		printf("problem neq with negative rational on the left\n");
+	}
+	set_numerator(&r1,-10);
+	set_denominator(&r1,2);
+	if (neq(r1,r2) == 0){
+		problem=1;
+		printf("problem neq with double negative rational with the bigger on the left\n");
+	}
+	if (neq(r2,r1) == 0){
+		problem=1;
+		printf("problem neq with double negative rational with the bigger on the right\n");
+	}
+    set_numerator(&r2,-10);
+	set_denominator(&r2,2);
+    if (neq(r1,r2)==1){
+      problem=1;
+      printf("problem neq with equals double negative rational\n");
+    }
+    set_numerator(&r2,10);
+	set_numerator(&r1,10);
+  	if (neq(r1,r2)==1){
+  		problem=1;
+  		printf("problem neq with equals rational\n");
+  	}
+    if (problem==0)
+		printf("neq test passed\n");
+	else
+		printf("neq test failed\n");
+	return 0;
+}
+
+int test_radd(){
+  int problem=0;
+  struct Rational r1,r2,r3;
+  set_numerator(&r1,5);
+  set_denominator(&r1,2);
+  set_numerator(&r2,1);
+  set_denominator(&r2,1);
+  r3=radd(r1,r2);
+  if(r3.numerator!=7 ||r3.denominator!=2){
+    problem=1;
+    printf("problem radd with double positive rational\n");
+    }
+  set_numerator(&r1,-5);
+  r3=radd(r1,r2);
+  if(r3.numerator!=-3 ||r3.denominator!=2){
+    problem=1;
+    printf("problem radd with one negative rational\n");
+    }
+  set_numerator(&r2,-1);
+  r3=radd(r1,r2);
+  if(r3.numerator!=-7 ||r3.denominator!=2){
+    problem=1;
+    printf("problem radd with double negative rational\n");
+    }
+  if (problem==1)
+    printf("radd test failed\n");
+  else
+    printf("radd test passed\n");
+  return 0;
+  }
+
+int test_rsub(){
+  int problem=0;
+  struct Rational r1,r2,r3;
+  set_numerator(&r1,5);
+  set_denominator(&r1,2);
+  set_numerator(&r2,1);
+  set_denominator(&r2,1);
+  r3=rsub(r1,r2);
+  if (r3.numerator!=3 || r3.denominator!=2){
+    problem=1;
+    printf("problem rsub with double postive retional with the biggest on the left\n");
+    }
+  r3=rsub(r2,r1);
+  if (r3.numerator!=-3 || r3.denominator!=2){
+    problem=1;
+    printf("problem rsub with double postive retional with the biggest on the right\n");
+    }
+  set_numerator(&r1,-5);
+  r3=rsub(r1,r2);
+  if(r3.numerator!=-7 || r3.denominator!=2){
+    problem=1;
+    printf("problem rsub with negative rational on the left\n");
+    }
+  r3=rsub(r2,r1);
+  if(r3.numerator!=7 || r3.denominator!=2){
+    problem=1;
+    printf("problem rsub with negative rational on the right\n");
+    }
+  set_numerator(&r2,-1);
+  r3=rsub(r1,r2);
+  if(r3.numerator!=-3 || r3.denominator!=2){
+    problem=1;
+    printf("problem rsub with negatives rationals with the biggest on the right\n");
+    }
+  r3=rsub(r2,r1);
+  if(r3.numerator!=3 || r3.denominator!=2){
+    problem=1;
+    printf("problem rsub with negatives rationals with the biggest on the left\n");
+    }
+  set_numerator(&r2,-5);
+  set_denominator(&r2,2);
+  r3=rsub(r2,r1);
+  if(r3.numerator!=0 || r3.denominator!=1){
+    problem=1;
+    printf("problem rsub with equals negatives rationals\n");
+    }
+  set_numerator(&r1,5);
+  set_numerator(&r2,5);
+  r3=rsub(r2,r1);
+  if(r3.numerator!=0 || r3.denominator!=1){
+    problem=1;
+    printf("problem rsub with equals positives rationals\n");
+    }
+  if (problem==1)
+    printf("rsub test failed\n");
+  else
+    printf("rsub test passed\n");
+  return 0;
+}
 
 ////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////// TEST LIST /////////////////////////////////
@@ -306,4 +607,10 @@ int main(int argc, char*argv[]) {
    	test_simplify();
     test_gt();
     test_lt();
+    test_gte();
+    test_lte();
+    test_eq();
+    test_neq();
+    test_radd();
+    test_rsub();
 }

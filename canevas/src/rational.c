@@ -172,7 +172,7 @@ struct Rational rsub(struct Rational a, struct Rational b) {
 
 	set_numerator(&Sub,sumNum);
 	set_denominator(&Sub,deNum);
-
+	simplify(&Sub);
 	return Sub;
 
 }
@@ -188,7 +188,7 @@ struct Rational rmul(struct Rational a, struct Rational b) {
 
 	set_numerator(&Prod,numMul);
 	set_denominator(&Prod,denumMul);
-
+	simplify(&Prod);
 	return Prod;
 }
 
@@ -208,7 +208,7 @@ struct Rational rdiv(struct Rational a, struct Rational b) {
 
 		Div = rmul(a,inter);
 	}
-
+	simplify(&Div);
 	return Div;
 }
 
