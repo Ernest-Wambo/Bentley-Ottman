@@ -542,6 +542,75 @@ int test_rsub(){
   return 0;
 }
 
+int test_rdiv(){
+  int problem=0;
+  struct Rational r1,r2,r3;
+  set_numerator(&r1,10);
+  set_denominator(&r1,3);
+  set_numerator(&r2,0);
+  set_denominator(&r2,4);
+  r3=rdiv(r2,r1);
+  if(r3.numerator!=0||r3.denominator!=1){
+    problem=1;
+    printf("problem rdiv with 0 being divided by something\n");
+    }
+   set_numerator(&r2,4);
+   set_denominator(&r2,2);
+   r3=rdiv(r1,r2);
+  if(r3.numerator!=5||r3.denominator!=3){
+    problem=1;
+    printf("problem rdiv with positives relative with the biggest one on the left\n");
+    }
+  r3=rdiv(r2,r1);
+  if(r3.numerator!=3||r3.denominator!=5){
+    problem=1;
+    printf("problem rdiv with positives relative with the biggest one on the right\n");
+    }
+  set_numerator(&r1,-10);
+  r3=rdiv(r1,r2);
+  if(r3.numerator!=-5||r3.denominator!=3){
+    problem=1;
+    printf("problem rdiv with negative relative on the left\n");
+    }
+  r3=rdiv(r2,r1);
+  if(r3.numerator!=-3||r3.denominator!=5){
+    problem=1;
+    printf("problem rdiv with negative relative on the right\n");
+    }
+  set_numerator(&r2,-4);
+  r3=rdiv(r1,r2);
+  if(r3.numerator!=5||r3.denominator!=3){
+    problem=1;
+    printf("problem rdiv with double negative relative with the biggest on the right\n");
+    }
+  r3=rdiv(r2,r1);
+  if(r3.numerator!=3||r3.denominator!=5){
+    problem=1;
+    printf("problem rdiv with double negative relative with the biggest on the left\n");
+    }
+  r3=rdiv(r1,r1);
+  if(r3.numerator!=1||r3.denominator!=1){
+    problem=1;
+    printf("problem rdiv with equals negative relative\n");
+    }
+  r3=rdiv(r1,r1);
+  set_numerator(&r1,10);
+  if(r3.numerator!=1||r3.denominator!=1){
+    problem=1;
+    printf("problem rdiv with equals relative\n");
+    }
+  if(problem==1)
+    printf("rdiv test failed\n");
+  else
+    printf("rdiv test paseed\n");
+  return 0;
+}
+
+
+
+
+
+
 ////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////// TEST LIST /////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////
@@ -613,4 +682,5 @@ int main(int argc, char*argv[]) {
     test_neq();
     test_radd();
     test_rsub();
+    test_rdiv();
 }

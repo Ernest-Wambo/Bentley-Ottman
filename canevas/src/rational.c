@@ -203,8 +203,14 @@ struct Rational rdiv(struct Rational a, struct Rational b) {
 	}
 	else {
 		struct Rational inter;
+        if(b.numerator<0){
+          inter.numerator=b.denominator*-1;
+          inter.denominator=b.numerator*-1;
+        }
+        else{
 		inter.numerator = b.denominator;
 		inter.denominator = b.numerator;
+		}
 
 		Div = rmul(a,inter);
 	}
