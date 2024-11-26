@@ -548,14 +548,13 @@ int test_rdiv(){
   set_numerator(&r1,10);
   set_denominator(&r1,3);
   set_numerator(&r2,0);
-  set_denominator(&r2,4);
+  set_denominator(&r2,2);
   r3=rdiv(r2,r1);
   if(r3.numerator!=0||r3.denominator!=1){
     problem=1;
     printf("problem rdiv with 0 being divided by something\n");
     }
    set_numerator(&r2,4);
-   set_denominator(&r2,2);
    r3=rdiv(r1,r2);
   if(r3.numerator!=5||r3.denominator!=3){
     problem=1;
@@ -606,9 +605,106 @@ int test_rdiv(){
   return 0;
 }
 
+int test_rmul(){
+  int problem=0;
+  struct Rational r1,r2,r3;
+  set_numerator(&r1,10);
+  set_denominator(&r1,3);
+  set_numerator(&r2,0);
+  set_denominator(&r2,4);
+  r3=rmul(r2,r1);
+  if(r3.numerator!=0||r3.denominator!=1){
+    problem=1;
+    printf("problem rmul with a 0 and a positive rational\n");
+    }
+  set_numerator(&r1,-10);
+  r3=rmul(r1,r2);
+  if(r3.numerator!=0||r3.denominator!=1){
+    problem=1;
+    printf("problem rmul with a 0 and a negative rational\n");
+    }
+  set_numerator(&r2,8);
+  r3=rmul(r1,r2);
+  if(r3.numerator!=-20||r3.denominator!=3){
+    problem=1;
+    printf("problem rmul with a negative rational\n");
+    }
+  set_numerator(&r2,-8);
+  r3=rmul(r1,r2);
+  if(r3.numerator!=20||r3.denominator!=3){
+    problem=1;
+    printf("problem rmul with double negative rational\n");
+    }
+  set_numerator(&r2,8);
+  set_numerator(&r1,10);
+  r3=rmul(r1,r2);
+  if(r3.numerator!=20||r3.denominator!=3){
+    problem=1;
+    printf("problem rmul with double positive rational\n");
+    }
+  if(problem==1)
+    printf("rmul test failed\n");
+  else
+    printf("rmul test paseed\n");
+  return 0;
+  }
 
-
-
+int test_rmin(){
+  int problem=0;
+  struct Rational r1,r2,r3;
+  set_numerator(&r1,10);
+  set_numerator(&r2,8);
+  set_denominator(&r1,3);
+  set_denominator(&r2,4);
+  r3=rmin(r1,r2);
+  if(r3.numerator!=r2.numerator ||r3.denominator!=r2.denominator){
+    problem=1;
+    printf("problem rmin with double positive relative with the smallest on the right\n");
+  }
+  r3=rmin(r2,r1);
+  if(r3.numerator!=r2.numerator ||r3.denominator!=r2.denominator){
+    problem=1;
+    printf("problem rmin with double positive relative with the smallest on the left\n");
+  }
+  set_numerator(&r1,-10);
+  r3=rmin(r1,r2);
+  if(r3.numerator!=r1.numerator ||r3.denominator!=r1.denominator){
+    problem=1;
+    printf("problem rmin with negative relative on the left\n");
+  }
+  r3=rmin(r2,r1);
+  if(r3.numerator!=r1.numerator ||r3.denominator!=r1.denominator){
+    problem=1;
+    printf("problem rmin with negative relative on the right\n");
+  }
+  set_numerator(&r2,-8);
+  r3=rmin(r1,r2);
+  if(r3.numerator!=r1.numerator ||r3.denominator!=r1.denominator){
+    problem=1;
+    printf("problem rmin with double negative relative with smallest on the left\n");
+  }
+  r3=rmin(r2,r1);
+  if(r3.numerator!=r1.numerator ||r3.denominator!=r1.denominator){
+    problem=1;
+    printf("problem rmin with double negative relative with smallest on the right\n");
+  }
+  r3=rmin(r1,r1);
+  if(r3.numerator!=r1.numerator ||r3.denominator!=r1.denominator){
+    problem=1;
+    printf("problem rmin with equals negative relative\n");
+  }
+  set_numerator(&r2,8);
+  r3=rmin(r2,r2);
+  if(r3.numerator!=r2.numerator ||r3.denominator!=r2.denominator){
+    problem=1;
+    printf("problem rmin with equals positive relative\n");
+  }
+  if(problem==1)
+    printf("test rmin failed\n");
+  else
+    printf("test rmin passed\n");
+  return 0;
+  }
 
 
 ////////////////////////////////////////////////////////////////////////////
@@ -673,6 +769,8 @@ int main(int argc, char*argv[]) {
 	//test_list_insert_last();
 	test_get_denominator();
     test_set_denominator();
+    test_get_numerator();
+    test_set_numerator();
    	test_simplify();
     test_gt();
     test_lt();
@@ -682,5 +780,7 @@ int main(int argc, char*argv[]) {
     test_neq();
     test_radd();
     test_rsub();
+    test_rmul();
     test_rdiv();
+    test_rmin();
 }

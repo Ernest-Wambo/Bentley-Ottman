@@ -228,7 +228,7 @@ struct Rational rmax(struct Rational a, struct Rational b) {
 
 struct Rational rmin(struct Rational a, struct Rational b) {
 	// TODO
-	if(lt(a,b) == 1) {
+	if(lt(a,b) == 0) {
 		return a;
 	}
 	return b;
