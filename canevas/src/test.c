@@ -844,11 +844,106 @@ void test_list_insert_last() {
 	if (compare_lists(L, (void*) tab, 3) == 0) printf("problème");
 }
 */
+
+/////////////////////////////////////////////////////////////////////////////
+/////////////////////////////// TEST GEOMETRY ///////////////////////////////
+/////////////////////////////////////////////////////////////////////////////
+	int test_new_point(){
+ 	struct Point *p;
+    struct Rational x,y;
+    int problem=0;
+    set_numerator(&x,1);
+    set_numerator(&y,2);
+    set_denominator(&x,1);
+    set_denominator(&y,1);
+    p=new_point(x,y);
+    if(neq(p->x,x)){
+      problem=1;
+      printf("problem with x while creating new point\n");
+      }
+    if(neq(p->y,y)){
+      problem=1;
+      printf("problem with y while creating new point\n");
+      }
+    p=new_point(y,x);
+    if(neq(p->x,y)){
+      problem=1;
+      printf("problem with x while creating a new point over an old one\n");
+      }
+    if(neq(p->y,x)){
+      problem=1;
+      printf("problem with y while creating new point over an old one\n");
+      }
+    if(problem==1)
+      printf("test new point failed\n");
+    else
+      printf("test new point passed\n");
+    return 0;
+}
+int test_getter_geometry(){
+  	struct Point *p;
+	struct Rational x,y;
+	int problem=0;
+	set_numerator(&x,1);
+	set_numerator(&y,2);
+	set_denominator(&x,1);
+	set_denominator(&y,1);
+	p=new_point(x,y);
+    if(neq(get_x(p),x)){
+      problem=1;
+      printf("problem get_x\n");
+      }
+    if(neq(get_y(p),y)){
+      problem=1;
+      printf("problem get_y\n");
+     }
+    if(problem==1)
+      printf("test getter failed\n");
+    else
+      printf("test getter passed\n");
+    return 0;
+}
+
+int test_setter_geometry(){
+  	struct Point *p;
+	struct Rational x,y;
+	int problem=0;
+	set_numerator(&x,1);
+	set_numerator(&y,2);
+	set_denominator(&x,1);
+	set_denominator(&y,1);
+	p=new_point(x,y);
+    set_x(p,y);
+    set_y(p,x);
+    if(neq(get_x(p),y)){
+      problem=1;
+      printf("problem set_x\n");
+      }
+    if(neq(get_y(p),x)){
+      problem=1;
+      printf("problem set_y\n");
+     }
+    if(problem==1)
+      printf("test setter failed\n");
+    else
+      printf("test setter passed\n");
+    return 0;
+}
+
+int test_geometry(){
+  test_new_point();
+  test_getter_geometry();
+  test_setter_geometry();
+  return 0;
+  }
+
+
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// MAIN /////////////////////////////////
 ///////////////////////////////////////////////////////////////////////
 
 int main(int argc, char*argv[]) {
 	//test_list_insert_last();
-	test_rational();
+	//test_rational();
+  	test_geometry();
 }

@@ -5,7 +5,7 @@
 #include <assert.h>
 
 #include "util.h"
-int exit_erreur = 1;
+int exit_erreur_list = 1;
 /********************************************************************
  * list_node_t
  ********************************************************************/
@@ -165,7 +165,7 @@ void list_insert_first(struct list_t * L, void * data) {
 	// TODO
 	struct  list_node_t * aux = malloc(sizeof(struct list_node_t));
 	if(!aux) {
-		ShowMessage("fuite de memoire pour insertion au deb", exit_erreur);
+		ShowMessage("fuite de memoire pour insertion au deb", exit_erreur_list);
 	}
 
 	aux->data = data;
@@ -180,7 +180,7 @@ void list_insert_last(struct list_t * L, void * data) {
 	// TODO
 	struct list_node_t * aux = malloc(sizeof(struct list_node_t));
 	if(!aux) {
-		ShowMessage("fuite de memoire pour insertioin en fin", exit_erreur);
+		ShowMessage("fuite de memoire pour insertioin en fin", exit_erreur_list);
 	}
 
 	aux->data = data;
