@@ -930,11 +930,55 @@ int test_setter_geometry(){
     return 0;
 }
 
+int test_new_segment(){
+  	struct Point *p1,*p2;
+	struct Rational x,y;
+    struct Segment *s;
+	int problem=0;
+	set_numerator(&x,1);
+	set_numerator(&y,2);
+	set_denominator(&x,1);
+	set_denominator(&y,1);
+	p1=new_point(x,y);
+    p2=new_point(y,x);
+    s=new_segment(p1,p2);
+    if(neq(s->endpoint1->x,x)||neq(s->endpoint1->y,y)){
+      problem=1;
+      printf("problem with endpoint1 while creating new segment\n");
+    }
+    if (neq(s->endpoint2->x,y)||neq(s->endpoint2->y,x)){
+      problem=1;
+      printf("problem with endpoint2 while creating new segment\n");
+    }
+    s=new_segment(p2,p1);
+    if(neq(s->endpoint1->x,y)||neq(s->endpoint1->y,x)){
+      problem=1;
+      printf("problem with endpoint1 while creating new segment over an old one\n");
+    }
+    if (neq(s->endpoint2->x,x)||neq(s->endpoint2->y,y)){
+      problem=1;
+      printf("problem with endpoint2 while creating new segment over an old one\n");
+    }
+    if(problem==1)
+      printf("test new_segment failed\n");
+    else
+      printf("test new_segment passed\n");
+    return 0;
+}
 int test_geometry(){
-  test_new_point();
-  test_getter_geometry();
-  test_setter_geometry();
-  return 0;
+  	test_new_point();
+  	test_getter_geometry();
+  	test_setter_geometry();
+  	struct Point *p;
+  	struct Rational x,y;
+	set_numerator(&x,1);
+	set_numerator(&y,2);
+	set_denominator(&x,1);
+	set_denominator(&y,1);
+	p=new_point(x,y);
+    print_point(p);
+    test_new_segment();
+  	return 0;
   }
 
 
