@@ -5,7 +5,7 @@
 #include <assert.h>
 
 #include "util.h"
-int exit_erreur = 1;
+
 /********************************************************************
  * list_node_t
  ********************************************************************/
@@ -80,7 +80,9 @@ int list_is_empty(const struct list_t * L) {
 	assert(L);
 	// TODO
 	//verifie que le pointeur sur size est egal a zero
-	return L->size == 0;
+	if (L->size == 0)
+		return 1;
+	return 0;
 }
 
 unsigned int get_list_size(const struct list_t * L) {
@@ -188,7 +190,7 @@ void list_insert_last(struct list_t * L, void * data) {
 	// TODO
 	struct list_node_t * aux = new_list_node(data);
 
-	if(!list_is_empty(0)) {
+	if(!list_is_empty(L)) {
 		set_predecessor(aux, get_list_tail(L));
 		// aux->predecessor = L->tail;
 

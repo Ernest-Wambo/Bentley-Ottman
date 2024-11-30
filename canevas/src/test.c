@@ -793,7 +793,17 @@ int test_rational(){
 ////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////// TEST LIST /////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////
-/*
+
+
+static struct list_node_t * new_list_node(void * data) {
+	// TODO
+	struct list_node_t * node = (struct list_node_t *)malloc(sizeof(struct list_node_t));
+	node->data = data;
+	node->predecessor = NULL;
+	node->successor = NULL;
+	return node;
+}
+
 static int compare_lists(struct list_t * l1, void * l2[], unsigned int size) {
 	if (get_list_size(l1) != size)
 		return 0;
@@ -842,13 +852,127 @@ void test_list_insert_last() {
 	if (compare_lists(L, (void*) tab, 2) == 0) printf("problème");
 	list_insert_last(L, i3);
 	if (compare_lists(L, (void*) tab, 3) == 0) printf("problème");
+	else printf("insert last passed\n");
 }
-*/
+
+void test_new_list_node() {
+	void * test_data = (void *) 4;
+	struct list_node_t * node  = new_list_node(&test_data);
+
+	if(node == NULL) {
+		printf("le neoud est null echec de teste de nouveau noeud \n");
+	}
+	if(node->data != &test_data) {
+		printf("la data du noeud n'est pas correcte \n");
+	}
+	if (node->predecessor != NULL) {
+		printf(" le predeceur n'est pas correcte\n");
+	}
+	if (node->successor != NULL) {
+		printf("le successeur n'est pas correcte.\n");
+	}else {
+		printf("la creation d'un nouveau neoud marche \n");
+	}
+	// Free the allocated memory
+	free(node);
+}
+
+void test_get_list_node_data() {
+	int test_data = 4;
+	struct list_node_t * node = new_list_node(&test_data);
+	if(node == NULL) {
+		printf("allocation de memoires echec\n");
+	}
+	int * retrieved_data = (int *)get_list_node_data(node);
+
+	if (retrieved_data == &test_data && *retrieved_data == test_data) {
+		printf("la data est bonne\n");
+	} else {
+		printf("data incorrecte.\n");
+	}
+
+	free(node);
+}
+
+void test_get_successor() {
+	void * data1 = (void *) 4;
+	void * data2 = (void *) 9;
+
+	struct list_node_t * node1 = new_list_node(&data1);
+	struct list_node_t * node2 = new_list_node(&data2);
+
+	node1->successor = node2;
+	struct list_node_t * aux = get_successor(node1);
+
+
+	// cas pour un noeud avec successeur si ça marche pour deux normalement ça marche pour tous et le cas a un seul
+	// noeud est traite plus bas !!
+
+	if(aux == node2) {
+		printf("successor retrieved !");
+	}
+	else
+		printf("successor not retrieved !");
+
+	// Test cas d'un noeud sans successeur qui est aussi valable pour une liste a un seul element
+	if (get_successor(node2) == NULL){
+		printf("Test passed no successor for the last element node or one element list.\n");
+	} else {
+		printf("Test failed, successor should be null for last or single element list !.\n");
+	}
+
+	free(node1);
+	free(node2);
+}
+
+void test_get_predecessor() {
+	void * data1 = (void *) 4;
+	void * data2 = (void *) 9;
+
+	struct list_node_t * node1 = new_list_node(&data1);
+	struct list_node_t * node2 = new_list_node(&data2);
+	struct list_t * L = new_list();
+	list_insert_first(L, data1);
+	list_insert_last(L, data2);
+//	node1->predecessor = node2;
+	struct list_node_t * aux = get_predecessor(node2);
+
+
+// cas pour noeud ayant un predecessor
+	if(aux == node2) {
+		printf("predecessor retrieved correctly \n!");
+	}
+	else
+		printf("predecessor not retrieved !\n");
+// cas pour le premiere noeud qui marche pour la liste a un element
+	if (get_predecessor(node2) == NULL){
+		printf("Test passed no predecessor for the first element node or one element list.\n");
+	} else {
+		printf("Test failed, predecessor should be null for first or single element list !.\n");
+	}
+	free(node1);
+	free(node2);
+}
+
+int test_list() {
+	test_new_list_node();
+	test_list_insert_last();
+	test_get_list_node_data();
+	test_get_successor();
+	test_get_predecessor();
+	return 0;
+}
+
+///////////////////////////////////////////////////////////////////////
+//////////////////////////////// LIST /////////////////////////////////
+///////////////////////////////////////////////////////////////////////
+
+
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// MAIN /////////////////////////////////
 ///////////////////////////////////////////////////////////////////////
 
 int main(int argc, char*argv[]) {
-	//test_list_insert_last();
 	test_rational();
+	test_list();
 }
