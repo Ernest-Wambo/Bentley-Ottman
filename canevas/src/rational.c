@@ -7,7 +7,7 @@
 #include "util.h"
 #include<stdbool.h>
 
-int exit_erreur_rational = 1;
+int exit_erreur = 1;
 long long get_numerator(struct Rational r) {
 	// TODO
 	return r.numerator;
@@ -29,7 +29,7 @@ void set_denominator(struct Rational * r, long long new_denominator) {
 	assert(r);
 	// TODO
 	if(new_denominator<0)
-		ShowMessage("Le denominateur est nécessairement positive et non null", exit_erreur_rational);
+		ShowMessage("Le denominateur est nécessairement positive et non null", exit_erreur);
 	else
 		r->denominator = new_denominator;
 }
@@ -199,7 +199,7 @@ struct Rational rdiv(struct Rational a, struct Rational b) {
 	struct Rational Div;
 
 	if(b.numerator == 0) {
-		ShowMessage("Division impossible par 0", exit_erreur_rational);
+		ShowMessage("Division impossible par 0", exit_erreur);
 	}
 	else {
 		struct Rational inter;

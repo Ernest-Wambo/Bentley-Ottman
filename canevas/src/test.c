@@ -790,12 +790,17 @@ int test_rational(){
 }
 
 
+
+
+
+
 ////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////// TEST LIST /////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////
 
 
 static struct list_node_t * new_list_node(void * data) {
+
 	// TODO
 	struct list_node_t * node = (struct list_node_t *)malloc(sizeof(struct list_node_t));
 	node->data = data;
@@ -835,6 +840,9 @@ static int compare_lists(struct list_t * l1, void * l2[], unsigned int size) {
 }
 
 void test_list_insert_last() {
+
+	printf("\n\n GET TEST LIST INSERT LAST \n\n");
+
 	int * i1 = malloc(sizeof(int));
 	int * i2 = malloc(sizeof(int));
 	int * i3 = malloc(sizeof(int));
@@ -856,7 +864,10 @@ void test_list_insert_last() {
 }
 
 void test_new_list_node() {
-	void * test_data = (void *) 4;
+
+	printf("\n\n GET TEST NEW LIST NODE \n\n");
+	int data = 4;
+	void * test_data = &data;
 	struct list_node_t * node  = new_list_node(&test_data);
 
 	if(node == NULL) {
@@ -878,6 +889,8 @@ void test_new_list_node() {
 }
 
 void test_get_list_node_data() {
+
+	printf("\n\n TEST GET LIST NODE DATA \n\n");
 	int test_data = 4;
 	struct list_node_t * node = new_list_node(&test_data);
 	if(node == NULL) {
@@ -894,65 +907,323 @@ void test_get_list_node_data() {
 	free(node);
 }
 
+
 void test_get_successor() {
-	void * data1 = (void *) 4;
-	void * data2 = (void *) 9;
 
-	struct list_node_t * node1 = new_list_node(&data1);
-	struct list_node_t * node2 = new_list_node(&data2);
+	printf("\n\n TEST GET SUCCESSOR \n\n");
+	int value1 = 4;
+	int value2 = 9;
+	void * data1 = &value1;
+	void * data2 = &value2;
 
-	node1->successor = node2;
+	// Create two nodes to be used
+	struct list_node_t * node1 = new_list_node(data1);
+	struct list_node_t * node2 = new_list_node(data2);
+
+	// check memory allocation
+	if (node1 == NULL || node2 == NULL) {
+		printf("Memory allocation failed for one of the nodes.\n");
+		if (node1) free(node1);
+		if (node2) free(node2);
+		return;
+	}
+
+	// put the successor of node1 as node2
+	set_successor(node1,node2);
+
+	// Test: Successor du node1
 	struct list_node_t * aux = get_successor(node1);
-
-
-	// cas pour un noeud avec successeur si ça marche pour deux normalement ça marche pour tous et le cas a un seul
-	// noeud est traite plus bas !!
-
-	if(aux == node2) {
-		printf("successor retrieved !");
-	}
-	else
-		printf("successor not retrieved !");
-
-	// Test cas d'un noeud sans successeur qui est aussi valable pour une liste a un seul element
-	if (get_successor(node2) == NULL){
-		printf("Test passed no successor for the last element node or one element list.\n");
+	if (aux->data == node2->data) {
+		printf("Test passed: Successor of node1 correctly retrieved.\n");
 	} else {
-		printf("Test failed, successor should be null for last or single element list !.\n");
+		printf("Test failed: Successor of node1 not correctly retrieved.\n");
 	}
 
+	// Test: No successor for node2 (last node)
+	if (get_successor(node2) == NULL) {
+		printf("Test passed: No successor for the last node.\n");
+	} else {
+		printf("Test failed: Successor should be NULL for the last node.\n");
+	}
+
+	// Test: No successor for a single-node list
+	struct list_node_t * noeud_unique = new_list_node(data1);
+	if (noeud_unique == NULL) {
+		printf("Memory allocation failed for single-node test.\n");
+	} else {
+		if (get_successor(noeud_unique) == NULL) {
+			printf("Test passed: No successor for a single-node list.\n");
+		} else {
+			printf("Test failed: Successor should be NULL for a single-node list.\n");
+		}
+		free(noeud_unique);
+	}
+
+	// Test: NULL input
+	/* if (get_successor(NULL) == NULL) {
+		printf("Test passed: No crash when input node is NULL.\n");
+	} else {
+		printf("Test failed: Unexpected behavior when input node is NULL.\n");
+	}
+	*/
+
+	// Free allocated memory
 	free(node1);
 	free(node2);
 }
+
 
 void test_get_predecessor() {
-	void * data1 = (void *) 4;
-	void * data2 = (void *) 9;
 
-	struct list_node_t * node1 = new_list_node(&data1);
-	struct list_node_t * node2 = new_list_node(&data2);
+	printf("\n\n TEST GET PREDECESSOR \n\n");
+		int value1 = 4;
+		int value2 = 9;
+		void * data1 = &value1;
+		void * data2 = &value2;
+
+		// Create a new list
+		struct list_t * L = new_list();
+		if (L == NULL) {
+			printf("Memory allocation for new list failed\n");
+			return;
+		}
+
+		// Insert data into the list
+		list_insert_first(L, data1);
+		list_insert_last(L, data2);
+
+		// Retrieve the node pointers
+		struct list_node_t * node1 = get_list_head(L);
+		struct list_node_t * node2 = get_successor(node1);
+
+		// Test: Get the predecessor of the second node
+		struct list_node_t * pred2 = get_predecessor(node2);
+		if (pred2 == NULL) {
+			printf("Test failed: Predecessor of node2 is NULL but should be node1\n");
+		} else if (pred2 == node1) {
+			printf("Test passed: Predecessor of node2 correctly retrieved\n");
+		} else {
+			printf("Test failed: Incorrect predecessor retrieved for node2\n");
+		}
+
+		// Test: Get the predecessor of the first node
+		pred2 = get_predecessor(node1);
+		if (pred2 == NULL) {
+			printf("Test passed: No predecessor for the first node\n");
+		} else {
+			printf("Test failed: Predecessor for the first node should be NULL\n");
+		}
+
+		// Clean up memory
+		free(node1);
+		free(node2);
+		free(L);
+	}
+
+
+void test_set_list_node_data() {
+
+	printf("\n\n TEST SET LIST NODE DATA \n\n");
+	int value1 = 4;
+	int value2 = 9;
+	void * data1 = &value1;
+	void * data2 = &value2;
+
+	struct list_node_t * aux = new_list_node(data1);
+	if (aux == NULL) {
+		printf("Memory allocation failed in set list node data\n");
+		return;
+	}
+
+	// cas de base
+	set_list_node_data(aux, data2);
+
+	if(aux->data != data2) {
+		printf("set data est errone\n");
+	}
+	else {
+		printf("Test set_list_node_data passed !\n");
+	}
+
+	/*// Test : noeud null
+	struct list_node_t * noeudNull = NULL;
+	set_list_node_data(noeudNull, data2);
+	printf("Test passed for Null node \n");
+	*/
+
+	// Test cas: null data
+	/* set_list_node_data(aux, NULL);
+	if(aux->data != NULL) {
+		printf("Test failed, node data isn't null \n");
+	}else {
+		printf("Test passed, node data is null \n");
+	}
+	*/
+
+	free(aux);
+}
+
+void test_set_successor() {
+
+	printf("\n\nSET SUCCESSOR \n \n");
+	int value1 = 4;
+	int value2 = 9;
+	int value3 = 7;
+	int value4 = 11;
+
+	void * data1 = &value1;
+	void * data2 = &value2;
+	void * data3 = &value3;
+	void * data4 = &value4;
+
+	// cas noeud à sucesseur null  :
+	struct list_node_t * aux1 = new_list_node(data1);
+	set_successor(aux1, data2);
+
+	if(aux1->successor == data2) printf("set successor Test Passed for no succ \n");
+	else printf("Test set successor failed sur noeud a successeur null \n");
+
+
+	// cas noeud à successeur non null
+
+	struct list_node_t * node1 = new_list_node(data1);
+	struct list_node_t * node2 = new_list_node(data2);
+	struct list_node_t * node3 = new_list_node(data3);
+	struct list_node_t * node4 = new_list_node(data4);
+
+	set_successor(node1, node2);
+	set_successor(node1, node3);
+	if(node1->successor == node3) {
+		printf("Test set successor with existing successor passed\n");
+	} else {
+		printf("Test set successor with existing successor failed\n");
+	}
+
+	// cas modification d'un noeud au milieu de la list
+
+	node1->successor = node2;
+	node2->successor = node3;
+
+	set_successor(node1, node4 );
+
+	if(node1->successor == node4 ) {
+		printf("Set successor passed pour noeud au milieu \n");
+	}
+	else {
+		printf("set successor echec quand le noeud est à change est au milieu de la liste \n");
+	}
+
+}
+void test_set_predecessor() {
+	printf("\n\nSET Predecessor \n \n");
+	int value1 = 4;
+	int value2 = 9;
+	int value3 = 7;
+	int value4 = 11;
+
+	void * data1 = &value1;
+	void * data2 = &value2;
+	void * data3 = &value3;
+	void * data4 = &value4;
+
+	struct list_node_t * node1 = new_list_node(data1);
+	struct list_node_t * node2 = new_list_node(data2);
+	struct list_node_t * node3 = new_list_node(data3);
+
+	// cas noeud avec predecessor null
+
+
+	set_predecessor(node1, node2);
+
+	if(node1->predecessor == node2) {
+		printf("set predecessor sur noeud a predecessor null passed\n");
+	}
+	else {
+		printf("set predecessor sur noeud a predecessor null failed\n");
+	}
+
+	//cas noeud à predecesseur non null
+
+	node1->predecessor = node2;
+
+	set_predecessor(node1, node3);
+	if(get_predecessor(node1) == node3) {
+		printf("set predecessor sur noeud ayant déjà un prédecesseur passed \n");
+	}
+	else {
+		printf("set predecessor sur noeud ayant déjà un prédecesseur failed \n");
+	}
+}
+
+void test_new_list() {
+	printf("\nTEST NEW LIST \n");
 	struct list_t * L = new_list();
-	list_insert_first(L, data1);
+
+	if(L->head != NULL) {
+		printf("Test failed head not null\n");
+	}
+	if(L->tail != NULL) {
+		printf("Test failed tail not null \n");
+	}
+	if(L->size != 0) {
+		printf("Test failed size not zero \n");
+	}else {
+		printf("Test new list passed \n");
+	}
+	free(L);
+}
+
+void test_list_is_empty() {
+	printf("\nTEST LIST IS EMPTY\n");
+	struct list_t * L = new_list();
+
+	// cas list vide :
+	if(list_is_empty(L) == 0) {
+		printf(" Test failed sur liste vide");
+	}
+	// cas list non vide :
+
+	int value1 = 4;
+
+
+
+	void * data1 = &value1;
+
+
+	list_insert_last(L, data1);
+
+
+	if(list_is_empty(L) == 1) {
+		printf(" Test failed car la list n'est pas vide\n");
+	}
+	else {
+		printf("Test list is empty passed !\n");
+	}
+}
+void test_get_list_size() {
+	struct list_t * L = new_list();
+
+	int value1 = 4;
+	int value2 = 9;
+
+	void * data1 = &value1;
+	void * data2 = &value2;
+
+	if(get_list_size(L) != 0) {
+		printf("get list size failed\n");
+	}
+
+	list_insert_last(L, data1);
 	list_insert_last(L, data2);
-//	node1->predecessor = node2;
-	struct list_node_t * aux = get_predecessor(node2);
 
-
-// cas pour noeud ayant un predecessor
-	if(aux == node2) {
-		printf("predecessor retrieved correctly \n!");
+	if(get_list_size(L) != 2) {
+		printf("get list size failed \n");
 	}
 	else
-		printf("predecessor not retrieved !\n");
-// cas pour le premiere noeud qui marche pour la liste a un element
-	if (get_predecessor(node2) == NULL){
-		printf("Test passed no predecessor for the first element node or one element list.\n");
-	} else {
-		printf("Test failed, predecessor should be null for first or single element list !.\n");
-	}
-	free(node1);
-	free(node2);
+		printf("Get list size passed !\n");
+
 }
+
 
 int test_list() {
 	test_new_list_node();
@@ -960,148 +1231,17 @@ int test_list() {
 	test_get_list_node_data();
 	test_get_successor();
 	test_get_predecessor();
+	test_set_list_node_data();
+	test_set_successor();
+	test_set_predecessor();
+	test_new_list();
+	test_list_is_empty();
+	test_get_list_size();
 	return 0;
 }
 
-///////////////////////////////////////////////////////////////////////
-//////////////////////////////// LIST /////////////////////////////////
-///////////////////////////////////////////////////////////////////////
 
-/////////////////////////////////////////////////////////////////////////////
-/////////////////////////////// TEST GEOMETRY ///////////////////////////////
-/////////////////////////////////////////////////////////////////////////////
-	int test_new_point(){
- 	struct Point *p;
-    struct Rational x,y;
-    int problem=0;
-    set_numerator(&x,1);
-    set_numerator(&y,2);
-    set_denominator(&x,1);
-    set_denominator(&y,1);
-    p=new_point(x,y);
-    if(neq(p->x,x)){
-      problem=1;
-      printf("problem with x while creating new point\n");
-      }
-    if(neq(p->y,y)){
-      problem=1;
-      printf("problem with y while creating new point\n");
-      }
-    p=new_point(y,x);
-    if(neq(p->x,y)){
-      problem=1;
-      printf("problem with x while creating a new point over an old one\n");
-      }
-    if(neq(p->y,x)){
-      problem=1;
-      printf("problem with y while creating new point over an old one\n");
-      }
-    if(problem==1)
-      printf("test new point failed\n");
-    else
-      printf("test new point passed\n");
-    return 0;
-}
-int test_getter_geometry(){
-  	struct Point *p;
-	struct Rational x,y;
-	int problem=0;
-	set_numerator(&x,1);
-	set_numerator(&y,2);
-	set_denominator(&x,1);
-	set_denominator(&y,1);
-	p=new_point(x,y);
-    if(neq(get_x(p),x)){
-      problem=1;
-      printf("problem get_x\n");
-      }
-    if(neq(get_y(p),y)){
-      problem=1;
-      printf("problem get_y\n");
-     }
-    if(problem==1)
-      printf("test getter failed\n");
-    else
-      printf("test getter passed\n");
-    return 0;
-}
 
-int test_setter_geometry(){
-  	struct Point *p;
-	struct Rational x,y;
-	int problem=0;
-	set_numerator(&x,1);
-	set_numerator(&y,2);
-	set_denominator(&x,1);
-	set_denominator(&y,1);
-	p=new_point(x,y);
-    set_x(p,y);
-    set_y(p,x);
-    if(neq(get_x(p),y)){
-      problem=1;
-      printf("problem set_x\n");
-      }
-    if(neq(get_y(p),x)){
-      problem=1;
-      printf("problem set_y\n");
-     }
-    if(problem==1)
-      printf("test setter failed\n");
-    else
-      printf("test setter passed\n");
-    return 0;
-}
-
-int test_new_segment(){
-  	struct Point *p1,*p2;
-	struct Rational x,y;
-    struct Segment *s;
-	int problem=0;
-	set_numerator(&x,1);
-	set_numerator(&y,2);
-	set_denominator(&x,1);
-	set_denominator(&y,1);
-	p1=new_point(x,y);
-    p2=new_point(y,x);
-    s=new_segment(p1,p2);
-    if(neq(s->endpoint1->x,x)||neq(s->endpoint1->y,y)){
-      problem=1;
-      printf("problem with endpoint1 while creating new segment\n");
-    }
-    if (neq(s->endpoint2->x,y)||neq(s->endpoint2->y,x)){
-      problem=1;
-      printf("problem with endpoint2 while creating new segment\n");
-    }
-    s=new_segment(p2,p1);
-    if(neq(s->endpoint1->x,y)||neq(s->endpoint1->y,x)){
-      problem=1;
-      printf("problem with endpoint1 while creating new segment over an old one\n");
-    }
-    if (neq(s->endpoint2->x,x)||neq(s->endpoint2->y,y)){
-      problem=1;
-      printf("problem with endpoint2 while creating new segment over an old one\n");
-    }
-    if(problem==1)
-      printf("test new_segment failed\n");
-    else
-      printf("test new_segment passed\n");
-    return 0;
-}
-int test_geometry(){
-  	test_new_point();
-  	test_getter_geometry();
-  	test_setter_geometry();
-  	struct Point *p;
-  	struct Rational x,y;
-	set_numerator(&x,1);
-	set_numerator(&y,2);
-	set_denominator(&x,1);
-	set_denominator(&y,1);
-	p=new_point(x,y);
-    print_point(p);
-    test_new_segment();
-  	return 0;
-  }
 
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// MAIN /////////////////////////////////

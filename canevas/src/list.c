@@ -60,6 +60,7 @@ void set_successor(struct list_node_t * node, struct list_node_t * new_successor
 void set_predecessor(struct list_node_t * node, struct list_node_t * new_predecessor) {
 	assert(node);
 	// TODO
+
 	node->predecessor = new_predecessor;
 }
 
