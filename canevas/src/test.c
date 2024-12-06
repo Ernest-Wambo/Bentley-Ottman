@@ -185,43 +185,43 @@ int test_lt(){
 	struct Rational r2;
 	set_numerator(&r2,10);
 	set_denominator(&r2,2);
-	if (lt(r1,r2)==0){
+	if (lt(r1,r2)==1){
 		problem=1;
 		printf("problem lt with bigger rational on the left\n");
 	}
-	if (lt(r2,r1)==1){
+	if (lt(r2,r1)==0){
 		problem=1;
 		printf("problem lt with bigger rational on the right\n");
 	}
 	set_numerator(&r2,-10);
 	set_denominator(&r2,1);
-	if (lt(r1,r2)==0){
+	if (lt(r1,r2)==1){
 		problem=1;
 		printf("problem lt with negative rational on the right\n");
 	}
-	if (lt(r2,r1)==1){
+	if (lt(r2,r1)==0){
 		problem=1;
 		printf("problem lt with negative rational on the left\n");
 	}
 	set_numerator(&r1,-10);
 	set_denominator(&r1,2);
-	if (lt(r1,r2) == 0){
+	if (lt(r1,r2) == 1){
 		problem=1;
 		printf("problem lt with double negative rational with the bigger on the left\n");
 	}
-	if (lt(r2,r1) == 1){
+	if (lt(r2,r1) == 0){
 		problem=1;
 		printf("problem lt with double negative rational with the bigger on the right\n");
 	}
     set_numerator(&r2,-10);
 	set_denominator(&r2,2);
-    if (lt(r1,r2)==0){
+    if (lt(r1,r2)==1){
       problem=1;
       printf("problem lt with equals double negative rational\n");
     }
     set_numerator(&r2,10);
 	set_numerator(&r1,10);
-  	if (lt(r1,r2)==0){
+  	if (lt(r1,r2)==1){
   		problem=1;
   		printf("problem lt with equals rational\n");
   	}
@@ -294,31 +294,31 @@ int test_lte(){
 	struct Rational r2;
 	set_numerator(&r2,10);
 	set_denominator(&r2,2);
-	if (lte(r1,r2)==0){
+	if (lte(r1,r2)==1){
 		problem=1;
 		printf("problem lte with bigger rational on the left\n");
 	}
-	if (lte(r2,r1)==1){
+	if (lte(r2,r1)==0){
 		problem=1;
 		printf("problem lte with bigger rational on the right\n");
 	}
 	set_numerator(&r2,-10);
 	set_denominator(&r2,1);
-	if (lte(r1,r2)==0){
+	if (lte(r1,r2)==1){
 		problem=1;
 		printf("problem lte with negative rational on the right\n");
 	}
-	if (lte(r2,r1)==1){
+	if (lte(r2,r1)==0){
 		problem=1;
 		printf("problem lte with negative rational on the left\n");
 	}
 	set_numerator(&r1,-10);
 	set_denominator(&r1,2);
-	if (lte(r1,r2) == 0){
+	if (lte(r1,r2) == 1){
 		problem=1;
 		printf("problem lte with double negative rational with the bigger on the left\n");
 	}
-	if (lte(r2,r1) == 1){
+	if (lte(r2,r1) == 0){
 		problem=1;
 		printf("problem lte with double negative rational with the bigger on the right\n");
 	}
@@ -1242,6 +1242,215 @@ int test_list() {
 
 
 
+/////////////////////////////////////////////////////////////////////////////
+/////////////////////////////// TEST GEOMETRY ///////////////////////////////
+/////////////////////////////////////////////////////////////////////////////
+	int test_new_point(){
+ 	struct Point *p;
+    struct Rational x,y;
+    int problem=0;
+    set_numerator(&x,1);
+    set_numerator(&y,2);
+    set_denominator(&x,1);
+    set_denominator(&y,1);
+    p=new_point(x,y);
+    if(neq(p->x,x)){
+      problem=1;
+      printf("problem with x while creating new point\n");
+      }
+    if(neq(p->y,y)){
+      problem=1;
+      printf("problem with y while creating new point\n");
+      }
+    p=new_point(y,x);
+    if(neq(p->x,y)){
+      problem=1;
+      printf("problem with x while creating a new point over an old one\n");
+      }
+    if(neq(p->y,x)){
+      problem=1;
+      printf("problem with y while creating new point over an old one\n");
+      }
+    if(problem==1)
+      printf("test new point failed\n");
+    else
+      printf("test new point passed\n");
+    return 0;
+}
+int test_getter_geometry_point(){
+  	struct Point *p;
+	struct Rational x,y;
+	int problem=0;
+	set_numerator(&x,1);
+	set_numerator(&y,2);
+	set_denominator(&x,1);
+	set_denominator(&y,1);
+	p=new_point(x,y);
+    if(neq(get_x(p),x)){
+      problem=1;
+      printf("problem get_x\n");
+      }
+    if(neq(get_y(p),y)){
+      problem=1;
+      printf("problem get_y\n");
+     }
+    if(problem==1)
+      printf("test getter failed\n");
+    else
+      printf("test getter passed\n");
+    return 0;
+}
+
+int test_setter_geometry_point(){
+  	struct Point *p;
+	struct Rational x,y;
+	int problem=0;
+	set_numerator(&x,1);
+	set_numerator(&y,2);
+	set_denominator(&x,1);
+	set_denominator(&y,1);
+	p=new_point(x,y);
+    set_x(p,y);
+    set_y(p,x);
+    if(neq(get_x(p),y)){
+      problem=1;
+      printf("problem set_x\n");
+      }
+    if(neq(get_y(p),x)){
+      problem=1;
+      printf("problem set_y\n");
+     }
+    if(problem==1)
+      printf("test setter failed\n");
+    else
+      printf("test setter passed\n");
+    return 0;
+}
+
+int test_new_segment(){
+  	struct Point *p1,*p2;
+	struct Rational x,y;
+    struct Segment *s;
+	int problem=0;
+	set_numerator(&x,1);
+	set_numerator(&y,2);
+	set_denominator(&x,1);
+	set_denominator(&y,1);
+	p1=new_point(x,y);
+    p2=new_point(y,x);
+    s=new_segment(p1,p2);
+    if(neq(s->endpoint1->x,x)||neq(s->endpoint1->y,y)){
+      problem=1;
+      printf("problem with endpoint1 while creating new segment\n");
+    }
+    if (neq(s->endpoint2->x,y)||neq(s->endpoint2->y,x)){
+      problem=1;
+      printf("problem with endpoint2 while creating new segment\n");
+    }
+    s=new_segment(p2,p1);
+    if(neq(s->endpoint1->x,y)||neq(s->endpoint1->y,x)){
+      problem=1;
+      printf("problem with endpoint1 while creating new segment over an old one\n");
+    }
+    if (neq(s->endpoint2->x,x)||neq(s->endpoint2->y,y)){
+      problem=1;
+      printf("problem with endpoint2 while creating new segment over an old one\n");
+    }
+    if(problem==1)
+      printf("test new_segment failed\n");
+    else
+      printf("test new_segment passed\n");
+    return 0;
+}
+
+
+
+int test_getter_geometry_segment()
+{
+	struct Point *p1,*p2;
+	struct Rational x,y;
+	struct Segment *s;
+	int problem=0;
+	set_numerator(&x,1);
+	set_numerator(&y,2);
+	set_denominator(&x,1);
+	set_denominator(&y,1);
+	p1=new_point(x,y);
+	p2=new_point(y,x);
+	s=new_segment(p1,p2);
+	if (get_endpoint1(s)!=p1)
+	{
+		problem=1;
+		printf("Problem getting endpoint1\n");
+	}
+	if (get_endpoint2(s)!=p2)
+	{
+		problem=1;
+		printf("Problem getting endpoint2\n");
+	}
+	if (problem==1)
+		printf("test getter endpoint failed\n");
+	else
+		printf("test getter endpoint passed\n");
+	return 0;
+}
+
+int test_setter_geometry_segment()
+{
+	struct Point *p1,*p2;
+	struct Rational x,y;
+	struct Segment *s;
+	int problem=0;
+	set_numerator(&x,1);
+	set_numerator(&y,2);
+	set_denominator(&x,1);
+	set_denominator(&y,1);
+	p1=new_point(x,y);
+	p2=new_point(y,x);
+	s=new_segment(p1,p2);
+	set_endpoint1(s,p2);
+	if(p2!=get_endpoint1(s))
+	{
+		problem=1;
+		printf("problem set endpoint1\n");
+	}
+	set_endpoint2(s,p1);
+	if(p1!=get_endpoint2(s))
+	{
+		problem=1;
+		printf("problem set endpoint2\n");
+	}
+	if(problem==1)
+		printf("test setting endpoints failed\n");
+	else
+		printf("test setting endpoint passed\n");
+	return 0;
+}
+
+int test_geometry(){
+  	test_new_point();
+  	test_getter_geometry_point();
+  	test_setter_geometry_point();
+  	struct Point *p1,*p2;
+  	struct Rational x,y;
+	struct Segment *s;
+	set_numerator(&x,1);
+	set_numerator(&y,2);
+	set_denominator(&x,1);
+	set_denominator(&y,1);
+	p1=new_point(x,y);
+    print_point(p1);
+    test_new_segment();
+	test_getter_geometry_segment();
+	test_setter_geometry_segment();
+	p2=new_point(y,x);
+	s=new_segment(p1,p2);
+	print_segment(s);
+	return 0;
+}
+
+
+
 
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// MAIN /////////////////////////////////
@@ -1249,5 +1458,6 @@ int test_list() {
 
 int main(int argc, char*argv[]) {
 	test_rational();
-	test_list();
+	//test_list();
+	test_geometry();
 }

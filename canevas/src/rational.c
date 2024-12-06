@@ -84,9 +84,9 @@ int gt(struct Rational a, struct Rational b) {
 int lt(struct Rational a, struct Rational b) {
 	// TODO
 	if((a.numerator * b.denominator) < (a.denominator * b.numerator)){
-		return 0;
+		return 1;
 	}
-	return 1;
+	return 0;
 }
 
 int gte(struct Rational a, struct Rational b) {
@@ -228,7 +228,7 @@ struct Rational rmax(struct Rational a, struct Rational b) {
 
 struct Rational rmin(struct Rational a, struct Rational b) {
 	// TODO
-	if(lt(a,b) == 0) {
+	if(lt(a,b) == 1) {
 		return a;
 	}
 	return b;
