@@ -48,11 +48,12 @@ void print_point(const void * p) {
 	// TODO
 	struct Point * pt = (struct Point *)p;
 
+	printf("(");
 	print_rational(pt->x);
 	printf(", ");
 
 	print_rational(pt->y);
-	printf("\n \n");
+	printf(")\n");
 
 
 }
@@ -108,9 +109,8 @@ void print_segment(const void * s) {
 	// TODO
 	struct Segment * seg = (struct Segment *)s;
 
-	printf("{");
+	printf("{\n");
 	print_point(seg->endpoint1);
-	printf(",");
 	print_point(seg->endpoint2);
 	printf("}\n");
 
@@ -132,9 +132,9 @@ int point_precedes(const void * p1, const void * p2) {
 
 	*/
 
-	if(lt(p1p->x, p2p->x) == 1) return 1;
-
-	if(eq(p1p->x, p2p->x) == 1 && gt(p1p->y, p2p->y) == 1) return 1;
+	if(lt(p1p->x, p2p->x) == 1)
+		return 0;
+	if(eq(p1p->x, p2p->x) == 1 && gt(p1p->y, p2p->y) == 1)
 
 	return 0;
 
