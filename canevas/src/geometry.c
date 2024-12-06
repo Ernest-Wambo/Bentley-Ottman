@@ -6,12 +6,12 @@
 
 #include "rational.h"
 #include "util.h"
-int exit_erreur = 1;
+int exit_erreur_geometrie = 1;
 struct Point * new_point(struct Rational x, struct Rational y) {
 	// TODO
 	struct Point * p = malloc(sizeof(struct Point));
 	if(p == NULL) {
-		ShowMessage("L'allocation de la memoire à échoue pour la creation d'un nouveau point", exit_erreur);
+		ShowMessage("L'allocation de la memoire à échoue pour la creation d'un nouveau point", exit_erreur_geometrie);
 	}
 	p->x = x;
 	p->y = y;
@@ -62,7 +62,7 @@ struct Segment * new_segment(struct Point * endpoint1, struct Point * endpoint2)
 	// TODO
 	struct Segment * s = malloc(sizeof(struct Segment));
 	if(s == NULL) {
-		ShowMessage("L'allocation de la memoire pour le nouveau segment à échouer", exit_erreur);
+		ShowMessage("L'allocation de la memoire pour le nouveau segment à échouer", exit_erreur_geometrie);
 	}
 	s->endpoint1 = endpoint1;
 	s->endpoint2 = endpoint2;
@@ -253,7 +253,7 @@ struct Point * get_intersection_point(const struct Segment * s1, const struct Se
 	int aux = do_intersect(s1, s2);
 	if (aux == 0) return NULL;
 	if (aux == 2)
-		ShowMessage("violation de l'hypothèse de notre algorithme : pas plus qu'un événement sur un seul point.", exit_erreur);
+		ShowMessage("violation de l'hypothèse de notre algorithme : pas plus qu'un événement sur un seul point.", exit_erreur_geometrie);
 	if (aux == 1)
 		return NULL;
 
