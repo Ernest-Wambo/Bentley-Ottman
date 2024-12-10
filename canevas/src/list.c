@@ -29,7 +29,6 @@ static struct list_node_t * new_list_node(void * data) {
 void * get_list_node_data(const struct list_node_t * node) {
 	assert(node);
 	// TODO
-
 	return node->data;
 }
 
@@ -328,14 +327,13 @@ void * list_remove_node(struct list_t * L, struct list_node_t * node) {
 struct list_node_t * list_find_node(struct list_t * L, void * data) {
 	assert(L);
 	// TODO
-	struct list_t * aux = L;
-	while(get_list_head(aux) != NULL) {
-		if( get_list_node_data(get_list_head(aux)) == data) {
-			return data;
+	struct list_node_t * current = get_list_head(L);
+
+	while (current != NULL) {
+		if (get_list_node_data(current) == data) {
+			return current;
 		}
-		else {
-			set_list_head(aux, get_successor(get_list_head(aux)));
-		}
+		current = get_successor(current);
 	}
 	return NULL;
 }
@@ -346,7 +344,7 @@ void list_swap_nodes_data(struct list_node_t * node1, struct list_node_t * node2
 	// TODO
 
 	void * aux = get_list_node_data(node1);
-	set_list_node_data(node1, node2);
+	set_list_node_data(node1, get_list_node_data(node2));
 	set_list_node_data(node2, aux);
 
 }

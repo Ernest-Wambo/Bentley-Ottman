@@ -840,9 +840,6 @@ static int compare_lists(struct list_t * l1, void * l2[], unsigned int size) {
 }
 
 void test_list_insert_last() {
-
-	printf(" GET TEST LIST INSERT LAST \n");
-
 	int * i1 = malloc(sizeof(int));
 	int * i2 = malloc(sizeof(int));
 	int * i3 = malloc(sizeof(int));
@@ -864,8 +861,6 @@ void test_list_insert_last() {
 }
 
 void test_new_list_node() {
-
-	printf("\n\n GET TEST NEW LIST NODE \n\n");
 	int data = 4;
 	void * test_data = &data;
 	struct list_node_t * node  = new_list_node(&test_data);
@@ -890,7 +885,6 @@ void test_new_list_node() {
 
 void test_get_list_node_data() {
 
-	printf("\n\n TEST GET LIST NODE DATA \n\n");
 	int test_data = 4;
 	struct list_node_t * node = new_list_node(&test_data);
 	if(node == NULL) {
@@ -910,7 +904,6 @@ void test_get_list_node_data() {
 
 void test_get_successor() {
 
-	printf("\n\n TEST GET SUCCESSOR \n\n");
 	int value1 = 4;
 	int value2 = 9;
 	void * data1 = &value1;
@@ -959,14 +952,6 @@ void test_get_successor() {
 		free(noeud_unique);
 	}
 
-	// Test: NULL input
-	/* if (get_successor(NULL) == NULL) {
-		printf("Test passed: No crash when input node is NULL.\n");
-	} else {
-		printf("Test failed: Unexpected behavior when input node is NULL.\n");
-	}
-	*/
-
 	// Free allocated memory
 	free(node1);
 	free(node2);
@@ -975,7 +960,6 @@ void test_get_successor() {
 
 void test_get_predecessor() {
 
-	printf("\n\n TEST GET PREDECESSOR \n\n");
 		int value1 = 4;
 		int value2 = 9;
 		void * data1 = &value1;
@@ -1023,7 +1007,6 @@ void test_get_predecessor() {
 
 void test_set_list_node_data() {
 
-	printf("\n\n TEST SET LIST NODE DATA \n\n");
 	int value1 = 4;
 	int value2 = 9;
 	void * data1 = &value1;
@@ -1045,27 +1028,11 @@ void test_set_list_node_data() {
 		printf("Test set_list_node_data passed !\n");
 	}
 
-	/*// Test : noeud null
-	struct list_node_t * noeudNull = NULL;
-	set_list_node_data(noeudNull, data2);
-	printf("Test passed for Null node \n");
-	*/
-
-	// Test cas: null data
-	/* set_list_node_data(aux, NULL);
-	if(aux->data != NULL) {
-		printf("Test failed, node data isn't null \n");
-	}else {
-		printf("Test passed, node data is null \n");
-	}
-	*/
-
 	free(aux);
 }
 
 void test_set_successor() {
 
-	printf("\n\nSET SUCCESSOR \n \n");
 	int value1 = 4;
 	int value2 = 9;
 	int value3 = 7;
@@ -1115,7 +1082,7 @@ void test_set_successor() {
 
 }
 void test_set_predecessor() {
-	printf("\n\nSET Predecessor \n \n");
+
 	int value1 = 4;
 	int value2 = 9;
 	int value3 = 7;
@@ -1156,7 +1123,7 @@ void test_set_predecessor() {
 }
 
 void test_new_list() {
-	printf("\nTEST NEW LIST \n");
+
 	struct list_t * L = new_list();
 
 	if(L->head != NULL) {
@@ -1253,7 +1220,7 @@ void test_get_list_tail() {
 	// cas de liste vide
 
 	if( get_list_tail(L) == NULL ) {
-		printf("Test get tail passed pour list vide \n");
+		printf("Test passed : get list tail \n");
 	}
 
 	int value1 = 4;
@@ -1266,11 +1233,11 @@ void test_get_list_tail() {
 
 	// cas liste 1 element
 
-	if(get_list_node_data(get_list_tail(L)) == data2) {
-		printf("Test passed pour list peuplee get tail\n");
+	if(get_list_node_data(get_list_tail(L)) == data1) {
+		printf("Test passed: liste 1 elmt - get list tail\n");
 	}
 	else {
-		printf("Test failed ! get list head \n");
+		printf("Test failed:  liste 1 elmt - get list tail \n");
 	}
 
 	list_insert_last(L, data2);
@@ -1390,27 +1357,30 @@ void test_set_list_tail() {
 
 	set_list_tail(L, node1);
 
-	if(get_list_node_data(get_list_head(L)) == data1) {
-		printf("Test passed : for list vide set list tail \n");
+	if(get_list_node_data(get_list_tail(L)) == data1) {
+		printf("Test passed : for list vide - set list tail \n");
 	}
 
 	// cas list a un element
 	struct list_node_t * node2 = new_list_node(data2);
 
 	set_list_tail(L, node2);
-	if(get_list_node_data(get_list_head(L)) == data2) {
-		printf("Test passed : for list with one element set list tail \n");
+	if(get_list_node_data(get_list_tail(L)) == data2) {
+		printf("Test passed : for list with one element - set list tail \n");
+	}
+	else {
+		printf("Test failed: for test - set list tail");
 	}
 
 
 }
 
 // i don't know what to put at the place of free data yet so i will comment the entire TEST !!
-/*
+
 void test_delete_list() {
 	struct list_t *L = new_list();
 
-	delete_list(L, freeData);
+	delete_list(L, freeInt);
 
 	// cas list vide
 	if (get_list_size(L) == 0 && get_list_head(L) == NULL && get_list_tail(L) == NULL) {
@@ -1426,7 +1396,7 @@ void test_delete_list() {
 
 	list_insert_last(L, data);
 
-	delete_list(L, free_data);
+	delete_list(L, freeInt);
 
 
 	if (get_list_size(L) == 0 && get_list_head(L) == NULL && get_list_tail(L) == NULL) {
@@ -1445,7 +1415,7 @@ void test_delete_list() {
 	list_insert_last(L, data1);
 	list_insert_last(L, data2);
 
-	delete_list(L, free_data);
+	delete_list(L, freeInt);
 
 	if (get_list_size(L) == 0 && get_list_head(L) == NULL && get_list_tail(L) == NULL) {
 		printf("Test passed: delete_list on multiple nodes.\n");
@@ -1455,43 +1425,291 @@ void test_delete_list() {
 
 
 }
-*/
+
 
 // je manque d'information sur la fonction viewData du coup je ne peux pas l'utiliser
-/*
+
 void test_view_list() {
-	// liste vide
+	// cas liste vide
 	struct list_t * L = new_list();
 	printf("Cas d'une liste vide :");
-	view_list(L, viewData);
+	view_list(L, viewInt);
 	printf("\n");
 
-	// un noeud
+	// cas un noeud
 	int value1 = 4;
 	void *data1 = malloc(sizeof(int));
 	*(int *)data1 = value1;
-	list_insert_last(L, data1);  // Insert one node with value 42
+	list_insert_last(L, data1);
 	printf("cas d'une liste à 1 element :\n");
-	view_list(L, viewData);
+	view_list(L, viewInt);
 	printf("\n");
 
-	// noeud multiple
+	// cas noeud multiple
 	int value2 = 13;
 	void *data2 = malloc(sizeof(int));
 	*(int *)data2 = value2;
 	list_insert_last(L, data2);
 	printf("cas liste a noeud multiple :\n");
-	view_list(L, viewData);
+	view_list(L, viewInt);
 	printf("\n");
 
 	free(data1);
 	free(data2);
 	free(L);
 }
-*/
+
+
+void test_list_insert_first() {
+	struct list_t *L = new_list();
+
+	int value1 = 11, value2 = 22, value3 = 33;
+	void *data1 = &value1, *data2 = &value2, *data3 = &value3;
+
+	// Cas: Insérer dans une liste vide
+	list_insert_first(L, data1);
+	if (get_list_size(L) == 1 && get_list_node_data(get_list_head(L)) != data1) {
+		printf("Test failed: Insertion dans une liste vide\n");
+	}
+
+	// Cas: Ajouter un deuxième élément en tête
+	list_insert_first(L, data2);
+	if (get_list_size(L) == 2 && get_list_node_data(get_list_head(L)) != data2) {
+		printf("Test failed: Insertion d'un deuxième élément\n");
+	}
+
+	// Cas: Ajouter un troisième élément en tête
+	list_insert_first(L, data3);
+	if (get_list_size(L) == 3 && get_list_node_data(get_list_head(L)) != data3) {
+			printf("Test failed: Insertion d'un troisième élément\n");
+		}
+
+		// Vérification finale: Parcourir la liste pour valider l'ordre
+		struct list_node_t * current = get_list_head(L);
+		if (get_list_node_data(current) == data3 &&
+			get_list_node_data(get_successor(current)) == data2 &&
+			get_list_node_data(get_successor(get_successor(current))) == data1) {
+			printf("Test passed: Ordre des éléments correct - test list insert first\n");
+			} else {
+				printf("Test failed: Ordre des éléments incorrect - test list insert first\n");
+			}
+
+		free(L);
+}
+
+void test_list_insert_after() {
+    struct list_t * L = new_list();
+    int value1 = 11, value2 = 22, value3 = 33;
+    void *data1 = &value1, *data2 = &value2, *data3 = &value3;
+
+    // Cas: Insertion après un nœud dans une liste peuplée
+    list_insert_first(L, data1);
+    struct list_node_t * head = get_list_head(L);
+    list_insert_after(L, data2, head);
+
+    if (!(get_list_size(L) == 2 && get_list_node_data(get_successor(head)) == data2)) {
+        printf("Test failed: Insertion après le premier élément\n");
+    }
+
+    // Cas: Insertion au milieu
+    struct list_node_t * secondNode = get_successor(head);
+    list_insert_after(L, data3, secondNode);
+
+    if (!(get_list_size(L) == 3 &&
+        get_list_node_data(get_successor(secondNode)) == data3)) {
+        printf("Test failed: Insertion au milieu\n");
+    }
+
+    // Vérification finale de l'ordre des éléments
+    struct list_node_t * current = get_list_head(L);
+    if (get_list_node_data(current) == data1 &&
+        get_list_node_data(get_successor(current)) == data2 &&
+        get_list_node_data(get_successor(get_successor(current))) == data3) {
+        printf("Test passed: Ordre correct - test_list_insert_after \n");
+    } else {
+        printf("Test failed: Ordre incorrect - test_list_insert_after \n");
+    }
+    free(L);
+}
+
+void test_list_remove_first() {
+	struct list_t * L = new_list();
+
+	// Test 2 : Liste avec un seul élément
+	int value1 = 3;
+	list_insert_first(L, &value1);
+	void * data = list_remove_first(L);
+	if (!(data == &value1 && get_list_head(L) == NULL && get_list_size(L) == 0)) {
+		printf("Test failed: Suppression sur une liste avec un seul élément\n");
+	}
+
+	// Test 3 : Liste avec plusieurs éléments
+	int value2 = 11, value3 = 22;
+	list_insert_first(L, &value2);
+	list_insert_first(L, &value3);
+	data = list_remove_first(L);
+	if (!(data == &value3 && get_list_node_data(get_list_head(L)) == &value2 && get_list_size(L) == 1)) {
+		printf("Test failed: Suppression sur une liste avec plusieurs éléments\n");
+	}
+	else {
+		printf("Test passed : test_list_remove_first \n");
+	}
+
+	free(L);
+}
+
+void test_list_remove_last() {
+	struct list_t * L = new_list();
+
+	// cas 2 : Liste avec un seul élément
+	int value1 = 42;
+	list_insert_last(L, &value1);
+	void * data = list_remove_last(L);
+	if (!(data == &value1 && get_list_head(L) == NULL && get_list_tail(L) == NULL && get_list_size(L) == 0)) {
+		printf("Test failed: Suppression sur une liste avec un seul élément\n");
+	}
+
+	// cas 3 : Liste avec plusieurs éléments
+	int value2 = 11, value3 = 22;
+	list_insert_last(L, &value2);
+	list_insert_last(L, &value3);
+	data = list_remove_last(L);
+	if (!(data == &value3 && get_list_node_data(get_list_tail(L)) == &value2 && get_list_size(L) == 1)) {
+		printf("Test failed: Suppression sur une liste avec plusieurs éléments\n");
+	}
+
+	// cas 4 : Vérification des pointeurs après suppression du dernier élément
+	data = list_remove_last(L);
+	if (data == &value2 && get_list_head(L) == NULL && get_list_tail(L) == NULL && get_list_size(L) == 0) {
+		printf("Test passed: - test list remove last\n");
+	} else {
+		printf("Test failed: Suppression du dernier élément\n");
+	}
+
+	free(L);
+}
+
+void test_list_remove_node() {
+	struct list_t * L = new_list();
+
+	int value1 = 10, value2 = 20, value3 = 30;
+	void *data1 = &value1, *data2 = &value2, *data3 = &value3;
+
+	// Ajouter des éléments dans la liste
+	struct list_node_t *node1 = new_list_node(data1);
+	struct list_node_t *node2 = new_list_node(data2);
+	struct list_node_t *node3 = new_list_node(data3);
+
+	set_list_head(L, node1);
+	set_list_tail(L, node3);
+	set_successor(node1, node2);
+	set_successor(node2, node3);
+	set_predecessor(node2, node1);
+	set_predecessor(node3, node2);
+	set_list_size(L, 3);
+
+	// Cas 1 : Supprimer le nœud tête
+	void * removedData = list_remove_node(L, node1);
+	if (!(removedData == data1 && get_list_head(L) == node2 && get_list_size(L) == 2)) {
+		printf("Test failed: Remove head node\n");
+	}
+
+	// Cas 2 : Supprimer le nœud queue
+	removedData = list_remove_node(L, node3);
+	if (!(removedData == data3 && get_list_tail(L) == node2 && get_list_size(L) == 1)) {
+		printf("Test failed: Remove tail node\n");
+	}
+
+	// Cas 3 : Supprimer un nœud intermédiaire
+	list_insert_last(L, data3);
+	removedData = list_remove_node(L, node2);
+	if (!(removedData == data2 && get_list_head(L) == get_list_tail(L) && get_list_size(L) == 1)) {
+		printf("Test failed: Remove intermediate node\n");
+	}
+
+	// Cas 4 : Liste vide après suppression
+	list_remove_node(L, get_list_head(L));
+	if (get_list_size(L) == 0 && get_list_head(L) == NULL && get_list_tail(L) == NULL) {
+		printf("Test passed: - test list remove node\n");
+	} else {
+		printf("Test failed: List empty after removing all nodes\n");
+	}
+
+	free(L);
+}
+
+void test_list_find_node() {
+	struct list_t * L = new_list();
+
+	int value1 = 10, value2 = 20, value3 = 30;
+	void *data1 = &value1, *data2 = &value2, *data3 = &value3;
+
+	struct list_node_t * node1 = new_list_node(data1);
+	struct list_node_t * node2 = new_list_node(data2);
+	struct list_node_t * node3 = new_list_node(data3);
+
+	set_list_head(L, node1);
+	set_list_tail(L, node3);
+	set_successor(node1, node2);
+	set_successor(node2, node3);
+	set_predecessor(node2, node1);
+	set_predecessor(node3, node2);
+	set_list_size(L, 3);
+
+	// Test pour un élément présent
+	struct list_node_t * found = list_find_node(L, data2);
+	if (found == node2) {
+		printf("Test passed: Node found in the list\n");
+	} else {
+		printf("Test failed: Node not found in the list\n");
+	}
+
+	// Test pour un élément absent
+	int value4 = 40;
+	void *data4 = &value4;
+	found = list_find_node(L, data4);
+	if (found == NULL) {
+		printf("Test passed: Node not found for absent data\n");
+	} else {
+		printf("Test failed: Unexpected node found\n");
+	}
+
+	free(L);
+}
+
+void test_list_swap_nodes_data() {
+	int value1 = 42, value2 = 99;
+	void * data1 = &value1, * data2 = &value2;
+
+	struct list_node_t * node1 = new_list_node(data1);
+	struct list_node_t * node2 = new_list_node(data2);
+
+	// Vérification avant l'échange
+	printf("Before swap: Node1 = %d, Node2 = %d\n", *(int *)get_list_node_data(node1), *(int *)get_list_node_data(node2));
+
+	list_swap_nodes_data(node1, node2);
+
+	// Vérification après l'échange
+	printf("After swap: Node1 = %d, Node2 = %d\n", *(int *)get_list_node_data(node1), *(int *)get_list_node_data(node2));
+
+	// Vérification des résultats
+	if (*(int *)get_list_node_data(node1) == 99 && *(int *)get_list_node_data(node2) == 42) {
+		printf("Test passed: list_swap_nodes_data\n");
+	} else {
+		printf("Test failed: list_swap_nodes_data\n");
+	}
+
+	free(node1);
+	free(node2);
+}
 
 
 int test_list() {
+	printf("-------------------------\n");
+	printf("-------------------------\n");
+	printf(" ***DEBUT TEST LIST*** \n");
+	printf("-------------------------\n");
+	printf("-------------------------\n");
 	test_new_list_node();
 	printf("-------------------------\n");
 	test_list_insert_last();
@@ -1528,13 +1746,27 @@ int test_list() {
 	printf("-------------------------\n");
 	test_set_list_tail();
 	printf("-------------------------\n");
-	/*
 	test_delete_list();
 	printf("-------------------------\n");
 	test_view_list();
 	printf("-------------------------\n");
-	*/
-
+	test_list_insert_first();
+	printf("-------------------------\n");
+	test_list_insert_after();
+	printf("-------------------------\n");
+	test_list_remove_first();
+	printf("-------------------------\n");
+	test_list_remove_last();
+	printf("-------------------------\n");
+	test_list_remove_node();
+	printf("-------------------------\n");
+	test_list_find_node();
+	printf("-------------------------\n");
+	test_list_swap_nodes_data();
+	printf("-------------------------\n");
+	printf("***FIN DE TEST LIST*** \n");
+	printf("-------------------------\n");
+	printf("-------------------------\n");
 
 	return 0;
 }
