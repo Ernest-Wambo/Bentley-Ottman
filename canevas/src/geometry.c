@@ -124,18 +124,10 @@ int point_precedes(const void * p1, const void * p2) {
 
 	struct Point * p2p = (struct Point *)p2;
 
-/*	p1p->x = get_x(p1);
-	p1p->y = get_y(p1);
-
-	p2p->x = get_x(p2);
-	p2p->y = get_y(p2);
-
-	*/
-
 	if(lt(p1p->x, p2p->x) == 1)
-		return 0;
+		return 1;
 	if(eq(p1p->x, p2p->x) == 1 && gt(p1p->y, p2p->y) == 1)
-
+		return 1;
 	return 0;
 
 }
@@ -149,7 +141,44 @@ int segment_precedes(const struct Segment * s1, const struct Segment * s2, struc
 		   lte(x0, rmax(get_x(get_endpoint1(s2)), get_x(get_endpoint2(s2)))));
 
 	// TODO
+	struct Rational eps ={1, 100000000000LL};
+	// je garde tout les point de chaque segment dans des espace de stockage pour une meilleur manip
+	struct Point * s1Endpoint1 = s1->endpoint1;
+	struct Point * s1Endpoint2 = s1->endpoint2;
 
+	struct Point * s2Endpoint1 = s2->endpoint1;
+	struct Point * s2Endpoint2 = s2->endpoint2;
+
+	// i calculate the gradient of the slop dy/dx(m) = (y2-y1)/(x2-x1) hoping to use it in y = mx + c where x = x0 and the y is to be calculated.
+
+	struct Rational dx1 = rsub(s1Endpoint2->x, s1Endpoint1->x);
+	struct Rational dy1 = rsub(s1Endpoint2->y, s1Endpoint1->y);
+
+	struct Rational Gradient1 = rdiv(dy1, dx1);
+
+	// using the value of the gradient i calculate the coordinate of c for segment 1 and complete the point
+	struct Rational c1 = rsub(s1Endpoint1->y, rmul(Gradient1, s1Endpoint1->x));
+	struct Rational y1 = radd(rmul(Gradient1, x0), c1);
+
+
+
+	// same for the second segment....
+	struct Rational dx2 = rsub(s2Endpoint2->x, s2Endpoint1->x);
+	struct Rational dy2 = rsub(s2Endpoint2->y, s2Endpoint1->y);
+
+	struct Rational Gradient2 = rdiv(dy2, dx2);
+
+	struct Rational c2 = rsub(s2Endpoint1->y, rmul(Gradient2, s2Endpoint1->x));
+	struct Rational y2 = radd(rmul(Gradient2, x0), c2);
+
+
+	// compare both to see which one precede the other
+	if(gt(y1, y2)) return 1;
+	if(eq(y1, y2)) {
+		return segment_precedes(s1, s2, radd(eps,x0));
+	}
+
+	return 0;
 }
 
 /**
