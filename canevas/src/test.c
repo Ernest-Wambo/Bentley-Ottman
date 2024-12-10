@@ -841,7 +841,7 @@ static int compare_lists(struct list_t * l1, void * l2[], unsigned int size) {
 
 void test_list_insert_last() {
 
-	printf("\n\n GET TEST LIST INSERT LAST \n\n");
+	printf(" GET TEST LIST INSERT LAST \n");
 
 	int * i1 = malloc(sizeof(int));
 	int * i2 = malloc(sizeof(int));
@@ -1174,32 +1174,26 @@ void test_new_list() {
 }
 
 void test_list_is_empty() {
-	printf("\nTEST LIST IS EMPTY\n");
 	struct list_t * L = new_list();
 
 	// cas list vide :
 	if(list_is_empty(L) == 0) {
-		printf(" Test failed sur liste vide");
+		printf(" Test failed : sur liste vide test list is empty");
 	}
 	// cas list non vide :
 
 	int value1 = 4;
-
-
-
 	void * data1 = &value1;
-
-
 	list_insert_last(L, data1);
-
-
 	if(list_is_empty(L) == 1) {
-		printf(" Test failed car la list n'est pas vide\n");
+		printf(" Test failed : car la list n'est pas vide\n");
 	}
 	else {
-		printf("Test list is empty passed !\n");
+		printf("Test passed list is empty !\n");
 	}
+	free(L);
 }
+
 void test_get_list_size() {
 	struct list_t * L = new_list();
 
@@ -1221,22 +1215,327 @@ void test_get_list_size() {
 	}
 	else
 		printf("Get list size passed !\n");
+	free(L);
 
 }
+
+void test_get_list_head() {
+	struct list_t * L = new_list();
+
+	// cas de liste vide
+
+	if( get_list_head(L) == NULL ) {
+		printf("Test passed: pour liste vide get list head \n");
+	}
+
+	int value1 = 4;
+	int value2 = 9;
+
+	void * data1 = &value1;
+	void * data2 = &value2;
+
+	list_insert_last(L, data1); list_insert_last(L, data2);
+
+	// cas liste peuple de noeud..
+
+	if(get_list_node_data(get_list_head(L)) == data1) {
+		printf("Test passed pour list peuplee get head \n");
+	}
+	else {
+		printf("Test failed ! get list head \n");
+	}
+	free(L);
+}
+
+void test_get_list_tail() {
+	struct list_t * L = new_list();
+
+	// cas de liste vide
+
+	if( get_list_tail(L) == NULL ) {
+		printf("Test get tail passed pour list vide \n");
+	}
+
+	int value1 = 4;
+	int value2 = 9;
+
+	void * data1 = &value1;
+	void * data2 = &value2;
+
+	list_insert_last(L, data1);
+
+	// cas liste 1 element
+
+	if(get_list_node_data(get_list_tail(L)) == data2) {
+		printf("Test passed pour list peuplee get tail\n");
+	}
+	else {
+		printf("Test failed ! get list head \n");
+	}
+
+	list_insert_last(L, data2);
+
+	// cas list element multiple
+
+	struct list_node_t * tail = get_list_tail(L);
+	if (tail != NULL && get_list_node_data(tail) == data2) {
+		printf("Test passed: get_list_tail() correctly returned the last node in a multi-element list.\n");
+	} else {
+		printf("Test failed: get_list_tail() did not return the correct tail for a multi-element list.\n");
+	}
+
+	free(L);
+}
+
+void test_increase_list_size() {
+	struct list_t * L = new_list();
+	increase_list_size(L); increase_list_size(L);
+	if(get_list_size(L) == 2) {
+		printf("Test passed : increase_list_size\n");
+	}
+	else {
+		printf("Test failed : increase list size \n");
+	}
+}
+
+void test_decrease_list_size() {
+	struct list_t * L = new_list();
+
+	// cas list vide ::
+	decrease_list_size(L);
+	if(get_list_size(L) == 0) {
+		printf("Test passed with zero element doesn't decrease: decrease_list_size\n");
+	}
+	// cas list non vide ::
+	int value1 = 4;
+	void * data1 = &value1;
+	int value2 = 9;
+	void * data2 = &value2;
+
+	list_insert_last(L, data1);
+	list_insert_last(L, data2);
+
+	decrease_list_size(L);
+	if(get_list_size(L) == 1) {
+		printf("Test passed : decrease_list_size\n");
+	}
+	else {
+		printf("Test failed : decrease list size \n");
+	}
+	free(L);
+}
+
+void test_set_list_size() {
+	struct list_t * L = new_list();
+	unsigned int size1 = 8;
+
+
+	// cas taille +ve
+	set_list_size(L, size1);
+
+	if(get_list_size(L) == 8) {
+		printf("Test passed : postive size set list size \n");
+	}
+	else {
+		printf("Test failed : positive size set list size \n");
+	}
+	free(L);
+
+}
+
+void test_set_list_head() {
+
+	struct list_t * L = new_list();
+
+	// cas list vide :::
+	int value1 = 4;
+	int value2 = 9;
+
+
+	void * data1 = &value1;
+	void * data2 = &value2;
+
+	struct list_node_t * node1 = new_list_node(data1);
+
+	set_list_head(L, node1);
+
+	if(get_list_node_data(get_list_head(L)) == data1) {
+		printf("Test passed : for list vide set list head \n");
+	}
+
+	// cas list a un element
+	struct list_node_t * node2 = new_list_node(data2);
+
+	set_list_head(L, node2);
+	if(get_list_node_data(get_list_head(L)) == data2) {
+		printf("Test passed : for list with one element set list head \n");
+	}
+
+free(L);
+}
+
+void test_set_list_tail() {
+
+	struct list_t * L = new_list();
+
+	// cas list vide :::
+	int value1 = 4;
+	int value2 = 9;
+
+
+	void * data1 = &value1;
+	void * data2 = &value2;
+
+	struct list_node_t * node1 = new_list_node(data1);
+
+	set_list_tail(L, node1);
+
+	if(get_list_node_data(get_list_head(L)) == data1) {
+		printf("Test passed : for list vide set list tail \n");
+	}
+
+	// cas list a un element
+	struct list_node_t * node2 = new_list_node(data2);
+
+	set_list_tail(L, node2);
+	if(get_list_node_data(get_list_head(L)) == data2) {
+		printf("Test passed : for list with one element set list tail \n");
+	}
+
+
+}
+
+// i don't know what to put at the place of free data yet so i will comment the entire TEST !!
+/*
+void test_delete_list() {
+	struct list_t *L = new_list();
+
+	delete_list(L, freeData);
+
+	// cas list vide
+	if (get_list_size(L) == 0 && get_list_head(L) == NULL && get_list_tail(L) == NULL) {
+		printf("Test passed: delete_list sur liste vide.\n");
+	} else {
+		printf("Test failed: delete_list sur liste vide.\n");
+	}
+
+	// cas list a un noeud
+	int value = 42;
+	void *data = malloc(sizeof(int));
+	*(int *)data = value;
+
+	list_insert_last(L, data);
+
+	delete_list(L, free_data);
+
+
+	if (get_list_size(L) == 0 && get_list_head(L) == NULL && get_list_tail(L) == NULL) {
+		printf("Test passed: delete_list pour list a un noeud.\n");
+	} else {
+		printf("Test failed: delete_list  pour list a un noeud.\n");
+	}
+
+	// cas list à noeud multiple
+	int value1 = 42, value2 = 99;
+	void * data1 = malloc(sizeof(int));
+	void * data2 = malloc(sizeof(int));
+	*(int *)data1 = value1;
+	*(int *)data2 = value2;
+
+	list_insert_last(L, data1);
+	list_insert_last(L, data2);
+
+	delete_list(L, free_data);
+
+	if (get_list_size(L) == 0 && get_list_head(L) == NULL && get_list_tail(L) == NULL) {
+		printf("Test passed: delete_list on multiple nodes.\n");
+	} else {
+		printf("Test failed: delete_list on multiple nodes.\n");
+	}
+
+
+}
+*/
+
+// je manque d'information sur la fonction viewData du coup je ne peux pas l'utiliser
+/*
+void test_view_list() {
+	// liste vide
+	struct list_t * L = new_list();
+	printf("Cas d'une liste vide :");
+	view_list(L, viewData);
+	printf("\n");
+
+	// un noeud
+	int value1 = 4;
+	void *data1 = malloc(sizeof(int));
+	*(int *)data1 = value1;
+	list_insert_last(L, data1);  // Insert one node with value 42
+	printf("cas d'une liste à 1 element :\n");
+	view_list(L, viewData);
+	printf("\n");
+
+	// noeud multiple
+	int value2 = 13;
+	void *data2 = malloc(sizeof(int));
+	*(int *)data2 = value2;
+	list_insert_last(L, data2);
+	printf("cas liste a noeud multiple :\n");
+	view_list(L, viewData);
+	printf("\n");
+
+	free(data1);
+	free(data2);
+	free(L);
+}
+*/
 
 
 int test_list() {
 	test_new_list_node();
+	printf("-------------------------\n");
 	test_list_insert_last();
+	printf("-------------------------\n");
 	test_get_list_node_data();
+	printf("-------------------------\n");
 	test_get_successor();
+	printf("-------------------------\n");
 	test_get_predecessor();
+	printf("-------------------------\n");
 	test_set_list_node_data();
+	printf("-------------------------\n");
 	test_set_successor();
+	printf("-------------------------\n");
 	test_set_predecessor();
+	printf("-------------------------\n");
 	test_new_list();
+	printf("-------------------------\n");
 	test_list_is_empty();
+	printf("-------------------------\n");
 	test_get_list_size();
+	printf("-------------------------\n");
+	test_get_list_head();
+	printf("-------------------------\n");
+	test_get_list_tail();
+	printf("-------------------------\n");
+	test_increase_list_size();
+	printf("-------------------------\n");
+	test_decrease_list_size();
+	printf("-------------------------\n");
+	test_set_list_size();
+	printf("-------------------------\n");
+	test_set_list_head();
+	printf("-------------------------\n");
+	test_set_list_tail();
+	printf("-------------------------\n");
+	/*
+	test_delete_list();
+	printf("-------------------------\n");
+	test_view_list();
+	printf("-------------------------\n");
+	*/
+
+
 	return 0;
 }
 
@@ -1452,7 +1751,11 @@ int test_geometry(){
 }
 
 
-
+/*
+ * int houda = malloc(sizeof(int))
+ * if(houda){
+ *
+ */
 
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// MAIN /////////////////////////////////
