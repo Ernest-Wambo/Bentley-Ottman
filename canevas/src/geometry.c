@@ -283,7 +283,37 @@ struct Point * get_intersection_point(const struct Segment * s1, const struct Se
 	if (aux == 0) return NULL;
 	if (aux == 2)
 		ShowMessage("violation de l'hypothèse de notre algorithme : pas plus qu'un événement sur un seul point.", exit_erreur_geometrie);
-	if (aux == 1)
-		return NULL;
+	if (aux == 1) {
 
+		const struct Point * A = get_endpoint1(s1);
+		const struct Point * B = get_endpoint2(s1);
+		const struct Point * C = get_endpoint1(s2);
+		const struct Point * D = get_endpoint2(s2);
+
+		struct Rational det = rsub(rmul(rsub(B->x, A->x), rsub(D->y, C->y)),
+								   rmul(rsub(B->y, A->y), rsub(D->x, C->x)));
+
+		struct Rational t = rdiv(rsub(rmul(rsub(C->x, A->x), rsub(D->y, C->y)),
+									 rmul(rsub(C->y, A->y), rsub(D->x, C->x))), det);
+
+		struct Rational u = rdiv(rsub(rmul(rsub(C->x, A->x), rsub(B->y, A->y)),
+									  rmul(rsub(C->y, A->y), rsub(B->x, A->x))), det);
+
+		simplify(&t); simplify(&u);
+
+		struct Rational zero = {0,1}, one = {1, 1}; ;
+
+		if (gte(t, zero ) && lte(t, one) &&
+		   gte(u, zero) && lte(u, one)) {
+
+			// Calcul du point d'intersection
+			struct Point * intersection = malloc(sizeof(struct Point));
+			intersection->x = radd(A->x, rmul(t, rsub(B->x, A->x)));
+			intersection->y = radd(A->y, rmul(t, rsub(B->y, A->y)));
+			return intersection;
+		   }
+	}
+
+
+	return NULL;
 }
