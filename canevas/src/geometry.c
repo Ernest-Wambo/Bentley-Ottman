@@ -314,6 +314,5 @@ struct Point * get_intersection_point(const struct Segment * s1, const struct Se
 		   }
 	}
 
-
 	return NULL;
 }
