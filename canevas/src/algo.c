@@ -17,7 +17,10 @@
 struct list_t * load_segments(const char * input_filename) {
 	// TODO
 	struct list_t * L = new_list();
-	FILE * ptr = fopen(input_filename, "r");
+	char fichier[100];
+	snprintf(fichier, 100, "data/%s", input_filename);
+
+	FILE * ptr = fopen(fichier, "r");
 
 	if(ptr == NULL) {
 		fprintf(stderr, "Fichier non ouvert");
@@ -74,6 +77,7 @@ struct list_t * load_segments(const char * input_filename) {
 
 void save_intersections(const char * output_filename, const struct list_t * intersections) {
 	// TODO
+
 }
 
 struct list_t * all_pairs(const struct list_t * segments) {

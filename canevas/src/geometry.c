@@ -53,7 +53,7 @@ void print_point(const void * p) {
 	printf(", ");
 
 	print_rational(pt->y);
-	printf(")\n");
+	printf(")");
 
 
 }
@@ -109,8 +109,9 @@ void print_segment(const void * s) {
 	// TODO
 	struct Segment * seg = (struct Segment *)s;
 
-	printf("{\n");
+	printf("{");
 	print_point(seg->endpoint1);
+	printf(", ");
 	print_point(seg->endpoint2);
 	printf("}\n");
 

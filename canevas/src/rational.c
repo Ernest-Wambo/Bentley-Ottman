@@ -64,12 +64,12 @@ void simplify(struct Rational * r) {
 	// TODO
 	const long long divisor = gcd(r->numerator, r->denominator);
 	if (divisor == 0) {
-		r->numerator = 0;
-		r->denominator = 1;
+		set_numerator(r, 0);
+		set_denominator(r, 1);
 	}
 	else {
-		r->numerator = r->numerator / divisor;
-		r->denominator = r->denominator / divisor;
+		set_numerator(r, get_numerator(*r)/divisor);
+		set_denominator(r, get_denominator(*r)/divisor);
 	}
 }
 
