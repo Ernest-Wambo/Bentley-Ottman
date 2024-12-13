@@ -77,12 +77,74 @@ struct list_t * load_segments(const char * input_filename) {
 
 void save_intersections(const char * output_filename, const struct list_t * intersections) {
 	// TODO
+	// chemin du fichier
+	char fichier[100];
+	snprintf(fichier, 100, "data/%s", output_filename);
+
+
+	FILE * ptr = fopen(fichier, "w");
+	if (!ptr) {
+		ShowMessage("Fichier non créé : pointeur NULL", 1);
+	}
+
+	// Cas liste vide
+	if (list_is_empty(intersections) == 1) {
+		fprintf(ptr, "Aucune intersection\n");
+		fclose(ptr);
+		return;
+	}
+
+	// Liste non vide
+	struct list_node_t * current = get_list_head(intersections);
+	while (current != NULL) {
+		struct Point * intersection = (struct Point *)get_list_node_data(current);
+		fprintf(ptr, "%lld/%lld, %lld/%lld\n",
+			   get_numerator(intersection->x), get_denominator(intersection->x),
+			   get_numerator(intersection->y), get_denominator(intersection->y));
+		current = get_successor(current);
+	}
+
+	fclose(ptr);
 
 }
 
 struct list_t * all_pairs(const struct list_t * segments) {
 	assert(segments);
 	// TODO
+
+	struct list_t * intersections = new_list();
+
+	// Parcours de la liste de segments
+	struct list_node_t * current1 = get_list_head(segments);
+
+	while (current1 != NULL) {
+		struct Segment * segment1 = (struct Segment *)get_list_node_data(current1);
+
+		struct list_node_t * current2 = get_successor(current1);
+
+		while (current2 != NULL) {
+
+			struct Segment * segment2 = (struct Segment *)get_list_node_data(current2);
+
+			// Vérifier s'il y a une intersection
+			struct Point * intersection = get_intersection_point(segment1, segment2);
+
+			if (intersection != NULL) {
+
+				// Ajouter le point d'intersection à la liste
+				struct Point * new_point = malloc(sizeof(struct Point));
+
+				*new_point = * intersection;
+				list_insert_last(intersections, new_point);
+			}
+
+			current2 = get_successor(current2);
+		}
+
+		current1 = get_successor(current1);
+	}
+
+	return intersections;
 }
 
 ///////////////////////////////////////////////////////////////////////////////

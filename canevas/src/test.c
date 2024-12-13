@@ -1982,13 +1982,28 @@ int test_geometry(){
 	return 0;
 }
 ///////////////////////////////////////////////////////////////////////
-//////////////////////////////// TEST JE sais pas /////////////////////
+//////////////////////////////// TEST ALGO /////////////////////
 ///////////////////////////////////////////////////////////////////////
+void test_load_segment() {
 
-void test_fichier() {
-	printf("Fichie simulation\n");
 	struct list_t * L = load_segments("input");
 	view_list(L, print_segment);
+}
+
+void test_save_intersection() {
+
+}
+void test_all_pairs() {
+
+}
+void test_algo() {
+	printf("------***TEST ALGO***-------\n");
+	test_load_segment();
+	printf("---------------------------------------\n");
+	test_save_intersection();
+	printf("---------------------------------------\n");
+	test_all_pairs();
+	printf("---------------------------------------\n");
 }
 
 
@@ -2000,6 +2015,6 @@ int main(int argc, char*argv[]) {
 	test_rational();
 	test_list();
 	test_geometry();
-	test_fichier();
+	test_algo();
 	return 0;
 }
