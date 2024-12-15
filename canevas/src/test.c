@@ -276,7 +276,7 @@ void test_gte(){
 	if (problem==0)
 		printf("gte test passed\n");
 	else
-		printf("gte test failed\n")
+		printf("gte test failed\n");
 }
 void test_lte(){
 	int problem=0;
@@ -1936,6 +1936,73 @@ void test_setter_geometry_segment()
 		printf("test setting endpoint passed\n");
 }
 
+void test_point_precedes()
+{
+	struct Point *p1,*p2;
+	struct Rational x,y;
+	int problem=0;
+	set_numerator(&x,1);
+	set_numerator(&y,2);
+	set_denominator(&x,1);
+	set_denominator(&y,1);
+	p1=new_point(x,y);
+	p2=new_point(y,x);
+	if(point_precedes(p1,p1)!=0)
+	{
+		problem=1;
+		printf("problem point precedes with a point that have the same values\n");
+	}
+	if(point_precedes(p1,p2)!=1)
+	{
+		problem=1;
+		printf("problem point precedes with the first point on the left\n");
+	}
+	if(point_precedes(p2,p1)!=0)
+	{
+		problem=1;
+		printf("problem point precedes with the first point on the right\n");
+	}
+	p2=new_point(x,x);
+	if(point_precedes(p1,p2)!=1)
+	{
+		problem=1;
+		printf("problem point precedes with same x and the one with biggest y on the left\n");
+	}
+	if(point_precedes(p2,p1)!=0)
+	{
+		problem=1;
+		printf("problem point precedes with same x and the one with biggest y on the right\n");
+	}
+	set_numerator(&x,-1);
+	p1=new_point(x,y);
+	if(point_precedes(p1,p2)!=1)
+	{
+		problem=1;
+		printf("problem point precedes with negative x on the left\n");
+	}
+	if(point_precedes(p2,p1)!=0)
+	{
+		problem=1;
+		printf("problem point precedes with negative x on the right\n");
+	}
+	set_numerator(&x,-2);
+	p2=new_point(x,y);
+	if(point_precedes(p1,p2)!=0)
+	{
+		problem=1;
+		printf("problem point precedes with double negative x with the smallest on the right\n");
+	}
+	if(point_precedes(p2,p1)!=1)
+	{
+		problem=1;
+		printf("problem point precedes with double negative x with the smallest on the left\n");
+	}
+	if (problem==1)
+		printf("test point precedes failed\n");
+	else
+		printf("test point precedes passed\n");
+}
+
 void test_geometry(){
   	test_new_point();
   	test_getter_geometry_point();
@@ -1955,6 +2022,7 @@ void test_geometry(){
 	p2=new_point(y,x);
 	s=new_segment(p1,p2);
 	print_segment(s);
+	test_point_precedes();
 }
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// TEST ALGO /////////////////////
