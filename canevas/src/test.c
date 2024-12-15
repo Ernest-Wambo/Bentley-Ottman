@@ -13,22 +13,20 @@
 /////////////////////////////////////////////////////////////////////////////
 /////////////////////////////// TEST RATIONAL ///////////////////////////////
 /////////////////////////////////////////////////////////////////////////////
-static int test_get_numerator()
+void test_get_numerator()
 {
 	struct Rational r;
 	r.numerator = 1;
 	if (r.numerator == get_numerator(r))
 	{
 		printf("get_numerator test passed\n");
-		return 0;
 	}
 	else
 	{
 		printf("problem get_numerator \n");
-		return 1;
 	}
 }
-static int test_get_denominator()
+void test_get_denominator()
 {
 	struct Rational r;
 	r.denominator = 2;
@@ -59,7 +57,7 @@ static int test_set_numerator()
 		return 0;
 	}
 }
-static int test_set_denominator()
+void test_set_denominator()
 {
 	struct Rational r;
 	r.denominator = 1;
@@ -67,16 +65,14 @@ static int test_set_denominator()
 	if (r.denominator != 3)
 	{
 		printf("problem set_denominator \n");
-		return 1;
 	}
 	else
 	{
 		printf("set_denominator test passed \n");
-		return 0;
 	}
 }
 
-static int test_simplify()
+void test_simplify()
 {
   	int problem=0;
 	struct Rational r;
@@ -120,10 +116,9 @@ static int test_simplify()
      	printf("simplify test passed\n");
     else
     	printf("simplify test failed\n");
-    return 0;
 }
 
-int test_gt(){
+void test_gt(){
   	int problem=0;
 	struct Rational r1;
 	set_numerator(&r1,10);
@@ -175,9 +170,8 @@ int test_gt(){
 		printf("gt test passed\n");
 	else
 		printf("gt test failed\n");
-	return 0;
 }
-int test_lt(){
+void test_lt(){
 	int problem=0;
 	struct Rational r1;
 	set_numerator(&r1,10);
@@ -229,10 +223,9 @@ int test_lt(){
 		printf("lt test passed\n");
 	else
 		printf("lt test failed\n");
-	return 0;
 }
 
-int test_gte(){
+void test_gte(){
   	int problem=0;
 	struct Rational r1;
 	set_numerator(&r1,10);
@@ -283,10 +276,9 @@ int test_gte(){
 	if (problem==0)
 		printf("gte test passed\n");
 	else
-		printf("gte test failed\n");
-	return 0;
+		printf("gte test failed\n")
 }
-int test_lte(){
+void test_lte(){
 	int problem=0;
 	struct Rational r1;
 	set_numerator(&r1,10);
@@ -338,10 +330,9 @@ int test_lte(){
 		printf("lte test passed\n");
 	else
 		printf("lte test failed\n");
-	return 0;
 }
 
-int test_eq(){
+void test_eq(){
 	int problem=0;
 	struct Rational r1;
 	set_numerator(&r1,10);
@@ -393,10 +384,9 @@ int test_eq(){
 		printf("eq test passed\n");
 	else
 		printf("eq test failed\n");
-	return 0;
 }
 
-int test_neq(){
+void test_neq(){
 	int problem=0;
 	struct Rational r1;
 	set_numerator(&r1,10);
@@ -448,10 +438,9 @@ int test_neq(){
 		printf("neq test passed\n");
 	else
 		printf("neq test failed\n");
-	return 0;
 }
 
-int test_radd(){
+void test_radd(){
   int problem=0;
   struct Rational r1,r2,r3;
   set_numerator(&r1,5);
@@ -479,10 +468,9 @@ int test_radd(){
     printf("radd test failed\n");
   else
     printf("radd test passed\n");
-  return 0;
   }
 
-int test_rsub(){
+void test_rsub(){
   int problem=0;
   struct Rational r1,r2,r3;
   set_numerator(&r1,5);
@@ -539,10 +527,9 @@ int test_rsub(){
     printf("rsub test failed\n");
   else
     printf("rsub test passed\n");
-  return 0;
 }
 
-int test_rdiv(){
+void test_rdiv(){
   int problem=0;
   struct Rational r1,r2,r3;
   set_numerator(&r1,10);
@@ -602,10 +589,9 @@ int test_rdiv(){
     printf("rdiv test failed\n");
   else
     printf("rdiv test paseed\n");
-  return 0;
 }
 
-int test_rmul(){
+void test_rmul(){
   int problem=0;
   struct Rational r1,r2,r3;
   set_numerator(&r1,10);
@@ -646,10 +632,9 @@ int test_rmul(){
     printf("rmul test failed\n");
   else
     printf("rmul test paseed\n");
-  return 0;
   }
 
-int test_rmin(){
+void test_rmin(){
   int problem=0;
   struct Rational r1,r2,r3;
   set_numerator(&r1,10);
@@ -703,10 +688,9 @@ int test_rmin(){
     printf("test rmin failed\n");
   else
     printf("test rmin passed\n");
-  return 0;
   }
 
-int test_rmax(){
+void test_rmax(){
   int problem=0;
   struct Rational r1,r2,r3;
   set_numerator(&r1,10);
@@ -760,10 +744,9 @@ int test_rmax(){
     printf("test rmax failed\n");
   else
     printf("test rmax passed\n");
-  return 0;
   }
 
-int test_rational(){
+void test_rational(){
   test_get_denominator();
   test_set_denominator();
   test_get_numerator();
@@ -786,7 +769,6 @@ int test_rational(){
   set_denominator(&r,2);
   print_rational(r);
   printf("\n");
-  return 0;
 }
 
 
@@ -1778,7 +1760,7 @@ int test_list() {
 /////////////////////////////////////////////////////////////////////////////
 /////////////////////////////// TEST GEOMETRY ///////////////////////////////
 /////////////////////////////////////////////////////////////////////////////
-	int test_new_point(){
+	void test_new_point(){
  	struct Point *p;
     struct Rational x,y;
     int problem=0;
@@ -1808,9 +1790,8 @@ int test_list() {
       printf("test new point failed\n");
     else
       printf("test new point passed\n");
-    return 0;
 }
-int test_getter_geometry_point(){
+void test_getter_geometry_point(){
   	struct Point *p;
 	struct Rational x,y;
 	int problem=0;
@@ -1831,10 +1812,9 @@ int test_getter_geometry_point(){
       printf("test getter failed\n");
     else
       printf("test getter passed\n");
-    return 0;
 }
 
-int test_setter_geometry_point(){
+void test_setter_geometry_point(){
   	struct Point *p;
 	struct Rational x,y;
 	int problem=0;
@@ -1857,10 +1837,9 @@ int test_setter_geometry_point(){
       printf("test setter failed\n");
     else
       printf("test setter passed\n");
-    return 0;
 }
 
-int test_new_segment(){
+void test_new_segment(){
   	struct Point *p1,*p2;
 	struct Rational x,y;
     struct Segment *s;
@@ -1893,12 +1872,11 @@ int test_new_segment(){
       printf("test new_segment failed\n");
     else
       printf("test new_segment passed\n");
-    return 0;
 }
 
 
 
-int test_getter_geometry_segment()
+void test_getter_geometry_segment()
 {
 	struct Point *p1,*p2;
 	struct Rational x,y;
@@ -1925,10 +1903,9 @@ int test_getter_geometry_segment()
 		printf("test getter endpoint failed\n");
 	else
 		printf("test getter endpoint passed\n");
-	return 0;
 }
 
-int test_setter_geometry_segment()
+void test_setter_geometry_segment()
 {
 	struct Point *p1,*p2;
 	struct Rational x,y;
@@ -1957,10 +1934,9 @@ int test_setter_geometry_segment()
 		printf("test setting endpoints failed\n");
 	else
 		printf("test setting endpoint passed\n");
-	return 0;
 }
 
-int test_geometry(){
+void test_geometry(){
   	test_new_point();
   	test_getter_geometry_point();
   	test_setter_geometry_point();
@@ -1979,7 +1955,6 @@ int test_geometry(){
 	p2=new_point(y,x);
 	s=new_segment(p1,p2);
 	print_segment(s);
-	return 0;
 }
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// TEST ALGO /////////////////////
