@@ -198,7 +198,7 @@ struct Segment * get_event_segment2(const struct Event * event) {
 static struct tree_t * initialize_events(const struct list_t * segments) {
 	assert(segments);
 	// TODO
-	
+
 }
 
 /**
