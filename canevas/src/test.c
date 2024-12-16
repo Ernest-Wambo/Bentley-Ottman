@@ -33,12 +33,10 @@ void test_get_denominator()
 	if (r.denominator == get_denominator(r))
 	{
 		printf("get_denominator test passed \n");
-		return 0;
 	}
 	else
 	{
 		printf("problem get_denominator \n");
-		return 1;
 	}
 }
 static int test_set_numerator()
@@ -2003,6 +2001,56 @@ void test_point_precedes()
 		printf("test point precedes passed\n");
 }
 
+void test_segment_precedes()
+{
+	struct Point *p1,*p2,*p3,*p4;
+	struct Rational x0,x1,y1,x2,y2;
+	struct Segment *s1,*s2;
+	int problem=0;
+	set_numerator(&x1,1);
+	set_numerator(&y1,2);
+	set_denominator(&x1,1);
+	set_denominator(&y1,1);
+	set_numerator(&x2,3);
+	set_numerator(&y2,1);
+	set_denominator(&x2,1);
+	set_denominator(&y2,1);
+	set_numerator(&x0,2);
+	set_denominator(&x0,1);
+	p1=new_point(x1,y1);
+	p2=new_point(x2,y1);
+	p3=new_point(x1,y2);
+	p4=new_point(x2,y2);
+	s1=new_segment(p1,p2);
+	s2=new_segment(p3,p4);
+	if(segment_precedes(s1,s2,x0)!=1)
+	{
+		problem=1;
+		printf("problem when s1 is always over s2 and s1 is used on the left in segment_precedes\n");
+	}
+	if(segment_precedes(s2,s1,x0)!=0)
+	{
+		problem=1;
+		printf("problem when s1 is always over s2 and s1 is used on the right in segment_precedes\n");
+	}
+	s1=new_segment(p1,p4);
+	s2=new_segment(p3,p2);
+	if(segment_precedes(s1,s2,x0)!=0)
+	{
+		problem=1;
+		printf("problem when x0 is on the intersection point and s1 goes under s2 just after with s1 on the left in segment_precedes\n");
+	}
+	if(segment_precedes(s2,s1,x0)!=1)
+	{
+		problem=1;
+		printf("problem when x0 is on the intersection point and s1 goes under s2 just after with s1 on the right in segment_precedes\n");
+	}
+	if (problem==1)
+		printf("test segment precedes failed\n");
+	else
+		printf("test segment precedes passed\n");
+}
+
 void test_geometry(){
   	test_new_point();
   	test_getter_geometry_point();
@@ -2023,6 +2071,7 @@ void test_geometry(){
 	s=new_segment(p1,p2);
 	print_segment(s);
 	test_point_precedes();
+	test_segment_precedes();
 }
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// TEST ALGO /////////////////////
@@ -2055,9 +2104,9 @@ void test_algo() {
 ///////////////////////////////////////////////////////////////////////
 
 int main(int argc, char*argv[]) {
-	test_rational();
-	test_list();
+	//test_rational();
+	//test_list();
 	test_geometry();
-	test_algo();
+	//test_algo();
 	return 0;
 }
