@@ -2023,7 +2023,7 @@ void test_segment_precedes()
 	p4=new_point(x2,y2);
 	s1=new_segment(p1,p2);
 	s2=new_segment(p3,p4);
-	if(segment_precedes(s1,s2,x0)!=1)
+	if(segment_precedes(s1,s2,x0) !=1 )
 	{
 		problem=1;
 		printf("problem when s1 is always over s2 and s1 is used on the left in segment_precedes\n");
@@ -2049,6 +2049,7 @@ void test_segment_precedes()
 		printf("test segment precedes failed\n");
 	else
 		printf("test segment precedes passed\n");
+	free_segment(s1); free_segment(s2);
 }
 
 void test_geometry(){
