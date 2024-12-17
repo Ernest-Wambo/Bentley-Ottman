@@ -1870,6 +1870,7 @@ void test_new_segment(){
       printf("test new_segment failed\n");
     else
       printf("test new_segment passed\n");
+	free_segment(s);
 }
 
 
@@ -1901,6 +1902,7 @@ void test_getter_geometry_segment()
 		printf("test getter endpoint failed\n");
 	else
 		printf("test getter endpoint passed\n");
+	free_segment(s);
 }
 
 void test_setter_geometry_segment()
@@ -1932,6 +1934,7 @@ void test_setter_geometry_segment()
 		printf("test setting endpoints failed\n");
 	else
 		printf("test setting endpoint passed\n");
+	free_segment(s);
 }
 
 void test_point_precedes()
@@ -2073,6 +2076,7 @@ void test_geometry(){
 	print_segment(s);
 	test_point_precedes();
 	test_segment_precedes();
+	free_segment(s);
 }
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// TEST ALGO /////////////////////
