@@ -23,8 +23,7 @@ static struct tree_node_t * new_tree_node(void * key, void * data) {
 	struct tree_node_t * nwArbre = malloc(sizeof(struct tree_node_t));
 	nwArbre->data = data;
 	nwArbre->key = key;
-	nwArbre->left = NULL;
-	nwArbre->right = NULL;
+	return nwArbre;
 }
 
 void * get_tree_node_key(const struct tree_node_t * node) {
@@ -82,37 +81,52 @@ void set_right(struct tree_node_t * node, struct tree_node_t * new_right) {
 struct tree_t * new_tree() {
 	// TODO
 	struct tree_t * nw_tree = malloc(sizeof(struct tree_t));
-	
+	if( nw_tree == NULL) {
+		ShowMessage("Echec allocation memoire", 1);
+	}
+	nw_tree->root = NULL;
+	nw_tree->size = 0;
+
+	return nw_tree;
 }
 
 int tree_is_empty(const struct tree_t * T) {
 	assert(T);
 	// TODO
+	if(T->root == NULL) {
+		return 1;
+	}
+	return 0;
 }
 
 unsigned int get_tree_size(const struct tree_t * T) {
 	assert(T);
 	// TODO
+	return T->size;
 }
 
 struct tree_node_t * get_root(const struct tree_t * T) {
 	assert(T);
 	// TODO
+	return T->root;
 }
 
 void increase_tree_size(struct tree_t * T) {
 	assert(T);
 	// TODO
+	T->size += 1;
 }
 
 void decrease_tree_size(struct tree_t * T) {
 	assert(T);
 	// TODO
+	T->size -=1;
 }
 
 void set_root(struct tree_t * T, struct tree_node_t * new_root) {
 	assert(T);
 	// TODO
+	T->root = new_root;
 }
 
 /**
@@ -128,12 +142,36 @@ void set_root(struct tree_t * T, struct tree_node_t * new_root) {
  */
 static void delete_tree_node(struct tree_node_t * curr, void (*freeKey)(void *), void (*freeData)(void *)) {
 	// TODO
+	if(curr == NULL) {
+		return;
+	}
+
+	delete_tree_node(curr->left, freeKey, freeData);
+
+	delete_tree_node(curr->right, freeKey, freeData);
+
+	if(freeKey != NULL && curr->key != NULL) {
+		freeKey(curr->key);
+	}
+
+	if(freeData != NULL && curr->data != NULL) {
+		freeData(curr->data);
+	}
+
+	free(curr);
 }
 
 // NB : Utiliser la procédure récursive delete_tree_node.
 void delete_tree(struct tree_t * T, void (*freeKey)(void *), void (*freeData)(void *)) {
 	assert(T);
 	// TODO
+
+	delete_tree_node(T->root, freeKey, freeData);
+
+	T->root = NULL;
+	T->size = 0;
+
+	free(T);
 }
 
 /**
@@ -147,12 +185,30 @@ void delete_tree(struct tree_t * T, void (*freeKey)(void *), void (*freeData)(vo
  */
 static void view_tree_inorder(struct tree_node_t * curr, void (*viewKey)(const void *), void (*viewData)(const void *)) {
 	// TODO
+	// cas de base : si le noeud est NULL
+	if(curr == NULL) {
+		return;
+	}
+	view_tree_inorder(curr->left, viewKey, viewData);
+
+	if(curr->key != NULL) {
+		viewKey(curr->key);
+	}
+	if(curr->data != NULL ) {
+		viewData(curr->data);
+	}
+	printf("\n");
+
+	view_tree_inorder(curr->right, viewKey, viewData);
 }
 
 // NB : Utiliser la procédure récursive view_tree_inorder.
 void view_tree(const struct tree_t * T, void (*viewKey)(const void * key), void (*viewData)(const void * data)) {
 	assert(T);
 	// TODO
+	printf("Affichage de l'arbre en ordre infixe :\n");
+	view_tree_inorder(T->root, viewKey, viewData);
+
 }
 
 /**
@@ -170,36 +226,158 @@ void view_tree(const struct tree_t * T, void (*viewKey)(const void * key), void 
 static void insert_tree_node(struct tree_node_t ** curr, void * key, void * data,
 							int (*precedes)(const void *, const void *)) {
 	// TODO
+	if(*curr == NULL) {
+		*curr = malloc(sizeof(struct tree_node_t));
+		assert(*curr != NULL);
+
+		(*curr)->key = key;
+		(*curr)->data = data;
+		(*curr)->left = NULL;
+		(*curr)->right = NULL;
+
+		return;
+	}
+	if(precedes(key, (*curr)->key) == 1) {
+		insert_tree_node(&(*curr)->left, key, data, precedes);
+	} else {
+		insert_tree_node(&(*curr)->right, key, data, precedes);
+	}
 }
 
 // NB : Utiliser la fonction récursive insert_tree_node.
 void tree_insert(struct tree_t * T, void * key, void * data, int (*precedes)(const void * a, const void * b)) {
 	assert(T);
 	// TODO
+	insert_tree_node(&(T->root), key, data, precedes);
+	T->size++;
 }
 
 struct tree_node_t * tree_find_min(struct tree_node_t * curr) {
 	assert(curr);
 	// TODO
+	while (curr->left != NULL) {
+		curr = curr->left;
+	}
+	return curr;
 }
 
 struct tree_node_t * tree_find_max(struct tree_node_t * curr) {
 	assert(curr);
 	// TODO
+	while (curr->right != NULL) {
+		curr = curr->right;
+	}
+	return curr;
 }
 
 struct tree_node_t * tree_find_node(struct tree_node_t * curr, const void * key, int (*precedes)(const void *, const void *)) {
+
 	// TODO
+	assert(curr);
+	if (precedes(curr->key, key) == 0 && precedes(key, curr->key) == 0) {
+		return curr;
+	}
+
+	if (precedes(key, curr->key) == 1) {
+		if (curr->left != NULL) {
+			return tree_find_node(curr->left, key, precedes);
+		}
+	}
+	if (precedes(curr->key, key) == 1) {
+		if (curr->right != NULL) {
+			return tree_find_node(curr->right, key, precedes);
+		}
+	}
+
+	return NULL;
 }
 
 struct tree_node_t * tree_find_predecessor(struct tree_node_t * curr, const void * key, int (*precedes)(const void *, const void *)) {
 	assert(curr);
 	// TODO
+		// if node is the key
+		if (precedes(curr->key, key) == 0 && precedes(key, curr->key) == 0) {
+			// if predecessor is in left tree
+			if (curr->left != NULL) {
+				struct tree_node_t * max_left = curr->left;
+
+				// greatest in right tree
+				while (max_left->right != NULL) {
+					max_left = max_left->right;
+				}
+				return max_left;
+			}
+
+			return NULL;
+		}
+
+		// if search key is predecessor of current key
+		if (precedes(key, curr->key)) {
+			// search left tree
+			if (curr->left != NULL) {
+				return tree_find_predecessor(curr->left, key, precedes);
+			} else {
+				return NULL;
+			}
+		}
+
+		// search right tree
+		if (precedes(curr->key, key)) {
+			struct tree_node_t * temp = NULL;
+			if (curr->right != NULL) {
+				temp = tree_find_predecessor(curr->right, key, precedes);
+			}
+
+			//return if found
+			return temp != NULL ? temp : curr;
+		}
+
+		// so that the compiler won't get mad !!
+		return NULL;
+
 }
 
 struct tree_node_t * tree_find_successor(struct tree_node_t * curr, const void * key, int (*precedes)(const void *, const void *)) {
 	assert(curr);
 	// TODO
+
+	if (precedes(curr->key, key) == 0 && precedes(key, curr->key) == 0) {
+		// Si le successeur est dans le sous-arbre droit
+		if (curr->right != NULL) {
+			struct tree_node_t * min_right = curr->right;
+
+			while (min_right->left != NULL) {
+				min_right = min_right->left;
+			}
+			return min_right;
+		}
+
+		return NULL;
+	}
+
+	// Si la clé recherchée est plus petite que la clé du nœud courant
+	if (precedes(key, curr->key) == 1) {
+		// Chercher dans le sous-arbre gauche
+		struct tree_node_t * temp = NULL;
+		if (curr->left != NULL) {
+			temp = tree_find_successor(curr->left, key, precedes);
+		}
+
+
+		return temp != NULL ? temp : curr;
+	}
+	// si elle est plus grande
+	if (precedes(curr->key, key) == 1) {
+		// cherhce dans le sous-arbre droit
+		if (curr->right != NULL) {
+			return tree_find_successor(curr->right, key, precedes);
+		} else {
+			return NULL;
+		}
+	}
+
+	// pour que le compilateur ne ralle pas !
+	return NULL;
 }
 
 /**
