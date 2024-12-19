@@ -1,6 +1,7 @@
 #include "tree.h"
 
 #include <assert.h>
+#include <list.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -295,90 +296,53 @@ struct tree_node_t * tree_find_node(struct tree_node_t * curr, const void * key,
 struct tree_node_t * tree_find_predecessor(struct tree_node_t * curr, const void * key, int (*precedes)(const void *, const void *)) {
 	assert(curr);
 	// TODO
-		// if node is the key
-		if (precedes(curr->key, key) == 0 && precedes(key, curr->key) == 0) {
-			// if predecessor is in left tree
-			if (curr->left != NULL) {
-				struct tree_node_t * max_left = curr->left;
 
-				// greatest in right tree
-				while (max_left->right != NULL) {
-					max_left = max_left->right;
-				}
-				return max_left;
+	if (precedes(curr->key, key) == 0 && precedes(key, curr->key) == 0) {
+		// Chercher dans le fils gauche
+		if (curr->left != NULL) {
+			struct tree_node_t * temp = curr->left;
+			while (temp->right != NULL) {
+				temp = temp->right;
 			}
-
-			return NULL;
+			return temp;
 		}
+	}
 
-		// if search key is predecessor of current key
-		if (precedes(key, curr->key)) {
-			// search left tree
-			if (curr->left != NULL) {
-				return tree_find_predecessor(curr->left, key, precedes);
-			} else {
-				return NULL;
-			}
-		}
+	if (precedes(curr->key, key) == 1) {
+		// Le noeud actuel peux être le predecesseur
+		struct tree_node_t *potential_predecessor = tree_find_predecessor(curr->right, key, precedes);
+		return potential_predecessor ? potential_predecessor : curr;
+	}
 
-		// search right tree
-		if (precedes(curr->key, key)) {
-			struct tree_node_t * temp = NULL;
-			if (curr->right != NULL) {
-				temp = tree_find_predecessor(curr->right, key, precedes);
-			}
-
-			//return if found
-			return temp != NULL ? temp : curr;
-		}
-
-		// so that the compiler won't get mad !!
-		return NULL;
-
+	return tree_find_predecessor(curr->left, key, precedes);
 }
 
 struct tree_node_t * tree_find_successor(struct tree_node_t * curr, const void * key, int (*precedes)(const void *, const void *)) {
 	assert(curr);
 	// TODO
-
 	if (precedes(curr->key, key) == 0 && precedes(key, curr->key) == 0) {
-		// Si le successeur est dans le sous-arbre droit
+		// Chercher dans le fils droit
 		if (curr->right != NULL) {
-			struct tree_node_t * min_right = curr->right;
+			struct tree_node_t *temp = curr->right;
 
-			while (min_right->left != NULL) {
-				min_right = min_right->left;
+			// Trouver le plus petit dans le fils droit
+			while (temp->left != NULL) {
+				temp = temp->left;
 			}
-			return min_right;
-		}
-
-		return NULL;
-	}
-
-	// Si la clé recherchée est plus petite que la clé du nœud courant
-	if (precedes(key, curr->key) == 1) {
-		// Chercher dans le sous-arbre gauche
-		struct tree_node_t * temp = NULL;
-		if (curr->left != NULL) {
-			temp = tree_find_successor(curr->left, key, precedes);
-		}
-
-
-		return temp != NULL ? temp : curr;
-	}
-	// si elle est plus grande
-	if (precedes(curr->key, key) == 1) {
-		// cherhce dans le sous-arbre droit
-		if (curr->right != NULL) {
-			return tree_find_successor(curr->right, key, precedes);
-		} else {
-			return NULL;
+			return temp;
 		}
 	}
 
-	// pour que le compilateur ne ralle pas !
-	return NULL;
+	if (precedes(key, curr->key)) {
+		// le noeud may be successor
+		struct tree_node_t *potential_successor = tree_find_successor(curr->left, key, precedes);
+		return potential_successor ? potential_successor : curr;
+	}
+
+
+	return tree_find_successor(curr->right, key, precedes);
 }
+
 
 /**
  * Supprimer le nœud de clé \p key du sous-arbre binaire de recherche raciné au
@@ -396,10 +360,59 @@ struct tree_node_t * tree_find_successor(struct tree_node_t * curr, const void *
 static void * remove_tree_node(struct tree_node_t ** curr, void * key, int (*precedes)(const void *, const void *)) {
 	assert(curr);
 	// TODO
+
+	if (*curr == NULL) {
+		return NULL;
+	}
+
+	struct tree_node_t * node = *curr;
+	void * data = NULL;
+
+	if (precedes(key, node->key) == 1) {
+
+		data = remove_tree_node(&node->left, key, precedes);
+	} else if (precedes(node->key, key)==1) {
+
+		data = remove_tree_node(&node->right, key, precedes);
+	} else {
+		// Noeud trouvé
+		data = node->data;
+
+		if (node->left == NULL && node->right == NULL) {
+			// Cas 1 : Aucun enfant
+			free(node);
+			*curr = NULL;
+		} else if (node->left == NULL) {
+			// Cas 2 : Un seul enfant à droit
+			struct tree_node_t * temp = node->right;
+			free(node);
+			*curr = temp;
+		} else if (node->right == NULL) {
+			// Cas 2 : Un seul enfant à gauche
+			struct tree_node_t * temp = node->left;
+			free(node);
+			*curr = temp;
+		} else {
+			// Cas 3 : Deux enfants
+			struct tree_node_t * successor = node->right;
+			while (successor->left != NULL) {
+				successor = successor->left; // Trouver le successeur
+			}
+			// Remplacer les données et clé par celles du successeur
+			node->key = successor->key;
+			node->data = successor->data;
+
+			// Supprimer le successeur
+			remove_tree_node(&node->right, successor->key, precedes);
+		}
+	}
+
+	return data;
 }
 
 // NB : Utiliser la fonction récursive remove_tree_node.
 void * tree_remove(struct tree_t * T, void * key, int (*precedes)(const void * a, const void * b)) {
 	assert(T);
 	// TODO
+	return remove_tree_node(&T->root, key, precedes);
 }
