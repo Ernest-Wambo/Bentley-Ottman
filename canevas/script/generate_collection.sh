@@ -85,15 +85,27 @@ nb_instances=10
 # si l'utilisateur a choisi d'utiliser des valeurs différentes.
 #
 # Supprimez le # dans les deux lignes suivantes :
-#		usage
-#		exit 0
+# usage
+#	exit 0
 # et ensuite enregistrez et exécutez le script avec la commande :
 # 	bash generate_collection.sh
 # afin d'avoir une idée des différents cas à traiter.
 # N'oubliez pas à remettre les # dans les deux lignes !
 
 # TODO
+while getopts ":d:n:r:i:h" opt; do
+  case $opt in
+    d) dir="$OPTARG" ;;
+    n) IFS=':' read -r nb_segments_min nb_segments_max nb_segments_step <<< "$OPTARG" ;;
+    r) IFS=':' read -r r_min r_max r_step <<< "$OPTARG" ;;
+    i) nb_instances="$OPTARG" ;;
+    h) usage ;;
+    :) echo "Option -$OPTARG requires an argument." >&2; exit 1 ;;
+    \?) echo "Invalid option: -$OPTARG" >&2; exit 1 ;;
+  esac
+done
 
+mkdir -p "$dir"
 
 # GÉNÉRATION DES INSTANCES ALÉATOIRES
 #
@@ -111,3 +123,23 @@ nb_instances=10
 #		20_200_4
 
 # TODO
+# Boucle pour générer les instances
+for ((n=nb_segments_min; n<=nb_segments_max; n+=nb_segments_step)); do
+  for ((r=r_min; r<=r_max; r+=r_step)); do
+    for ((i=1; i<=nb_instances; i++)); do
+      # Générer le nom du fichier selon le format demandé
+      file_name="${dir}/${n}_${r}_${i}"
+
+      # Appeler le script generate_instance.sh avec les bons paramètres
+      ./generate_instance.sh "$file_name" "$n" "$r"
+
+      # Vérification de succès de l'exécution
+      if [ $? -ne 0 ]; then
+        echo "Erreur : Échec lors de la génération de l'instance $file_name."
+        exit 1
+      fi
+    done
+  done
+done
+
+echo "Toutes les instances ont été générées avec succès dans le répertoire '$dir'."

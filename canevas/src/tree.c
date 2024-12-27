@@ -310,7 +310,7 @@ struct tree_node_t * tree_find_predecessor(struct tree_node_t * curr, const void
 
 	if (precedes(curr->key, key) == 1) {
 		// Le noeud actuel peux être le predecesseur
-		struct tree_node_t *potential_predecessor = tree_find_predecessor(curr->right, key, precedes);
+		struct tree_node_t * potential_predecessor = tree_find_predecessor(curr->right, key, precedes);
 		return potential_predecessor ? potential_predecessor : curr;
 	}
 
@@ -361,17 +361,13 @@ static void * remove_tree_node(struct tree_node_t ** curr, void * key, int (*pre
 	assert(curr);
 	// TODO
 
-	if (*curr == NULL) {
-		return NULL;
-	}
-
 	struct tree_node_t * node = *curr;
 	void * data = NULL;
 
 	if (precedes(key, node->key) == 1) {
 
 		data = remove_tree_node(&node->left, key, precedes);
-	} else if (precedes(node->key, key)==1) {
+	} else if (precedes(node->key, key) == 1) {
 
 		data = remove_tree_node(&node->right, key, precedes);
 	} else {
