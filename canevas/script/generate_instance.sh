@@ -40,6 +40,36 @@ getNormalDistributionSample () {
 
 # TODO
 
+# verification du nombre de parametre
+if [ "$#" -ne 3 ]; then
+  echo "Erreur : Le nombre de paramètres est incorrect."
+  exit 1
+fi
+
+#verifie si le fichier existe déjà
+if [ -e "$f" ]; then
+  echo "Erreur : Le fichier `$1`  existe déjà"
+  exit 1
+fi
+
+#verification du respect de l'interval du troisieme paramatre
+if ! [[ "$3" =~ ^[0-9]+$ ]] || [ "$3" -lt 100 ] || [ "$3" -gt 10000 ]; then
+  echo "Erreur : Le paramètre $3 n'est pas un entier valide dans l'intervalle [100, 10000]."
+  exit 1
+fi
+
+filename="$1"
+n="$2"
+range="$3"
+
+#echo "Paramètres valides :"
+#echo "Fichier : $filename"
+#echo "Nombre : $n"
+#echo "Intervalle : $range"
+
+
+
+
 
 # GÉNÉRATION DES SEGMENTS
 #
@@ -65,3 +95,38 @@ getNormalDistributionSample () {
 # devez créer un nouveau segment. Cela est répété autant de fois que besoin.
 
 # TODO
+
+declare -A Points
+
+for i in $(seq 1 "$n");
+do
+  while true
+  do
+  # Génération des points pour un segment
+  x1=$(getNormalDistributionSample 1 "$range")
+  y1=$(getNormalDistributionSample 1 "$range")
+  x2=$(getNormalDistributionSample 1 "$range")
+  y2=$(getNormalDistributionSample 1 "$range")
+
+  # Format des points
+  point1="${x1}/1,${y1}/1"
+  point2="${x2}/1,${y2}/1"
+
+  # Vérification si les points sont identiques ou si le segment est parallèle à l'axe des ordonnées
+  if [ "$x1" -ne "$x2" ] &&
+             [ -z "${Points[$point1]}" ] &&
+             [ -z "${Points[$point2]}" ]
+  then
+
+  # Ajout des points au tableau
+  Points["$point1"]=1
+  Points["$point2"]=1
+
+  # Ajout du segment au fichier
+  echo "$point1 $point2" >> "$filename"
+  break
+fi
+done
+done
+
+echo "Génération terminée : $n segments enregistrés dans le fichier '$filename'."
