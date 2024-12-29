@@ -48,7 +48,7 @@ result_file="$2"
 # Les colonnes sont séparées par une espace.
 
 # TODO
-if [ ! -x "./expe" ]; then
+if [ ! -x `./expe` ]; then
   echo "Erreur : Le programme './expe' n'existe pas ou n'est pas exécutable."
   exit 1
 fi

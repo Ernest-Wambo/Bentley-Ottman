@@ -1,20 +1,21 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
-
+#include<string.h>
 #include "util.h"
-#include "rational.h"
-#include "list.h"
 #include "tree.h"
 #include "geometry.h"
 #include "algo.h"
 
+#include "rational.h"
+#include "list.h"
+#include "../include/algo.h"
 
 /////////////////////////////////////////////////////////////////////////////
 /////////////////////////////// TEST RATIONAL ///////////////////////////////
 /////////////////////////////////////////////////////////////////////////////
 void test_get_numerator()
 {
+
 	struct Rational r;
 	r.numerator = 1;
 	if (r.numerator == get_numerator(r))
@@ -1066,12 +1067,11 @@ void test_set_predecessor() {
 	int value1 = 4;
 	int value2 = 9;
 	int value3 = 7;
-	int value4 = 11;
+
 
 	void * data1 = &value1;
 	void * data2 = &value2;
 	void * data3 = &value3;
-	void * data4 = &value4;
 
 	struct list_node_t * node1 = new_list_node(data1);
 	struct list_node_t * node2 = new_list_node(data2);
@@ -2082,24 +2082,54 @@ void test_geometry(){
 //////////////////////////////// TEST ALGO /////////////////////
 ///////////////////////////////////////////////////////////////////////
 void test_load_segment() {
-
 	struct list_t * L = load_segments("input");
 	view_list(L, print_segment);
 }
 
+
+struct list_t * test_all_pairs() {
+	struct Rational a_x; set_denominator(&a_x, 1); set_numerator(&a_x, 0);
+    struct Rational a_y; set_numerator(&a_y, 4); set_denominator(&a_y, 1);
+    struct Rational b_x; set_denominator(&b_x, 1); set_numerator(&b_x, 12);
+    struct Rational b_y; set_numerator(&b_y, 2); set_denominator(&b_y, 1);
+    struct Rational c_x; set_denominator(&c_x, 1); set_numerator(&c_x, 10);
+    struct Rational c_y; set_numerator(&c_y, 8); set_denominator(&c_y, 1);
+    struct Rational d_x; set_denominator(&d_x, 1); set_numerator(&d_x, 4);
+    struct Rational d_y; set_numerator(&d_y, 2); set_denominator(&d_y, 1);
+    struct Point * p1 = new_point(a_x, a_y);
+    struct Point * p2 = new_point(b_x, b_y);
+    struct Point * p3 = new_point(c_x, c_y);
+    struct Point * p4 = new_point(d_x, d_y);
+    struct Segment * s1 = new_segment(p1, p2);
+    struct Segment * s2 = new_segment(p3, p4);
+    struct list_t * list = new_list();
+
+    list_insert_first(list, s1);
+    //list_insert_last(list, s2);
+    //list_insert_last(list, s3);
+    list_insert_last(list, s2);
+
+    struct list_t * intersection = all_pairs(list);
+    view_list(intersection,print_point);
+	return intersection;
+	////////////////////////////////////////////////
+
+}
 void test_save_intersection() {
 
+	struct list_t * aux = test_all_pairs();
+	save_intersections("Houda", aux);
 }
-void test_all_pairs() {
 
-}
 void test_algo() {
-	printf("------***TEST ALGO***-------\n");
+	printf("\n------***TEST ALGO***-------\n");
 	test_load_segment();
 	printf("---------------------------------------\n");
-	test_save_intersection();
+
+
+	//test_all_pairs();
 	printf("---------------------------------------\n");
-	test_all_pairs();
+	test_save_intersection();
 	printf("---------------------------------------\n");
 }
 
@@ -2108,10 +2138,11 @@ void test_algo() {
 //////////////////////////////// MAIN /////////////////////////////////
 ///////////////////////////////////////////////////////////////////////
 
-int main(int argc, char*argv[]) {
-	//test_rational();
-	//test_list();
+int main(int argc, char * argv[]) {
+	test_rational();
+	test_list();
 	test_geometry();
-	//test_algo();
+	test_algo();
+
 	return 0;
 }

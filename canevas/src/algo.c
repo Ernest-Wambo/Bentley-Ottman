@@ -27,7 +27,7 @@ struct list_t * load_segments(const char * input_filename) {
 		return NULL;
 	}
 	char line[256];
-	const unsigned int maxRationalparLigne = 8;
+	const int maxRationalparLigne = 8;
 
 		while(fgets(line,sizeof(line), ptr)) {
 
