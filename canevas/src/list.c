@@ -119,9 +119,8 @@ void decrease_list_size(struct list_t * L) {
 void set_list_size(struct list_t * L, unsigned int new_size) {
 	assert(L);
 	// TODO
-	if(new_size>=0) {
+
 		L->size = new_size;
-	}
 }
 
 void set_list_head(struct list_t * L, struct list_node_t * new_head) {

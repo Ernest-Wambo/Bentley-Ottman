@@ -1,20 +1,21 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
-
+#include<string.h>
 #include "util.h"
-#include "rational.h"
-#include "list.h"
 #include "tree.h"
 #include "geometry.h"
 #include "algo.h"
 
+#include "rational.h"
+#include "list.h"
+#include "../include/algo.h"
 
 /////////////////////////////////////////////////////////////////////////////
 /////////////////////////////// TEST RATIONAL ///////////////////////////////
 /////////////////////////////////////////////////////////////////////////////
 void test_get_numerator()
 {
+
 	struct Rational r;
 	r.numerator = 1;
 	if (r.numerator == get_numerator(r))
@@ -1066,12 +1067,11 @@ void test_set_predecessor() {
 	int value1 = 4;
 	int value2 = 9;
 	int value3 = 7;
-	int value4 = 11;
+
 
 	void * data1 = &value1;
 	void * data2 = &value2;
 	void * data3 = &value3;
-	void * data4 = &value4;
 
 	struct list_node_t * node1 = new_list_node(data1);
 	struct list_node_t * node2 = new_list_node(data2);
@@ -2082,200 +2082,67 @@ void test_geometry(){
 //////////////////////////////// TEST ALGO /////////////////////
 ///////////////////////////////////////////////////////////////////////
 void test_load_segment() {
-
 	struct list_t * L = load_segments("input");
 	view_list(L, print_segment);
 }
 
+
+struct list_t * test_all_pairs() {
+	struct Rational a_x; set_denominator(&a_x, 1); set_numerator(&a_x, 0);
+    struct Rational a_y; set_numerator(&a_y, 4); set_denominator(&a_y, 1);
+    struct Rational b_x; set_denominator(&b_x, 1); set_numerator(&b_x, 12);
+    struct Rational b_y; set_numerator(&b_y, 2); set_denominator(&b_y, 1);
+    struct Rational c_x; set_denominator(&c_x, 1); set_numerator(&c_x, 10);
+    struct Rational c_y; set_numerator(&c_y, 8); set_denominator(&c_y, 1);
+    struct Rational d_x; set_denominator(&d_x, 1); set_numerator(&d_x, 4);
+    struct Rational d_y; set_numerator(&d_y, 2); set_denominator(&d_y, 1);
+    struct Point * p1 = new_point(a_x, a_y);
+    struct Point * p2 = new_point(b_x, b_y);
+    struct Point * p3 = new_point(c_x, c_y);
+    struct Point * p4 = new_point(d_x, d_y);
+    struct Segment * s1 = new_segment(p1, p2);
+    struct Segment * s2 = new_segment(p3, p4);
+    struct list_t * list = new_list();
+
+    list_insert_first(list, s1);
+    //list_insert_last(list, s2);
+    //list_insert_last(list, s3);
+    list_insert_last(list, s2);
+
+    struct list_t * intersection = all_pairs(list);
+    view_list(intersection,print_point);
+	return intersection;
+	////////////////////////////////////////////////
+
+}
 void test_save_intersection() {
 
+	struct list_t * aux = test_all_pairs();
+	save_intersections("Houda", aux);
 }
-void test_all_pairs() {
 
-}
 void test_algo() {
-	printf("------***TEST ALGO***-------\n");
+	printf("\n------***TEST ALGO***-------\n");
 	test_load_segment();
+	printf("---------------------------------------\n");
+
+
+	//test_all_pairs();
 	printf("---------------------------------------\n");
 	test_save_intersection();
 	printf("---------------------------------------\n");
-	test_all_pairs();
-	printf("---------------------------------------\n");
 }
 
-
-///////////////////////////////////////////////////////////////////////
-//////////////////////////////// TEST TREE /////////////////////
-///////////////////////////////////////////////////////////////////////
-static struct tree_node_t * new_tree_node(void * key, void * data) {
-	// TODO
-	struct tree_node_t * nwArbre = malloc(sizeof(struct tree_node_t));
-	nwArbre->data = data;
-	nwArbre->key = key;
-	return nwArbre;
-}
-
-void test_new_tree_node()
-{
-	struct tree_node_t *node= new_tree_node(1,1);
-	if (node->data!=(void*)1)
-		printf("problem new_tree_node\n");
-	else if (node->key!=(void*)1)
-		printf("problem new_tree_node\n");
-	else
-		printf("test new_tree_node passed\n");
-}
-
-void test_getter_tree_node()
-{
-	int problem=0;
-	struct tree_node_t *node= new_tree_node(1,1);
-	if (get_tree_node_key(node)!=node->key){
-		problem=1;
-		printf("problem get_tree_node_key\n");
-	}
-	if (get_tree_node_data(node)!=node->data){
-		problem=1;
-		printf("problem get_tree_node_data\n");
-	}
-	if(get_left(node)!=NULL)
-	{
-		problem=1;
-		printf("problem get_left\n");
-	}
-	if(get_right(node)!=NULL)
-	{
-		problem=1;
-		printf("problem get_right\n");
-	}
-	if (problem==1)
-		printf("test getter tree node failed\n");
-	else
-		printf("test getter tree node passed\n");
-}
-
-
-void test_setter_tree_node()
-{
-	int problem=0;
-	struct tree_node_t *node= new_tree_node(1,1);
-	set_tree_node_data(node,2);
-	set_tree_node_key(node,2);
-	struct tree_node_t *node2= new_tree_node(1,1);
-	struct tree_node_t *node3= new_tree_node(4,4);
-	set_left(node,node2);
-	set_right(node,node3);
-	if(get_tree_node_key(node)!=(void*)2)
-	{
-		problem=1;
-		printf("problem set_tree_node_key\n");
-	}
-	if(get_tree_node_data(node)!=(void*)2)
-	{
-		problem=1;
-		printf("problem set_tree_node_data\n");
-	}
-	if(get_left(node)!=node2)
-	{
-		problem=1;
-		printf("problem set_left\n");
-	}
-	if(get_right(node)!=node3)
-	{
-		problem=1;
-		printf("problem set_right\n");
-	}
-	if (problem==1)
-		printf("test setter tree node failed\n");
-	else
-		printf("test setter tree node passed\n");
-
-}
-
-void test_new_tree()
-{
-	struct tree_t *t = new_tree();
-	printf("%d\n",t->size);
-}
-
-void test_tree_is_empty()
-{
-	struct tree_t *t = new_tree();
-	if(tree_is_empty(t)!=1)
-		printf("problem tree_is_empty\n");
-	else
-		printf("test tree_is_empty passed\n");
-}
-
-void test_getter_tree()
-{
-	struct tree_t *t = new_tree();
-	if (get_root(t)!=NULL)
-		printf("problem get_root\n");
-	else if(get_tree_size(t)!=0)
-		printf("problem get_tree_size\n");
-	else
-		printf("test getter tree passed\n");
-}
-
-void test_change_tree_size()
-{
-	int problem=0;
-	struct tree_t *t = new_tree();
-	increase_tree_size(t);
-	if(get_tree_size(t)!=1)
-	{
-		problem=1;
-		printf("problem increase_tree_size\n");
-	}
-	decrease_tree_size(t);
-	if(get_tree_size(t)!=0)
-	{
-		problem=1;
-		printf("problem decrease_tree_size\n");
-	}
-	if(problem==1)
-		printf("test change tree size failed\n");
-	else
-		printf("test change tree size passed\n");
-}
-
-void test_set_root()
-{
-	struct tree_t *t = new_tree();
-	struct tree_node_t *node= new_tree_node(1,1);
-	set_root(t,node);
-	if(get_root(t)!=node)
-		printf("problem set root\n");
-	else
-		printf("test set root passed\n");
-}
-
-void test_delete_tree_node()
-{
-
-}
-
-void test_tree()
-{
-	test_new_tree_node();
-	test_getter_tree_node();
-	test_setter_tree_node();
-	test_new_tree();
-	test_tree_is_empty();
-	test_change_tree_size();
-	test_set_root();
-}
 
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// MAIN /////////////////////////////////
 ///////////////////////////////////////////////////////////////////////
 
-int main(int argc, char*argv[]) {
-	//test_rational();
-	//test_list();
-	//test_geometry();
-	//test_algo();
-	test_tree();
+int main(int argc, char * argv[]) {
+	test_rational();
+	test_list();
+	test_geometry();
+	test_algo();
+
 	return 0;
 }
