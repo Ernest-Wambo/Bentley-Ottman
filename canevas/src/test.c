@@ -2240,6 +2240,22 @@ void test_change_tree_size()
 		printf("test change tree size passed\n");
 }
 
+void test_set_root()
+{
+	struct tree_t *t = new_tree();
+	struct tree_node_t *node= new_tree_node(1,1);
+	set_root(t,node);
+	if(get_root(t)!=node)
+		printf("problem set root\n");
+	else
+		printf("test set root passed\n");
+}
+
+void test_delete_tree_node()
+{
+
+}
+
 void test_tree()
 {
 	test_new_tree_node();
@@ -2248,6 +2264,7 @@ void test_tree()
 	test_new_tree();
 	test_tree_is_empty();
 	test_change_tree_size();
+	test_set_root();
 }
 
 ///////////////////////////////////////////////////////////////////////

@@ -198,6 +198,26 @@ struct Segment * get_event_segment2(const struct Event * event) {
 static struct tree_t * initialize_events(const struct list_t * segments) {
 	assert(segments);
 	// TODO
+	struct list_t *segments_mod=segments; // pour pouvoir diminuer la liste
+	struct Event *event_to_add;
+	struct tree_t *starting_events = new_tree();
+	struct Point *point;
+	while (!list_is_empty(segments_mod))
+	{
+		// les 3 lignes suivantes ajoutent le début du segment comme evenement dans l'arbre
+		point=get_endpoint1(get_list_node_data(get_list_head(segments_mod)));
+		event_to_add=new_event(1,point,get_list_node_data(get_list_head(segments)),NULL);
+		tree_insert(starting_events,point,event_to_add,point_precedes);
+
+		// les 3 lignes suivantes ajoutent la fin du segment comme evenement dans l'arbre
+		point=get_endpoint2(get_list_node_data(get_list_head(segments)));
+		event_to_add=new_event(2,point,get_list_node_data(get_list_head(segments)),NULL);
+		tree_insert(starting_events,point,event_to_add,point_precedes);
+
+		list_remove_first(segments_mod);
+	}
+	return starting_events;
+
 	
 }
 
@@ -219,6 +239,19 @@ static void test_and_set_intersection(struct Segment * s1, struct Segment * s2, 
 	assert(event);
 	assert(events);
 	assert(intersections);
+	if(do_intersect(s1,s2)==1) // fast fail si pas d'intersection alors pas besoin de continuer
+	{
+		struct Point *intersection=get_intersection_point(s1,s2);
+		if(0==point_precedes(intersection,event->event_point)) // si l'intersection est après l'evenement on continue
+		{
+			if(list_find_node(intersections,intersection)==NULL) // si l'intersection est pas dans la liste on l'ajoute a la liste et a l'arbre
+			{
+				struct Event *event_to_add=new_event(0,intersection,s1,s2);
+				tree_insert(events,intersection,event_to_add,point_precedes);
+				list_insert_last(intersections,intersection);
+			}
+		}
+	}
 	// TODO
 }
 
