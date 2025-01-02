@@ -2,9 +2,9 @@
 #include <stdlib.h>
 #include <time.h>
 
-#include "util.h"
-#include "geometry.h"
 #include "algo.h"
+#include "geometry.h"
+#include "util.h"
 
 int main(int argc, char *argv[]) {
 	if (argc != 2)

@@ -5,7 +5,7 @@
 #include "tree.h"
 #include "geometry.h"
 #include "algo.h"
-
+#include<assert.h>
 #include "rational.h"
 #include "list.h"
 #include "../include/algo.h"
@@ -2105,8 +2105,6 @@ struct list_t * test_all_pairs() {
     struct list_t * list = new_list();
 
     list_insert_first(list, s1);
-    //list_insert_last(list, s2);
-    //list_insert_last(list, s3);
     list_insert_last(list, s2);
 
     struct list_t * intersection = all_pairs(list);
@@ -2133,6 +2131,46 @@ void test_algo() {
 	printf("---------------------------------------\n");
 }
 
+///////////////////////////////////////////////////////////////////
+/////////////////// TEST TREE ////////////////////////////////////
+/////////////////////////////////////////////////////////////////
+void test_new_tree() {
+	struct tree_t * tree = new_tree();
+	assert(tree != NULL);
+	assert(tree->root == NULL);
+	assert(tree->size == 0);
+	free(tree);
+	printf("Test new tree Passed \n");
+}
+
+void test_tree_is_empty() {
+	// Cas 1 : Arbre vide
+	struct tree_t * tree = new_tree();
+	assert(tree_is_empty(tree) == 1);
+	printf("Test Cas 1 (arbre vide) : Réussi\n");
+
+	// Cas 2 : Arbre non vide
+	tree->root = malloc(sizeof(struct list_node_t));
+	assert(tree->root != NULL);
+	assert(tree_is_empty(tree) == 0);
+	printf("Test Cas 2 (arbre non vide) : Réussi\n");
+
+	// Libération de la mémoire allouée
+	free(tree->root);
+	free(tree);
+
+	printf("Tous les tests pour tree_is_empty ont réussi.\n");
+}
+
+void test_delete_tree_node() {
+
+}
+
+void test_tree() {
+	test_new_tree();
+	test_tree_is_empty();
+}
+
 
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// MAIN /////////////////////////////////
@@ -2143,6 +2181,7 @@ int main(int argc, char * argv[]) {
 	test_list();
 	test_geometry();
 	test_algo();
+	test_tree();
 
 	return 0;
 }
