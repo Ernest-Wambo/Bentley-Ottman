@@ -1,13 +1,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include<string.h>
-#include "util.h"
-#include "tree.h"
-#include "geometry.h"
-#include "algo.h"
+#include "../include/util.h"
+#include "../include/tree.h"
+#include "../include/geometry.h"
 #include<assert.h>
-#include "rational.h"
-#include "list.h"
+#include "../include/rational.h"
+#include "../include/list.h"
 #include "../include/algo.h"
 
 /////////////////////////////////////////////////////////////////////////////
@@ -2131,9 +2130,19 @@ void test_algo() {
 	printf("---------------------------------------\n");
 }
 
+
 ///////////////////////////////////////////////////////////////////
 /////////////////// TEST TREE ////////////////////////////////////
 /////////////////////////////////////////////////////////////////
+
+static struct tree_node_t * new_tree_node(void * key, void * data) {
+	// TODO
+	struct tree_node_t * nwArbre = malloc(sizeof(struct tree_node_t));
+	nwArbre->data = data;
+	nwArbre->key = key;
+	return nwArbre;
+}
+
 void test_new_tree() {
 	struct tree_t * tree = new_tree();
 	assert(tree != NULL);
@@ -2142,6 +2151,73 @@ void test_new_tree() {
 	free(tree);
 	printf("Test new tree Passed \n");
 }
+
+void test_new_tree_node(){
+	struct tree_node_t *node= new_tree_node(1,1);
+	if (node->data!=(void*)1)
+		printf("problem new_tree_node\n");
+	else if (node->key!=(void*)1)
+		printf("problem new_tree_node\n");
+	else
+		printf("test new_tree_node passed\n");
+}
+
+void test_getter_tree_node(){
+	int problem=0;
+	struct tree_node_t *node= new_tree_node(1,1);
+	if (get_tree_node_key(node)!=node->key){
+		problem=1;
+		printf("problem get_tree_node_key\n");
+	}
+	if (get_tree_node_data(node)!=node->data){
+		problem=1;
+		printf("problem get_tree_node_data\n");
+	}
+	if(get_left(node)!=NULL){
+		problem=1;
+		printf("problem get_left\n");
+	}
+	if(get_right(node)!=NULL){
+		problem=1;
+		printf("problem get_right\n");
+	}
+	if (problem==1)
+		printf("test getter tree node failed\n");
+	else
+		printf("test getter tree node passed\n");
+}
+
+void test_setter_tree_node(){
+	int problem=0;
+	struct tree_node_t *node= new_tree_node(1,1);
+	set_tree_node_data(node,2);
+	set_tree_node_key(node,2);
+	struct tree_node_t *node2= new_tree_node(1,1);
+	struct tree_node_t *node3= new_tree_node(4,4);
+	set_left(node,node2);
+	set_right(node,node3);
+	if(get_tree_node_key(node)!=(void*)2){
+		problem=1;
+		printf("problem set_tree_node_key\n");
+	}
+	if(get_tree_node_data(node)!=(void*)2){
+		problem=1;
+		printf("problem set_tree_node_data\n");
+	}
+	if(get_left(node)!=node2){
+		problem=1;
+		printf("problem set_left\n");
+	}
+	if(get_right(node)!=node3){
+		problem=1;
+		printf("problem set_right\n");
+	}
+	if (problem==1)
+		printf("test setter tree node failed\n");
+	else
+		printf("test setter tree node passed\n");
+}
+
 
 void test_tree_is_empty() {
 	// Cas 1 : Arbre vide
@@ -2161,6 +2237,34 @@ void test_tree_is_empty() {
 
 	printf("Tous les tests pour tree_is_empty ont réussi.\n");
 }
+void test_getter_tree(){
+	struct tree_t *t = new_tree();
+	if (get_root(t)!=NULL)
+		printf("problem get_root\n");
+	else if(get_tree_size(t)!=0)
+		printf("problem get_tree_size\n");
+	else
+		printf("test getter tree passed\n");
+}
+
+void test_change_tree_size(){
+	int problem=0;
+	struct tree_t *t = new_tree();
+	increase_tree_size(t);
+	if(get_tree_size(t)!=1){
+		problem=1;
+		printf("problem increase_tree_size\n");
+	}
+	decrease_tree_size(t);
+	if(get_tree_size(t)!=0){
+		problem=1;
+		printf("problem decrease_tree_size\n");
+	}
+	if(problem==1)
+		printf("test change tree size failed\n");
+	else
+		printf("test change tree size passed\n");
+	}
 
 void test_delete_tree_node() {
 
@@ -2169,6 +2273,9 @@ void test_delete_tree_node() {
 void test_tree() {
 	test_new_tree();
 	test_tree_is_empty();
+	test_new_tree_node();
+	test_getter_tree_node();
+	test_change_tree_size();
 }
 
 
