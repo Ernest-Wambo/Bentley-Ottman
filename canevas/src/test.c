@@ -2118,16 +2118,232 @@ void test_save_intersection() {
 	save_intersections("Houda", aux);
 }
 
+void test_BentleyOttmann() {
+    printf("Début des tests de Bentley-Ottmann...\n");
+
+    // Cas 1: Aucun segment (liste vide)
+    struct list_t * empty_segments = new_list();
+    struct list_t * empty_intersections = BentleyOttmann(empty_segments);
+    assert(list_is_empty(empty_intersections));
+    printf("Test 1 (aucun segment): PASS\n");
+
+    delete_list(empty_segments, free);
+    delete_list(empty_intersections, free);
+
+    // Cas 2: Segments sans intersections
+	// Create rational numbers for segment 1 endpoints
+	struct Rational *x1 = malloc(sizeof(struct Rational));
+	struct Rational *y1 = malloc(sizeof(struct Rational));
+	struct Rational *x2 = malloc(sizeof(struct Rational));
+	struct Rational *y2 = malloc(sizeof(struct Rational));
+	struct Rational *x3 = malloc(sizeof(struct Rational));
+	struct Rational *y3 = malloc(sizeof(struct Rational));
+	struct Rational *x4 = malloc(sizeof(struct Rational));
+	struct Rational *y4 = malloc(sizeof(struct Rational));
+
+	set_numerator(x1, 0); set_denominator(x1, 1);
+	set_numerator(y1, 0); set_denominator(y1, 1);
+	set_numerator(x2, 1); set_denominator(x2, 1);
+	set_numerator(y2, 1); set_denominator(y2, 1);
+
+	// Create rational numbers for segment 2 endpoints
+	set_numerator(x3, 2); set_denominator(x3, 1);
+	set_numerator(y3, 2); set_denominator(y3, 1);
+	set_numerator(x4, 3); set_denominator(x4, 1);
+	set_numerator(y4, 3); set_denominator(y4, 1);
+
+	// Create non-intersecting segments
+	struct list_t *non_intersecting_segments = new_list();
+	struct Segment *seg1 = new_segment(new_point(*x1, *y1), new_point(*x2, *y2));
+	struct Segment *seg2 = new_segment(new_point(*x3, *y3), new_point(*x4, *y4));
+	list_insert_last(non_intersecting_segments, seg1);
+	list_insert_last(non_intersecting_segments, seg2);
+
+	// Run Bentley-Ottmann algorithm
+	struct list_t *intersections = BentleyOttmann(non_intersecting_segments);
+
+	// Validate that no intersections are detected
+	assert(list_is_empty(intersections));
+
+	// Output for debugging (optional)
+	if (list_is_empty(intersections)) {
+		printf("Test passed: No intersections detected.\n");
+	} else {
+		printf("Test failed: Unexpected intersections detected.\n");
+	}
+
+	// Cleanup memory
+	delete_list(non_intersecting_segments, free_segment);
+	delete_list(intersections, free);
+	free(x1); free(y1); free(x2); free(y2);
+	free(x3); free(y3); free(x4); free(y4);
+
+    // Cas 3: Segments avec une intersection
+	// create rational numbers for segment 3 endpoints
+	struct Rational *x5 = malloc(sizeof(struct Rational));
+	struct Rational *y5 = malloc(sizeof(struct Rational));
+	struct Rational *x6 = malloc(sizeof(struct Rational));
+	struct Rational *y6 = malloc(sizeof(struct Rational));
+
+	set_numerator(x5, 0); set_denominator(x5, 1);
+	set_numerator(y5, 0); set_denominator(y5, 1);
+	set_numerator(x6, 2); set_denominator(x6, 1);
+	set_numerator(y6, 2); set_denominator(y6, 1);
+
+	// Create rational numbers for segment 4 endpoints
+	struct Rational *x7 = malloc(sizeof(struct Rational));
+	struct Rational *y7 = malloc(sizeof(struct Rational));
+	struct Rational *x8 = malloc(sizeof(struct Rational));
+	struct Rational *y8 = malloc(sizeof(struct Rational));
+
+	set_numerator(x7, 0); set_denominator(x7, 1);
+	set_numerator(y7, 2); set_denominator(y7, 1);
+	set_numerator(x8, 2); set_denominator(x8, 1);
+	set_numerator(y8, 0); set_denominator(y8, 1);
+
+    struct list_t * intersecting_segments = new_list();
+	struct Segment *seg3 = new_segment(new_point(*x5, *y5), new_point(*x6, *y6));
+	struct Segment *seg4 = new_segment(new_point(*x7, *y7), new_point(*x8, *y8));
+    list_insert_last(intersecting_segments, seg3);
+    list_insert_last(intersecting_segments, seg4);
+
+   intersections = BentleyOttmann(intersecting_segments);
+
+    // Vérifier l'intersection
+    assert(get_list_size(intersections) == 1);
+	assert(!list_is_empty(intersections));
+    struct Point * intersection_point = get_list_node_data(get_list_head(intersections));
+    printf("Test 3 (segments avec une intersection): PASS\n");
+
+	// clean up memory
+	delete_list(intersecting_segments, free_segment);
+	delete_list(intersections, free);
+	free(x5); free(y5); free(x6); free(y6);
+	free(x7); free(y7); free(x8); free(y8);
+
+    // Cas 4: Plusieurs intersections
+
+
+	// Create rational numbers for segment 5 endpoints
+	struct Rational *x9 = malloc(sizeof(struct Rational));
+	struct Rational *y9 = malloc(sizeof(struct Rational));
+	struct Rational *x10 = malloc(sizeof(struct Rational));
+	struct Rational *y10 = malloc(sizeof(struct Rational));
+
+	set_numerator(x9, 0); set_denominator(x9, 1);
+	set_numerator(y9, 0); set_denominator(y9, 1);
+	set_numerator(x10, 4); set_denominator(x10, 1);
+	set_numerator(y10, 4); set_denominator(y10, 1);
+
+	// Create rational numbers for segment 6 endpoints
+	struct Rational *x11 = malloc(sizeof(struct Rational));
+	struct Rational *y11 = malloc(sizeof(struct Rational));
+	struct Rational *x12 = malloc(sizeof(struct Rational));
+	struct Rational *y12 = malloc(sizeof(struct Rational));
+
+	set_numerator(x11, 0); set_denominator(x11, 1);
+	set_numerator(y11, 4); set_denominator(y11, 1);
+	set_numerator(x12, 4); set_denominator(x12, 1);
+	set_numerator(y12, 0); set_denominator(y12, 1);
+
+	// Create rational numbers for segment 7 endpoints
+	struct Rational *x13 = malloc(sizeof(struct Rational));
+	struct Rational *y13 = malloc(sizeof(struct Rational));
+	struct Rational *x14 = malloc(sizeof(struct Rational));
+	struct Rational *y14 = malloc(sizeof(struct Rational));
+
+	set_numerator(x13, 2); set_denominator(x13, 1);
+	set_numerator(y13, 0); set_denominator(y13, 1);
+	set_numerator(x14, 2); set_denominator(x14, 1);
+	set_numerator(y14, 4); set_denominator(y14, 1);
+
+	// create multiple intersecting segments
+
+	struct list_t *multiple_intersecting_segments = new_list();
+	struct Segment *seg5 = new_segment(new_point(*x9, *y9), new_point(*x10, *y10));
+	struct Segment *seg6 = new_segment(new_point(*x11, *y11), new_point(*x12, *y12));
+	struct Segment *seg7 = new_segment(new_point(*x13, *y13), new_point(*x14, *y14));
+    list_insert_last(multiple_intersecting_segments, seg5);
+    list_insert_last(multiple_intersecting_segments, seg6);
+    list_insert_last(multiple_intersecting_segments, seg7);
+
+    struct list_t * multiple_intersections = BentleyOttmann(multiple_intersecting_segments);
+
+    // Vérifier les intersections
+	assert(!list_is_empty(multiple_intersections));
+	assert(get_list_size(multiple_intersections) >= 3);
+
+	if (!list_is_empty(multiple_intersections)) {
+		printf("Test passed: Multiple intersections detected.\n");
+	} else {
+		printf("Test failed: No intersections detected.\n");
+	}
+
+	// Cleanup memory
+	delete_list(multiple_intersecting_segments, free_segment);
+	delete_list(multiple_intersections, free);
+	free(x9); free(y9); free(x10); free(y10);
+	free(x11); free(y11); free(x12); free(y12);
+	free(x13); free(y13); free(x14); free(y14);
+
+
+    // Cas 5: Segments superposés (cas limite)
+	// Create rational numbers for segment 8 endpoints
+	struct Rational *x15 = malloc(sizeof(struct Rational));
+	struct Rational *y15 = malloc(sizeof(struct Rational));
+	struct Rational *x16 = malloc(sizeof(struct Rational));
+	struct Rational *y16 = malloc(sizeof(struct Rational));
+
+	set_numerator(x15, 0); set_denominator(x15, 1);
+	set_numerator(y15, 0); set_denominator(y15, 1);
+	set_numerator(x16, 4); set_denominator(x16, 1);
+	set_numerator(y16, 4); set_denominator(y16, 1);
+
+	// Create rational numbers for segment 9 endpoints
+	struct Rational *x17 = malloc(sizeof(struct Rational));
+	struct Rational *y17 = malloc(sizeof(struct Rational));
+	struct Rational *x18 = malloc(sizeof(struct Rational));
+	struct Rational *y18 = malloc(sizeof(struct Rational));
+
+	set_numerator(x17, 2); set_denominator(x17, 1);
+	set_numerator(y17, 2); set_denominator(y17, 1);
+	set_numerator(x18, 6); set_denominator(x18, 1);
+	set_numerator(y18, 6); set_denominator(y18, 1);
+
+	// Create overlapping segments
+	struct list_t *overlapping_segments = new_list();
+	struct Segment *seg8 = new_segment(new_point(*x15, *y15), new_point(*x16, *y16));
+	struct Segment *seg9 = new_segment(new_point(*x17, *y17), new_point(*x18, *y18));
+	list_insert_last(overlapping_segments, seg8);
+	list_insert_last(overlapping_segments, seg9);
+
+	// Run Bentley-Ottmann algorithm
+	struct list_t *overlapping_intersections = BentleyOttmann(overlapping_segments);
+
+	// Validate intersections
+	assert(list_is_empty(overlapping_intersections));
+	printf("Test 5 (segments superposés): PASS\n");
+
+	// Cleanup memory
+	delete_list(overlapping_segments, free_segment);
+	delete_list(overlapping_intersections, free);
+	free(x15); free(y15); free(x16); free(y16);
+	free(x17); free(y17); free(x18); free(y18);
+
+    printf("Tous les tests ont réussi !\n");
+}
+
+
 void test_algo() {
 	printf("\n------***TEST ALGO***-------\n");
 	test_load_segment();
 	printf("---------------------------------------\n");
-
-
 	//test_all_pairs();
 	printf("---------------------------------------\n");
 	test_save_intersection();
 	printf("---------------------------------------\n");
+	//test_BentleyOttmann();
+	printf("-----------------------------------------\n");
 }
 
 

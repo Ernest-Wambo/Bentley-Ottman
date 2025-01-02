@@ -1,6 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#include "../include/algo.h"
+#include "../include/geometry.h"
+#include "../include/util.h"
 
 #include "algo.h"
 #include "geometry.h"

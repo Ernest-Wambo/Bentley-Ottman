@@ -18,8 +18,9 @@
 
 # TODO
 if [ "$#" -ne 2 ]; then
-  echo "Erreur : Le nombre de paramètres est incorrect."
-  exit 1
+    echo "Erreur : Utilisation incorrecte. Syntaxe : $0 <repertoire_instances> <fichier_resultats>"
+    echo "Exemple : $0 collection resultats.txt"
+    exit 1
 fi
 
 if [ ! -d "$1" ]; then
@@ -48,35 +49,78 @@ result_file="$2"
 # Les colonnes sont séparées par une espace.
 
 # TODO
-if [ ! -x `./expe` ]; then
-  echo "Erreur : Le programme './expe' n'existe pas ou n'est pas exécutable."
-  exit 1
+if [ ! -x "./expe" ]; then
+    echo "Erreur : Le programme './expe' n'existe pas ou n'est pas exécutable."
+    exit 1
 fi
 
-> "$out_filename"
+# Vérifier que le répertoire contient des fichiers
+if [ -z "$(ls -A "$instance_dir")" ]; then
+    echo "Erreur : Le répertoire des instances est vide."
+    exit 1
+fi
 
-# Parcourir tous les fichiers dans le répertoire des instances
+> "$result_file"
+#fonction de traitement des erreurs
 for file in "$instance_dir"/*; do
-  if [ -f "$file" ]; then
-    # Lire les paramètres depuis le nom du fichier
-    base_name=$(basename "$file")
-    IFS="_" read -r nb_vertices density instance_number <<< "${base_name}"
-
-    # Lire la deuxième ligne du fichier pour obtenir le sommet de départ
-    start_vertex=$(sed -n '2p' "$file")
-
-    # Exécuter le programme "./expe" avec le fichier et le sommet de départ
-    result=$(./expe "$file" "$start_vertex")
-
-    # Vérifier si le programme "./expe" s'est exécuté avec succès
-    if [ $? -ne 0 ]; then
-      echo "Erreur : Échec lors de l'exécution de './expe' sur l'instance $file."
-      continue
+    # Vérifier que c'est un fichier
+    if [ ! -f "$file" ]; then
+        continue
     fi
 
-    # Écrire les résultats dans le fichier de sortie
-    echo "$nb_vertices $density $instance_number $result" >> "$out_filename"
-  fi
+# Extraire les paramètres du nom de fichier
+    filename=$(basename "$file")
+
+    # Vérification du format du nom de fichier
+    if [[ ! "$filename" =~ ^[0-9]+_[0-9]+_[0-9]+$ ]]; then
+        log_error "Format de nom de fichier incorrect : $filename"
+        continue
+    fi
+
+    # Décomposer le nom de fichier
+    IFS='_' read -r nb_vertices density instance_number <<< "$filename"
+
+    # Vérifier le contenu du fichier
+    if [ ! -s "$file" ]; then
+        log_error "Fichier vide : $file"
+        continue
+    fi
+
+    # Récupérer le sommet de départ (2ème ligne du fichier)
+    start_vertex=$(sed -n '2p' "$file")
+
+    # Vérifier que le sommet de départ est valide
+    if [ -z "$start_vertex" ]; then
+        log_error "Impossible de lire le sommet de départ dans $file"
+        continue
+    fi
+
+    # Exécution du programme et capture des résultats
+    set -o pipefail
+    result=$(./expe "$file" "$start_vertex" 2>/dev/null)
+    execution_status=$?
+
+    # Vérifier le statut de l'exécution
+    if [ $execution_status -ne 0 ]; then
+        log_error "Échec de l'exécution pour $file"
+        continue
+    fi
+
+    # Vérifier que le résultat n'est pas vide
+    if [ -z "$result" ]; then
+        log_error "Résultat vide pour $file"
+        continue
+    fi
+
+    # Écrire les résultats dans le fichier
+    echo "$nb_vertices $density $instance_number $result" >> "$result_file"
 done
 
+# Vérifier que des résultats ont été générés
+if [ ! -s "$result_file" ]; then
+    echo "Aucun résultat n'a pu être généré."
+    exit 1
+fi
+
+echo "Campagne expérimentale terminée. Résultats enregistrés dans : $result_file"
 echo "Les résultats ont été enregistrés dans : $out_filename"

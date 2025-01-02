@@ -105,6 +105,22 @@ while getopts ":d:n:r:i:h" opt; do
   esac
 done
 
+# Validate parameters
+if ! [[ "$nb_segments_min" =~ ^[0-9]+$ && "$nb_segments_max" =~ ^[0-9]+$ && "$nb_segments_step" =~ ^[0-9]+$ ]]; then
+    echo "Error: -n must be MIN:MAX:STEP with numeric values."
+    exit 1
+fi
+if ! [[ "$r_min" =~ ^[0-9]+$ && "$r_max" =~ ^[0-9]+$ && "$r_step" =~ ^[0-9]+$ ]]; then
+    echo "Error: -r must be MIN:MAX:STEP with numeric values."
+    exit 1
+fi
+
+# Check generate_instance.sh
+if [ ! -x ./generate_instance.sh ]; then
+    echo "Error: generate_instance.sh not found or not executable."
+    exit 1
+fi
+
 mkdir -p "$dir"
 
 # GÉNÉRATION DES INSTANCES ALÉATOIRES
@@ -127,19 +143,14 @@ mkdir -p "$dir"
 for ((n=nb_segments_min; n<=nb_segments_max; n+=nb_segments_step)); do
   for ((r=r_min; r<=r_max; r+=r_step)); do
     for ((i=1; i<=nb_instances; i++)); do
-      # Générer le nom du fichier selon le format demandé
       file_name="${dir}/${n}_${r}_${i}"
-
-      # Appeler le script generate_instance.sh avec les bons paramètres
-      ./generate_instance.sh "$file_name" "$n" "$r"
-
-      # Vérification de succès de l'exécution
-      if [ $? -ne 0 ]; then
-        echo "Erreur : Échec lors de la génération de l'instance $file_name."
+      echo "Generating instance $file_name..."
+      ./generate_instance.sh "$file_name" "$n" "$r" || {
+        echo "Error generating $file_name."
         exit 1
-      fi
+      }
     done
   done
 done
 
-echo "Toutes les instances ont été générées avec succès dans le répertoire '$dir'."
+echo "All instances generated successfully in '$dir'."
