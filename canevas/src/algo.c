@@ -97,6 +97,7 @@ void save_intersections(const char * output_filename, const struct list_t * inte
 	// Liste non vide
 	struct list_node_t * current = get_list_head(intersections);
 	while (current != NULL) {
+
 		struct Point * intersection = (struct Point *)get_list_node_data(current);
 		fprintf(ptr, "%lld/%lld, %lld/%lld\n",
 			   get_numerator(intersection->x), get_denominator(intersection->x),
@@ -118,11 +119,13 @@ struct list_t * all_pairs(const struct list_t * segments) {
 	struct list_node_t * current1 = get_list_head(segments);
 
 	while (current1 != NULL) {
+
 		struct Segment * segment1 = (struct Segment *)get_list_node_data(current1);
 
 		struct list_node_t * current2 = get_successor(current1);
 
 		while (current2 != NULL) {
+
 
 			struct Segment * segment2 = (struct Segment *)get_list_node_data(current2);
 
@@ -204,6 +207,7 @@ static struct tree_t * initialize_events(const struct list_t * segments) {
 
 
 	while (current != NULL) {
+
 		struct Segment * seg = get_list_node_data(current);
 
 		struct Point * deb = get_endpoint1(seg);
@@ -319,9 +323,11 @@ static void handle_intersection_event(struct Event * event, struct list_t * stat
 
 	// Vérifier les nouvelles intersections avec le prédécesseur et le successeur
 	if (prec != NULL) {
+
 		test_and_set_intersection(get_list_node_data(prec), s2, event, events, intersections);
 	}
 	if (suiv != NULL) {
+
 		test_and_set_intersection(s1, get_list_node_data(suiv), event, events, intersections);
 	}
 }
@@ -356,6 +362,7 @@ static void handle_begin_event(struct Event * event, struct list_t * status, str
 	struct list_node_t * next_node = get_successor(segment_node);
 
 	// Retrieve the neighboring segments
+
 	struct Segment * prev_segment = prev_node ? get_list_node_data(prev_node) : NULL;
 	struct Segment * next_segment = next_node ? get_list_node_data(next_node) : NULL;
 
@@ -431,7 +438,7 @@ struct list_t * BentleyOttmann(const struct list_t * segments) {
 
 	while (tree_is_empty(events) != 1) {
 		struct tree_node_t * min = tree_find_min(events->root);
-		struct Event * event = tree_remove(events, min->key, segment_precedes);
+		struct Event * event = tree_remove(events, min->key, point_precedes);
 		if (!event) {
 			ShowMessage("Error: Could not initialize events.\n", 1);
 			break;

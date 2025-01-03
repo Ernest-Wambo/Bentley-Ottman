@@ -2125,10 +2125,7 @@ void test_BentleyOttmann() {
     struct list_t * empty_segments = new_list();
     struct list_t * empty_intersections = BentleyOttmann(empty_segments);
     assert(list_is_empty(empty_intersections) == 1);
-    printf("Test 1 (aucun segment): PASS\n");
-
-    delete_list(empty_segments, free);
-    delete_list(empty_intersections, free);
+    printf("Test 1 (aucun segment): PASS \n");
 
     // Cas 2: Segments sans intersections
 	// Create rational numbers for segment 1 endpoints
@@ -2156,8 +2153,8 @@ void test_BentleyOttmann() {
 	struct list_t *non_intersecting_segments = new_list();
 	struct Segment *seg1 = new_segment(new_point(*x1, *y1), new_point(*x2, *y2));
 	struct Segment *seg2 = new_segment(new_point(*x3, *y3), new_point(*x4, *y4));
-	list_insert_last(non_intersecting_segments, seg1);
-	list_insert_last(non_intersecting_segments, seg2);
+	list_insert_last(non_intersecting_segments, &seg1);
+	list_insert_last(non_intersecting_segments, &seg2);
 
 	// Run Bentley-Ottmann algorithm
 	struct list_t *intersections = BentleyOttmann(non_intersecting_segments);
@@ -2366,32 +2363,27 @@ void test_initiliaze_events() {
 	struct list_t * test = load_segments("input");
 	view_list(test, print_segment);
 	if (!test) {
-		fprintf(stderr, "Error: Could not load segments from input.\n");
+		ShowMessage( "Error: Could not load segments from input.\n", 1);
 		return; // Handle error
 	}
 
 	// Initialize the event tree with the loaded segments
 	struct tree_t * arbeTest = initialize_events(test);
 	if (!arbeTest) {
-		fprintf(stderr, "Error: Could not initialize events.\n");
+		ShowMessage("Error: Could not initialize events.\n",1);
 		delete_list(test, free); // Clean up before returning
 		return; // Handle error
 	}
 
-	// View the event tree
-	printf("Displaying the event tree:\n");
-	view_tree(arbeTest, print_point, print_rational);
-
 	// Clean up: free the event tree and the list of segments
-	delete_tree(arbeTest, free_segment, free);
-	delete_list(test, free);
-
 
 }
 
 
 void test_BentleyOttmann2() {
+	printf("After here 1");
 	struct list_t * test = load_segments("input");
+	printf("After here");
 	struct list_t * resultat = BentleyOttmann(test);
 	save_intersections("Ottmann", resultat);
 	view_list(resultat, print_point);
@@ -2405,10 +2397,12 @@ void test_algo() {
 	test_all_pairs();
 	printf("\n------------SAVE INTERSECTION-----------------\n");
 	test_save_intersection();
-	printf("---------------------------------------\n");
-	//test_BentleyOttmann();
-	test_BentleyOttmann2();
+	printf("\n---------test initialise event---------\n");
 	test_initiliaze_events();
+	printf("------------BentleyOttmann----------\n");
+	test_BentleyOttmann();
+//	test_BentleyOttmann2();
+
 	printf("-----------------------------------------\n");
 }
 
@@ -2435,7 +2429,7 @@ void test_new_tree() {
 }
 
 void test_new_tree_node(){
-	struct tree_node_t *node= new_tree_node(1,1);
+	struct tree_node_t * node= new_tree_node((void *)1,(void *)1);
 	if (node->data!=(void*)1)
 		printf("problem new_tree_node\n");
 	else if (node->key!=(void*)1)
@@ -2446,7 +2440,7 @@ void test_new_tree_node(){
 
 void test_getter_tree_node(){
 	int problem=0;
-	struct tree_node_t *node= new_tree_node(1,1);
+	struct tree_node_t *node= new_tree_node((void *)1,(void *)1);
 	if (get_tree_node_key(node)!=node->key){
 		problem=1;
 		printf("problem get_tree_node_key\n");
@@ -2471,11 +2465,12 @@ void test_getter_tree_node(){
 
 void test_setter_tree_node(){
 	int problem=0;
-	struct tree_node_t *node= new_tree_node(1,1);
-	set_tree_node_data(node,2);
-	set_tree_node_key(node,2);
-	struct tree_node_t *node2= new_tree_node(1,1);
-	struct tree_node_t *node3= new_tree_node(4,4);
+
+	struct tree_node_t *node= new_tree_node((void *)1,(void *)1);
+	set_tree_node_data(node,(void *)2);
+	set_tree_node_key(node,(void *)2);
+	struct tree_node_t *node2= new_tree_node((void *)1,(void *)1);
+	struct tree_node_t *node3= new_tree_node((void *)4,(void *)4);
 	set_left(node,node2);
 	set_right(node,node3);
 	if(get_tree_node_key(node)!=(void*)2){
@@ -2569,8 +2564,9 @@ int main(int argc, char * argv[]) {
 	test_rational();
 	test_list();
 	test_geometry();
-	test_algo();
+
 	test_tree();
+	test_algo();
 
 	return 0;
 }

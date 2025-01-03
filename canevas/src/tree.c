@@ -242,10 +242,7 @@ static void insert_tree_node(struct tree_node_t ** curr, void * key, void * data
 		*curr = malloc(sizeof(struct tree_node_t));
 		assert(*curr != NULL);
 
-		(*curr)->key = key;
-		(*curr)->data = data;
-		(*curr)->left = NULL;
-		(*curr)->right = NULL;
+		*curr = new_tree_node(key, data);
 
 		return;
 	}
