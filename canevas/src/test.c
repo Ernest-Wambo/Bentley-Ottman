@@ -2087,7 +2087,7 @@ void test_load_segment() {
 
 
 struct list_t * test_all_pairs() {
-	struct Rational a_x; set_denominator(&a_x, 1); set_numerator(&a_x, 0);
+	/*struct Rational a_x; set_denominator(&a_x, 1); set_numerator(&a_x, 0);
     struct Rational a_y; set_numerator(&a_y, 4); set_denominator(&a_y, 1);
     struct Rational b_x; set_denominator(&b_x, 1); set_numerator(&b_x, 12);
     struct Rational b_y; set_numerator(&b_y, 2); set_denominator(&b_y, 1);
@@ -2104,8 +2104,8 @@ struct list_t * test_all_pairs() {
     struct list_t * list = new_list();
 
     list_insert_first(list, s1);
-    list_insert_last(list, s2);
-
+    list_insert_last(list, s2);*/
+	struct list_t * list = load_segments("input");
     struct list_t * intersection = all_pairs(list);
     view_list(intersection,print_point);
 	return intersection;
@@ -2124,7 +2124,7 @@ void test_BentleyOttmann() {
     // Cas 1: Aucun segment (liste vide)
     struct list_t * empty_segments = new_list();
     struct list_t * empty_intersections = BentleyOttmann(empty_segments);
-    assert(list_is_empty(empty_intersections));
+    assert(list_is_empty(empty_intersections) == 1);
     printf("Test 1 (aucun segment): PASS\n");
 
     delete_list(empty_segments, free);
@@ -2163,10 +2163,10 @@ void test_BentleyOttmann() {
 	struct list_t *intersections = BentleyOttmann(non_intersecting_segments);
 
 	// Validate that no intersections are detected
-	assert(list_is_empty(intersections));
+	assert(list_is_empty(intersections) == 1);
 
 	// Output for debugging (optional)
-	if (list_is_empty(intersections)) {
+	if (list_is_empty(intersections) == 1) {
 		printf("Test passed: No intersections detected.\n");
 	} else {
 		printf("Test failed: Unexpected intersections detected.\n");
@@ -2211,7 +2211,7 @@ void test_BentleyOttmann() {
 
     // Vérifier l'intersection
     assert(get_list_size(intersections) == 1);
-	assert(!list_is_empty(intersections));
+	assert(list_is_empty(intersections) != 1);
     struct Point * intersection_point = get_list_node_data(get_list_head(intersections));
     printf("Test 3 (segments avec une intersection): PASS\n");
 
@@ -2270,10 +2270,10 @@ void test_BentleyOttmann() {
     struct list_t * multiple_intersections = BentleyOttmann(multiple_intersecting_segments);
 
     // Vérifier les intersections
-	assert(!list_is_empty(multiple_intersections));
+	assert(list_is_empty(multiple_intersections) !=1);
 	assert(get_list_size(multiple_intersections) >= 3);
 
-	if (!list_is_empty(multiple_intersections)) {
+	if (list_is_empty(multiple_intersections) != 1) {
 		printf("Test passed: Multiple intersections detected.\n");
 	} else {
 		printf("Test failed: No intersections detected.\n");
@@ -2321,7 +2321,7 @@ void test_BentleyOttmann() {
 	struct list_t *overlapping_intersections = BentleyOttmann(overlapping_segments);
 
 	// Validate intersections
-	assert(list_is_empty(overlapping_intersections));
+	assert(list_is_empty(overlapping_intersections) ==1);
 	printf("Test 5 (segments superposés): PASS\n");
 
 	// Cleanup memory
@@ -2332,17 +2332,83 @@ void test_BentleyOttmann() {
 
     printf("Tous les tests ont réussi !\n");
 }
+//////////////////
+
+static struct tree_t * initialize_events(const struct list_t * segments) {
+	assert(segments);
+	// TODO
+	struct tree_t * events = new_tree();
+	struct list_node_t * current = get_list_head(segments);
+
+	while (current) {
+		struct Segment * seg = get_list_node_data(current);
+		struct Point * deb = get_endpoint1(seg);
+		struct Point * fin = get_endpoint2(seg);
+
+		// debut de l'evenement
+		struct Event * debEvent = new_event(1, deb, seg, NULL);
+
+		// fin de l'evenment
+		struct Event * finEvent = new_event(2, fin, seg, NULL);
+
+		//insertion dans l'arbre
+		tree_insert(events, deb, debEvent, point_precedes);
+		tree_insert(events, fin, finEvent, point_precedes);
+
+		current = get_successor(current);
+	}
+	return events;
+
+}
+///////////////////
+void test_initiliaze_events() {
+	// Load segments from the input source
+	struct list_t * test = load_segments("input");
+	view_list(test, print_segment);
+	if (!test) {
+		fprintf(stderr, "Error: Could not load segments from input.\n");
+		return; // Handle error
+	}
+
+	// Initialize the event tree with the loaded segments
+	struct tree_t * arbeTest = initialize_events(test);
+	if (!arbeTest) {
+		fprintf(stderr, "Error: Could not initialize events.\n");
+		delete_list(test, free); // Clean up before returning
+		return; // Handle error
+	}
+
+	// View the event tree
+	printf("Displaying the event tree:\n");
+	view_tree(arbeTest, print_point, print_rational);
+
+	// Clean up: free the event tree and the list of segments
+	delete_tree(arbeTest, free_segment, free);
+	delete_list(test, free);
+
+
+}
+
+
+void test_BentleyOttmann2() {
+	struct list_t * test = load_segments("input");
+	struct list_t * resultat = BentleyOttmann(test);
+	save_intersections("Ottmann", resultat);
+	view_list(resultat, print_point);
+}
 
 
 void test_algo() {
 	printf("\n------***TEST ALGO***-------\n");
 	test_load_segment();
-	printf("---------------------------------------\n");
-	//test_all_pairs();
-	printf("---------------------------------------\n");
+	printf("----------ALL PAIRS-------------------------\n");
+	test_all_pairs();
+	printf("\n------------SAVE INTERSECTION-----------------\n");
 	test_save_intersection();
 	printf("---------------------------------------\n");
 	//test_BentleyOttmann();
+	test_BentleyOttmann2();
+	test_initiliaze_events();
 	printf("-----------------------------------------\n");
 }
 
