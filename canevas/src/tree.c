@@ -238,29 +238,30 @@ void view_tree(const struct tree_t * T, void (*viewKey)(const void * key), void 
 static void insert_tree_node(struct tree_node_t ** curr, void * key, void * data,
 							int (*precedes)(const void *, const void *)) {
 	// TODO
+
 	if(*curr == NULL) {
-		*curr = malloc(sizeof(struct tree_node_t));
-		assert(*curr != NULL);
-
 		*curr = new_tree_node(key, data);
-
 		return;
 	}
+
 	if(precedes(key, (*curr)->key) == 1) {
 		insert_tree_node(&(*curr)->left, key, data, precedes);
-	} else if (precedes(key, (*curr)->key) == 0) {
+	} else
 		insert_tree_node(&(*curr)->right, key, data, precedes);
-	} else {
-		(*curr)->data = data;
-	}
+
 }
 
 // NB : Utiliser la fonction récursive insert_tree_node.
 void tree_insert(struct tree_t * T, void * key, void * data, int (*precedes)(const void * a, const void * b)) {
 	assert(T);
 	// TODO
-	insert_tree_node(&(T->root), key, data, precedes);
-	T->size++;
+	struct tree_node_t * curr = get_root(T);
+	insert_tree_node(&curr, key, data, precedes);
+	if (get_root(T) == NULL) {
+		set_root(T, curr);
+	}
+	increase_tree_size(T);
+
 }
 
 struct tree_node_t * tree_find_min(struct tree_node_t * curr) {
@@ -285,10 +286,9 @@ struct tree_node_t * tree_find_node(struct tree_node_t * curr, const void * key,
 	assert(curr);
 	// TODO
 
-	if (precedes(curr->key, key) == 0 && precedes(key, curr->key) == 0) {
+	if (precedes(curr->key, key) == 0) {
 		return curr;
 	}
-
 	if (precedes(key, curr->key) == 1) {
 			return tree_find_node(curr->left, key, precedes);
 	}
@@ -396,9 +396,8 @@ static void * remove_tree_node(struct tree_node_t ** curr, void * key, int (*pre
 		} else {
 			// Cas 3 : Deux enfants
 			struct tree_node_t * successor = node->right;
-			while (successor->left != NULL) {
-				successor = successor->left; // Trouver le successeur
-			}
+			successor = tree_find_successor(*curr, key, precedes);
+
 			// Remplacer les données et clé par celles du successeur
 			node->key = successor->key;
 			node->data = successor->data;
@@ -415,5 +414,10 @@ static void * remove_tree_node(struct tree_node_t ** curr, void * key, int (*pre
 void * tree_remove(struct tree_t * T, void * key, int (*precedes)(const void * a, const void * b)) {
 	assert(T);
 	// TODO
-	return remove_tree_node(&T->root, key, precedes);
+	void * aux = remove_tree_node(&T->root, key, precedes);
+	if (!aux) {
+		T->size-=1;
+	}
+	return aux;
+
 }

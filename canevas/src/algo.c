@@ -17,13 +17,12 @@
 struct list_t * load_segments(const char * input_filename) {
 	// TODO
 	struct list_t * L = new_list();
-	char fichier[100];
-	snprintf(fichier, 100, "data/%s", input_filename);
 
-	FILE * ptr = fopen(fichier, "r");
+
+	FILE * ptr = fopen(input_filename, "r");
 
 	if(ptr == NULL) {
-		fprintf(stderr, "Fichier non ouvert");
+		fprintf(stderr, "Fichier non ouvert -\n");
 		return NULL;
 	}
 	char line[256];
@@ -35,7 +34,7 @@ struct list_t * load_segments(const char * input_filename) {
 			long long x2_Num, x2_Den, y2_Num, y2_Den;
 
 			if(sscanf(line, "%lld/%lld,%lld/%lld %lld/%lld,%lld/%lld", &x1_Num, &x1_Den, &y1_Num, &y1_Den, &x2_Num, &x2_Den, &y2_Num, &y2_Den) != maxRationalparLigne ) {
-				fprintf(stderr, "Erreur : format incorrect dans le fichier\n");
+				ShowMessage( "Erreur : format incorrect dans le fichier\n", 1);
 				continue;
 			}
 
@@ -98,7 +97,7 @@ void save_intersections(const char * output_filename, const struct list_t * inte
 	struct list_node_t * current = get_list_head(intersections);
 	while (current != NULL) {
 
-		struct Point * intersection = (struct Point *)get_list_node_data(current);
+		struct Point * intersection = get_list_node_data(current);
 		fprintf(ptr, "%lld/%lld, %lld/%lld\n",
 			   get_numerator(intersection->x), get_denominator(intersection->x),
 			   get_numerator(intersection->y), get_denominator(intersection->y));
@@ -120,14 +119,14 @@ struct list_t * all_pairs(const struct list_t * segments) {
 
 	while (current1 != NULL) {
 
-		struct Segment * segment1 = (struct Segment *)get_list_node_data(current1);
+		struct Segment * segment1 = get_list_node_data(current1);
 
 		struct list_node_t * current2 = get_successor(current1);
 
 		while (current2 != NULL) {
 
 
-			struct Segment * segment2 = (struct Segment *)get_list_node_data(current2);
+			struct Segment * segment2 = get_list_node_data(current2);
 
 			// Vérifier s'il y a une intersection
 			struct Point * intersection = get_intersection_point(segment1, segment2);
@@ -204,19 +203,18 @@ static struct tree_t * initialize_events(const struct list_t * segments) {
 	struct tree_t * events = new_tree();
 	struct list_node_t * current = get_list_head(segments);
 
-
-
-	while (current != NULL) {
+	while (current->data != NULL) {
 
 		struct Segment * seg = get_list_node_data(current);
 
 		struct Point * deb = get_endpoint1(seg);
 		struct Point * fin = get_endpoint2(seg);
 
-		if (point_precedes(fin, deb) == 1) {
+		/*if (point_precedes(fin, deb) == 1) {
 			deb = get_endpoint2(seg);
 			fin = get_endpoint1(seg);
-		}
+		}*/
+
 
 		// debut de l'evenement
 		struct Event * debEvent = new_event(1, deb, seg, NULL);
@@ -261,13 +259,14 @@ static void test_and_set_intersection(struct Segment * s1, struct Segment * s2, 
 			struct Event * intersectionEvent = new_event(0, intersectPt, s1, s2);
 
 			// verifie si l'intersection n'a pas encore été detecté
-			if (list_find_node(intersections, intersectPt) == NULL) {
+			//if (list_find_node(intersections, intersectPt) == NULL) {
 				tree_insert(events,intersectPt, intersectionEvent, point_precedes);
 				list_insert_last(intersections, intersectPt);
 
-			}
+			//}
 		}
 	}
+
 
 }
 
@@ -309,17 +308,21 @@ static void handle_intersection_event(struct Event * event, struct list_t * stat
 	struct list_node_t * prec = get_predecessor(node1);
 	struct list_node_t * suiv = get_successor(node2);
 
-	// Supprimer les nœuds s1 et s2 de la liste status
+/* A enleve dans end event seulement	// Supprimer les nœuds s1 et s2 de la liste status
 	list_remove_node(status, node1);
 	list_remove_node(status, node2);
+*/
 
 	// Réinsérer les segments dans l’ordre inversé : s2 avant s1
-	if (prec != NULL) {
+
+	/*if (prec != NULL) {
 		list_insert_after(status, s2, prec);
 	} else {
 		list_insert_first(status, s2);
 	}
 	list_insert_after(status, s1, list_find_node(status, s2));
+	*/
+	list_swap_nodes_data(node1, node2);
 
 	// Vérifier les nouvelles intersections avec le prédécesseur et le successeur
 	if (prec != NULL) {
@@ -353,7 +356,7 @@ static void handle_begin_event(struct Event * event, struct list_t * status, str
 	// TODO
 
 	struct Segment * segment = get_event_segment1(event);
-
+	//TODO ceate a function to insert in the correct position in the list of status
 	list_insert_last(status, segment);
 
 	// Find the node for the newly added segment in the status list
@@ -362,16 +365,25 @@ static void handle_begin_event(struct Event * event, struct list_t * status, str
 	struct list_node_t * next_node = get_successor(segment_node);
 
 	// Retrieve the neighboring segments
+	/*struct Segment *	prev_segment ;
+	struct Segment * next_segment;
 
-	struct Segment * prev_segment = prev_node ? get_list_node_data(prev_node) : NULL;
-	struct Segment * next_segment = next_node ? get_list_node_data(next_node) : NULL;
+	if ( prev_node != NULL) {
+		prev_segment = get_list_node_data(prev_node);
+	}
+	if (next_node != NULL) {
+		next_segment = get_list_node_data(next_node);
+	}
+	*/
+	 /*struct Segment * prev_segment = prev_node ? get_list_node_data(prev_node) : NULL;
+	struct Segment * next_segment = next_node ? get_list_node_data(next_node) : NULL;*/
 
 	// Check for intersections with the previous segment
-	if (prev_segment != NULL) {
-		test_and_set_intersection(prev_segment, segment, event, events, intersections);
+	if ((!prev_node)) {
+		test_and_set_intersection( get_list_node_data(prev_node), segment, event, events, intersections);
 	}
-	if (next_segment != NULL) {
-		test_and_set_intersection(segment, next_segment, event, events, intersections);
+	if (!next_node) {
+		test_and_set_intersection(segment, get_list_node_data(next_node), event, events, intersections);
 	}
 
 }
@@ -405,11 +417,11 @@ static void handle_end_event(struct Event * event, struct list_t * status, struc
 
 		list_remove_node(status, noeud);
 
-		struct Segment * prev_seg = get_list_node_data(seg_prec);
-		struct Segment * next_seg = get_list_node_data(seg_suiv);
+	//	struct Segment * prev_seg = get_list_node_data(seg_prec);
+	//	struct Segment * next_seg = get_list_node_data(seg_suiv);
 
 		if (seg_prec  && seg_suiv) {
-			test_and_set_intersection(prev_seg, next_seg, event, events, intersections);
+			test_and_set_intersection(get_list_node_data(seg_prec), get_list_node_data(seg_suiv), event, events, intersections);
 		}
 	}
 
@@ -421,28 +433,28 @@ struct list_t * BentleyOttmann(const struct list_t * segments) {
 	// TODO
 	struct list_t * intersection = new_list();
 	struct tree_t * events = initialize_events(segments);
-	if (!events) {
+	/*if (!events) {
 		delete_list(intersection, free);
 		ShowMessage("Error: Could not initialize events.\n", 1);
 		return NULL;
-	}
+	}*/
 
 	struct list_t * status = new_list();
 
-	if (!status) {
+	/*if (!status) {
 		delete_list(intersection, free);
 		delete_tree(events, free_segment, free);
 		ShowMessage("Error: Could not create status list.\n", 1);
 		return NULL;
-	}
+	}*/
 
 	while (tree_is_empty(events) != 1) {
 		struct tree_node_t * min = tree_find_min(events->root);
-		struct Event * event = tree_remove(events, min->key, point_precedes);
-		if (!event) {
+		struct Event * event = get_tree_node_data(min);
+		/*if (!event) {
 			ShowMessage("Error: Could not initialize events.\n", 1);
 			break;
-		}
+		}*/
 
 		switch (get_event_type(event)) {
 			case 1:
@@ -458,11 +470,12 @@ struct list_t * BentleyOttmann(const struct list_t * segments) {
 				printf("Unexpected event type \n");
 			break;
 		}
-		free(event);
+		tree_remove(events, get_event_point(event), point_precedes );
+		 free(event);
 	}
 
-	delete_tree(events,free_segment, free);
-	delete_list(status, free);
+	delete_tree(events,free, free);
+	delete_list(status, free_segment);
 
 	return intersection;
 }

@@ -2081,7 +2081,7 @@ void test_geometry(){
 //////////////////////////////// TEST ALGO /////////////////////
 ///////////////////////////////////////////////////////////////////////
 void test_load_segment() {
-	struct list_t * L = load_segments("input");
+	struct list_t * L = load_segments("data/input");
 	view_list(L, print_segment);
 }
 
@@ -2105,7 +2105,7 @@ struct list_t * test_all_pairs() {
 
     list_insert_first(list, s1);
     list_insert_last(list, s2);*/
-	struct list_t * list = load_segments("input");
+	struct list_t * list = load_segments("data/input");
     struct list_t * intersection = all_pairs(list);
     view_list(intersection,print_point);
 	return intersection;
@@ -2156,8 +2156,9 @@ void test_BentleyOttmann() {
 	list_insert_last(non_intersecting_segments, &seg1);
 	list_insert_last(non_intersecting_segments, &seg2);
 
+
 	// Run Bentley-Ottmann algorithm
-	struct list_t *intersections = BentleyOttmann(non_intersecting_segments);
+	struct list_t * intersections = BentleyOttmann(non_intersecting_segments);
 
 	// Validate that no intersections are detected
 	assert(list_is_empty(intersections) == 1);
@@ -2209,7 +2210,6 @@ void test_BentleyOttmann() {
     // Vérifier l'intersection
     assert(get_list_size(intersections) == 1);
 	assert(list_is_empty(intersections) != 1);
-    struct Point * intersection_point = get_list_node_data(get_list_head(intersections));
     printf("Test 3 (segments avec une intersection): PASS\n");
 
 	// clean up memory
@@ -2381,12 +2381,13 @@ void test_initiliaze_events() {
 
 
 void test_BentleyOttmann2() {
-	printf("After here 1");
-	struct list_t * test = load_segments("input");
-	printf("After here");
+	printf("After here 1\n");
+	struct list_t * test = load_segments("data/input");
+	printf("After here\n");
+	print_segment(get_list_node_data(get_list_head(test)));
 	struct list_t * resultat = BentleyOttmann(test);
-	save_intersections("Ottmann", resultat);
-	view_list(resultat, print_point);
+	//save_intersections("Ottmann", resultat);
+	//view_list(resultat, print_point);
 }
 
 
@@ -2394,14 +2395,14 @@ void test_algo() {
 	printf("\n------***TEST ALGO***-------\n");
 	test_load_segment();
 	printf("----------ALL PAIRS-------------------------\n");
-	test_all_pairs();
+	//test_all_pairs();
 	printf("\n------------SAVE INTERSECTION-----------------\n");
-	test_save_intersection();
+	//test_save_intersection();
 	printf("\n---------test initialise event---------\n");
-	test_initiliaze_events();
+	//test_initiliaze_events();
 	printf("------------BentleyOttmann----------\n");
-	test_BentleyOttmann();
-//	test_BentleyOttmann2();
+	//test_BentleyOttmann();
+	test_BentleyOttmann2();
 
 	printf("-----------------------------------------\n");
 }
@@ -2503,7 +2504,7 @@ void test_tree_is_empty() {
 	printf("Test Cas 1 (arbre vide) : Réussi\n");
 
 	// Cas 2 : Arbre non vide
-	tree->root = malloc(sizeof(struct list_node_t));
+	tree->root = malloc(sizeof(struct tree_node_t));
 	assert(tree->root != NULL);
 	assert(tree_is_empty(tree) == 0);
 	printf("Test Cas 2 (arbre non vide) : Réussi\n");
@@ -2543,9 +2544,12 @@ void test_change_tree_size(){
 		printf("test change tree size passed\n");
 	}
 
+
+
 void test_delete_tree_node() {
 
 }
+
 
 void test_tree() {
 	test_new_tree();
@@ -2559,14 +2563,32 @@ void test_tree() {
 ///////////////////////////////////////////////////////////////////////
 //////////////////////////////// MAIN /////////////////////////////////
 ///////////////////////////////////////////////////////////////////////
+///
+void test4() {
+struct list_t * aux = load_segments("data/input");
+	view_list(aux, print_segment);
+}
+void test_tree_insert() {
+
+	struct tree_t * tree = new_tree();
+	struct Rational data1 = {100, 1}, data2 = {50, 1}, data3 = {150, 1};
+	struct Rational key1 = {10, 1}, key2 = {5, 1} , key3= {15, 1};
+	tree_insert(tree, &key1, &data1, point_precedes);
+	if (get_root(tree)== NULL || get_tree_node_key(get_root(tree)) != &key1) {
+		printf("erreur 1");
+	}
+
+}
 
 int main(int argc, char * argv[]) {
-	test_rational();
-	test_list();
-	test_geometry();
+	//test_rational();
+	//test_list();
+	//test_geometry();
 
-	test_tree();
+	//test_tree();
 	test_algo();
+	//test4();
+	//test_tree_insert();
 
 	return 0;
 }

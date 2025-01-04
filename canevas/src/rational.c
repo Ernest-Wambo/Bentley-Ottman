@@ -28,9 +28,6 @@ void set_numerator(struct Rational * r, long long new_numerator) {
 void set_denominator(struct Rational * r, long long new_denominator) {
 	assert(r);
 	// TODO
-	if(new_denominator<0)
-		ShowMessage("Le denominateur est nécessairement positive et non null", exit_erreur);
-	else
 		r->denominator = new_denominator;
 }
 

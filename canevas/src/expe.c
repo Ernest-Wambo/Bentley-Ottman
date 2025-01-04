@@ -31,7 +31,6 @@ int main(int argc, char *argv[]) {
 	end = clock();
 	double cpu_time_used1 = ((double) (end - start)) / CLOCKS_PER_SEC;
 	delete_list(intersections, free);
-
 	delete_list(segments, free_segment);
 
 	printf("%lf %lf	", cpu_time_used0, cpu_time_used1);
