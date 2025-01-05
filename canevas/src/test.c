@@ -2381,19 +2381,18 @@ void test_initiliaze_events() {
 
 
 void test_BentleyOttmann2() {
-	printf("After here 1\n");
+	printf("After here 1");
 	struct list_t * test = load_segments("data/input");
-	printf("After here\n");
-	print_segment(get_list_node_data(get_list_head(test)));
+	printf("After here");
 	struct list_t * resultat = BentleyOttmann(test);
-	//save_intersections("Ottmann", resultat);
-	//view_list(resultat, print_point);
+	save_intersections("Ottmann", resultat);
+	view_list(resultat, print_point);
 }
 
 
 void test_algo() {
 	printf("\n------***TEST ALGO***-------\n");
-	test_load_segment();
+	//test_load_segment();
 	printf("----------ALL PAIRS-------------------------\n");
 	//test_all_pairs();
 	printf("\n------------SAVE INTERSECTION-----------------\n");
@@ -2504,7 +2503,7 @@ void test_tree_is_empty() {
 	printf("Test Cas 1 (arbre vide) : Réussi\n");
 
 	// Cas 2 : Arbre non vide
-	tree->root = malloc(sizeof(struct tree_node_t));
+	tree->root = malloc(sizeof(struct list_node_t));
 	assert(tree->root != NULL);
 	assert(tree_is_empty(tree) == 0);
 	printf("Test Cas 2 (arbre non vide) : Réussi\n");

@@ -77,11 +77,8 @@ struct list_t * load_segments(const char * input_filename) {
 void save_intersections(const char * output_filename, const struct list_t * intersections) {
 	// TODO
 	// chemin du fichier
-	char fichier[100];
-	snprintf(fichier, 100, "data/%s", output_filename);
 
-
-	FILE * ptr = fopen(fichier, "w");
+	FILE * ptr = fopen(output_filename, "w");
 	if (!ptr) {
 		ShowMessage("Fichier non créé : pointeur NULL", 1);
 	}
@@ -201,19 +198,17 @@ static struct tree_t * initialize_events(const struct list_t * segments) {
 	assert(segments);
 	// TODO
 	struct tree_t * events = new_tree();
-	struct list_node_t * current = get_list_head(segments);
+	const struct list_node_t * current = get_list_head(segments);
 
-	while (current->data != NULL) {
+	while ( current->data != NULL ) {
 
 		struct Segment * seg = get_list_node_data(current);
+		assert(seg);
 
 		struct Point * deb = get_endpoint1(seg);
 		struct Point * fin = get_endpoint2(seg);
 
-		/*if (point_precedes(fin, deb) == 1) {
-			deb = get_endpoint2(seg);
-			fin = get_endpoint1(seg);
-		}*/
+
 
 
 		// debut de l'evenement
@@ -259,11 +254,11 @@ static void test_and_set_intersection(struct Segment * s1, struct Segment * s2, 
 			struct Event * intersectionEvent = new_event(0, intersectPt, s1, s2);
 
 			// verifie si l'intersection n'a pas encore été detecté
-			//if (list_find_node(intersections, intersectPt) == NULL) {
+			if (list_find_node(intersections, intersectPt) == NULL) {
 				tree_insert(events,intersectPt, intersectionEvent, point_precedes);
 				list_insert_last(intersections, intersectPt);
 
-			//}
+			}
 		}
 	}
 
@@ -334,6 +329,13 @@ static void handle_intersection_event(struct Event * event, struct list_t * stat
 		test_and_set_intersection(s1, get_list_node_data(suiv), event, events, intersections);
 	}
 }
+/**
+ *FOnction auxiliare d'insertion a la bonne position dans la liste
+ *de segment
+ * @param[in, out] status
+ * @param[in] new_segment
+ ** /
+
 
 /**
  * Gestion de l'événement \p event de type begin.
@@ -449,7 +451,7 @@ struct list_t * BentleyOttmann(const struct list_t * segments) {
 	}*/
 
 	while (tree_is_empty(events) != 1) {
-		struct tree_node_t * min = tree_find_min(events->root);
+		const struct tree_node_t * min = tree_find_min(events->root);
 		struct Event * event = get_tree_node_data(min);
 		/*if (!event) {
 			ShowMessage("Error: Could not initialize events.\n", 1);
