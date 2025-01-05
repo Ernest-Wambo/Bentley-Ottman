@@ -260,10 +260,7 @@ void tree_insert(struct tree_t * T, void * key, void * data, int (*precedes)(con
 		insert_tree_node(&T->root, key, data, precedes);
 		increase_tree_size(T);
 	}
-	if (tree_find_node(T->root, key, precedes)->data != data) {
-		insert_tree_node(&T->root, key, data, precedes);
-		increase_tree_size(T);
-	}
+	
 
 }
 
