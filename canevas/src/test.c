@@ -2583,15 +2583,30 @@ void test_tree_insert() {
 
 }
 
+
+void test_tree_delete()
+{
+	struct tree_t * tree = new_tree();
+	struct Rational data1 = {100, 1}, data2 = {50, 1}, data3 = {150, 1};
+	struct Rational key1 = {10, 1}, key2 = {5, 1} , key3= {15, 1};
+	tree_insert(tree, &key1, &data1, point_precedes);
+	tree_insert(tree, &key2, &data2, point_precedes);
+	tree_insert(tree, &key3, &data3, point_precedes);
+	view_tree(tree,print_rational,get_tree_node_data);
+	tree_remove(tree,&key1,point_precedes);
+	view_tree(tree,print_rational,get_tree_node_data);
+}
+
+
 int main(int argc, char * argv[]) {
 	//test_rational();
 	//test_list();
 	//test_geometry();
 
 	//test_tree();
-	test_algo();
+	//test_algo();
 	//test4();
 	//test_tree_insert();
-
+	test_tree_delete();
 	return 0;
 }
