@@ -179,6 +179,9 @@ void delete_tree(struct tree_t * T, void (*freeKey)(void *), void (*freeData)(vo
 	free(T);
 }
 
+
+
+
 /**
  * Afficher récursivement le sous-arbre raciné au nœud \p curr en utilisant un
  * ordre infixe.
