@@ -246,7 +246,9 @@ static void insert_tree_node(struct tree_node_t ** curr, void * key, void * data
 
 	if(precedes(key, (*curr)->key) == 1) {
 		insert_tree_node(&(*curr)->left, key, data, precedes);
-	} else if (precedes((*curr)->key, key))
+		return;
+	}
+	else
 		insert_tree_node(&(*curr)->right, key, data, precedes);
 
 }
@@ -255,12 +257,16 @@ static void insert_tree_node(struct tree_node_t ** curr, void * key, void * data
 void tree_insert(struct tree_t * T, void * key, void * data, int (*precedes)(const void * a, const void * b)) {
 	assert(T);
 	// TODO
-
-	if (tree_find_node(T->root, key, precedes) == NULL ){
+	if (tree_is_empty(T))
+	{
 		insert_tree_node(&T->root, key, data, precedes);
 		increase_tree_size(T);
 	}
-	
+	else if (tree_find_node(T->root, key, precedes) == NULL ){
+		insert_tree_node(&T->root, key, data, precedes);
+		increase_tree_size(T);
+	}
+
 
 }
 
@@ -285,15 +291,16 @@ struct tree_node_t * tree_find_max(struct tree_node_t * curr) {
 struct tree_node_t * tree_find_node(struct tree_node_t * curr, const void * key, int (*precedes)(const void *, const void *)) {
 	assert(curr);
 	// TODO
-
 	if (precedes(curr->key, key) == 0 && precedes(key, curr->key) == 0) {
 		return curr;
 	}
 	if (precedes(key, curr->key) == 1) {
-		if (curr->left == NULL) return NULL;
-			return tree_find_node(curr->left, key, precedes);
+		if (curr->left == NULL)
+			return NULL;
+		return tree_find_node(curr->left, key, precedes);
 	}
-	if (curr->right == NULL) return NULL;
+	if (curr->right == NULL)
+		return NULL;
 	return tree_find_node(curr->right, key, precedes);
 }
 
