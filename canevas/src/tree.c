@@ -255,9 +255,13 @@ static void insert_tree_node(struct tree_node_t ** curr, void * key, void * data
 void tree_insert(struct tree_t * T, void * key, void * data, int (*precedes)(const void * a, const void * b)) {
 	assert(T);
 	// TODO
-	size_t old_size = get_tree_size(T);
-	insert_tree_node(&T->root, key, data, precedes);
-	if (get_tree_size(T) == old_size && get_root(T) != NULL) {
+
+	if (tree_find_node(T->root, key, precedes) == NULL ){
+		insert_tree_node(&T->root, key, data, precedes);
+		increase_tree_size(T);
+	}
+	if (tree_find_node(T->root, key, precedes)->data != data) {
+		insert_tree_node(&T->root, key, data, precedes);
 		increase_tree_size(T);
 	}
 

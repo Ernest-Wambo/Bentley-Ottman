@@ -69,7 +69,7 @@ void set_predecessor(struct list_node_t * node, struct list_node_t * new_predece
 
 struct list_t * new_list() {
 	// TODO
-	struct list_t * vide = (struct list_t*)malloc(sizeof(struct list_t ));
+	struct list_t * vide = malloc(sizeof(struct list_t ));
 	vide->head = NULL;
 	vide->tail = NULL;
 	vide->size = 0;
@@ -174,12 +174,18 @@ void list_insert_first(struct list_t * L, void * data) {
 	assert(L);
 	// TODO
 	struct  list_node_t * aux = new_list_node(data);
-	set_successor(aux,  get_list_head(L));
-	set_list_head(L, aux);
+	if (aux == NULL) {
+		return;
+	}
 
 
-	if(list_is_empty(L)) {
+	if(list_is_empty(L) == 1) {
 		set_list_tail(L, aux);
+		set_list_head(L, aux);
+	}else {
+		set_successor(aux,  get_list_head(L));
+		set_predecessor(get_list_head(L), aux);
+		set_list_head(L, aux);
 	}
 
 	increase_list_size(L);
@@ -190,6 +196,10 @@ void list_insert_last(struct list_t * L, void * data) {
 	assert(L);
 	// TODO
 	struct list_node_t * aux = new_list_node(data);
+
+	if (aux == NULL) {
+		return;
+	}
 
 	if(!list_is_empty(L)) {
 		set_predecessor(aux, get_list_tail(L));
@@ -204,6 +214,7 @@ void list_insert_last(struct list_t * L, void * data) {
 	}
 	else {
 		list_insert_first(L,data);
+		free(aux);
 	}
 
 }

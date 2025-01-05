@@ -2381,9 +2381,9 @@ void test_initiliaze_events() {
 
 
 void test_BentleyOttmann2() {
-	printf("After here 1");
+	printf("After here 1 \n");
 	struct list_t * test = load_segments("data/input");
-	printf("After here");
+	printf("After here \n" );
 	struct list_t * resultat = BentleyOttmann(test);
 	save_intersections("Ottmann", resultat);
 	view_list(resultat, print_point);

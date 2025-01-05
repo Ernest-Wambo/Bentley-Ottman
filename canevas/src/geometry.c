@@ -54,8 +54,6 @@ void print_point(const void * p) {
 
 	print_rational(pt->y);
 	printf(")");
-
-
 }
 
 struct Segment * new_segment(struct Point * endpoint1, struct Point * endpoint2) {

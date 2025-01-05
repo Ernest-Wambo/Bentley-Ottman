@@ -27,11 +27,11 @@ int main(int argc, char *argv[]) {
 	delete_list(intersections, free);
 
 	start = clock();
-	intersections = BentleyOttmann(segments);
+	//intersections = BentleyOttmann(segments);
 	end = clock();
 	double cpu_time_used1 = ((double) (end - start)) / CLOCKS_PER_SEC;
-	delete_list(intersections, free);
-	delete_list(segments, free_segment);
+	//delete_list(intersections, free);
+	//delete_list(segments, free_segment);
 
 	printf("%lf %lf	", cpu_time_used0, cpu_time_used1);
 
