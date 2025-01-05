@@ -2360,7 +2360,7 @@ static struct tree_t * initialize_events(const struct list_t * segments) {
 ///////////////////
 void test_initiliaze_events() {
 	// Load segments from the input source
-	struct list_t * test = load_segments("input");
+	struct list_t * test = load_segments("data/input");
 	view_list(test, print_segment);
 	if (!test) {
 		ShowMessage( "Error: Could not load segments from input.\n", 1);
@@ -2369,12 +2369,14 @@ void test_initiliaze_events() {
 
 	// Initialize the event tree with the loaded segments
 	struct tree_t * arbeTest = initialize_events(test);
-	if (!arbeTest) {
+	if (tree_is_empty(arbeTest) == 1) {
 		ShowMessage("Error: Could not initialize events.\n",1);
 		delete_list(test, free); // Clean up before returning
 		return; // Handle error
 	}
-
+	print_point(get_tree_node_key(get_root(arbeTest)));
+	view_tree(arbeTest, print_point, NULL);
+	printf(" \n PASSED \n\n");
 	// Clean up: free the event tree and the list of segments
 
 }
@@ -2383,9 +2385,11 @@ void test_initiliaze_events() {
 void test_BentleyOttmann2() {
 	printf("After here 1 \n");
 	struct list_t * test = load_segments("data/input");
-	printf("After here \n" );
+	printf("After here print list seg charge\n" );
+	view_list(test, print_segment);
 	struct list_t * resultat = BentleyOttmann(test);
-	save_intersections("Ottmann", resultat);
+	save_intersections("OttmanVer", resultat);
+	printf("liste resultat bentley ottmann \n\n");
 	view_list(resultat, print_point);
 }
 
@@ -2394,7 +2398,7 @@ void test_algo() {
 	printf("\n------***TEST ALGO***-------\n");
 	//test_load_segment();
 	printf("----------ALL PAIRS-------------------------\n");
-	//test_all_pairs();
+	test_all_pairs();
 	printf("\n------------SAVE INTERSECTION-----------------\n");
 	//test_save_intersection();
 	printf("\n---------test initialise event---------\n");
@@ -2403,7 +2407,7 @@ void test_algo() {
 	//test_BentleyOttmann();
 	test_BentleyOttmann2();
 
-	printf("-----------------------------------------\n");
+	printf("\n-----------------------------------------\n");
 }
 
 

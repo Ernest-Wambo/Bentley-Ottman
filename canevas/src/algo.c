@@ -205,7 +205,6 @@ static struct tree_t * initialize_events(const struct list_t * segments) {
 
 	struct list_node_t * current = get_list_head(segments);
 
-	int i = 0;
 	while (current != NULL) {
 
 		struct Segment * seg = get_list_node_data(current);
@@ -213,7 +212,6 @@ static struct tree_t * initialize_events(const struct list_t * segments) {
 		struct Point * deb = get_endpoint1(seg);
 
 		struct Point * fin = get_endpoint2(seg);
-
 
 		// debut de l'evenement
 		struct Event * debEvent = new_event(1, deb, seg, NULL);
@@ -230,7 +228,6 @@ static struct tree_t * initialize_events(const struct list_t * segments) {
 		tree_insert(events, fin, finEvent, point_precedes);
 
 		current = get_successor(current);
-		free_segment(seg);
 
 	}
 
@@ -449,62 +446,60 @@ struct list_t * BentleyOttmann(const struct list_t * segments) {
 	if (!intersection) {
 		ShowMessage("probleme", 1);
 	}
-	printf("yo \n\n");
+
 	struct tree_t * events = initialize_events(segments);
-	printf("yo \n\n");
+	view_tree(events, print_point, NULL);
+	if (tree_is_empty(events) != 0) {
 
-	struct tree_node_t * test = get_tree_node_key(events->root);
-	printf("Ultimate \n\n\n");
-	print_point(test);
-
-	if (!events) {
-		delete_list(intersection, free);
-		ShowMessage("Error: Could not initialize events.\n", 1);
-		return NULL;
-	}
-
-	struct list_t * status = new_list();
-	printf("%d", events->size);
-
-	/*if (!status) {
-		delete_list(intersection, free);
-		delete_tree(events, free_segment, free);
-		ShowMessage("Error: Could not create status list.\n", 1);
-		return NULL;
-	}*/
-
-
-	while (tree_is_empty(events) != 1) {
-
-		const struct tree_node_t * min = tree_find_min(events->root);
-		struct Event * event = get_tree_node_data(min);
-		/*if (!event) {
+		if (events == NULL) {
+			delete_list(intersection, free);
 			ShowMessage("Error: Could not initialize events.\n", 1);
-			break;
+			return NULL;
+		}
+
+		struct list_t * status = new_list();
+
+
+		/*if (!status) {
+			delete_list(intersection, free);
+			delete_tree(events, free_segment, free);
+			ShowMessage("Error: Could not create status list.\n", 1);
+			return NULL;
 		}*/
 
-		switch (get_event_type(event)) {
-			case 1:
-				handle_begin_event(event, status, events, intersection);
+
+		while (tree_is_empty(events) != 1) {
+
+			const struct tree_node_t * min = tree_find_min(events->root);
+			struct Event * event = get_tree_node_data(min);
+			if (!event) {
+				ShowMessage("Error: Could not initialize events.\n", 1);
 				break;
-			case 2:
-				handle_end_event(event, status, events, intersection);
+			}
+
+			switch (get_event_type(event)) {
+				case 1:
+					handle_begin_event(event, status, events, intersection);
 				break;
-			case 0:
-				handle_intersection_event(event, status, events, intersection);
+				case 2:
+					handle_end_event(event, status, events, intersection);
 				break;
-			default:
-				printf("Unexpected event type \n");
-			break;
+				case 0:
+					handle_intersection_event(event, status, events, intersection);
+				break;
+				default:
+					printf("Unexpected event type \n");
+				break;
+			}
+			tree_remove(events, get_event_point(event), point_precedes );
+			free(event);
+
 		}
-		tree_remove(events, get_event_point(event), point_precedes );
-		 free(event);
 
+
+		delete_tree(events,free, free);
+		delete_list(status, free_segment);
 	}
-
-
-	delete_tree(events,free, free);
-	delete_list(status, free_segment);
 
 	return intersection;
 }
