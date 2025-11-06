@@ -434,8 +434,6 @@ static void handle_end_event(struct Event * event, struct list_t * status, struc
 			test_and_set_intersection(get_list_node_data(seg_prec), get_list_node_data(seg_suiv), event, events, intersections);
 		}
 	}
-
-
 }
 
 struct list_t * BentleyOttmann(const struct list_t * segments) {
@@ -446,7 +444,7 @@ struct list_t * BentleyOttmann(const struct list_t * segments) {
 	if (!intersection) {
 		ShowMessage("probleme", 1);
 	}
-
+/*
 	struct tree_t * events = initialize_events(segments);
 	view_tree(events, print_point, NULL);	if (tree_is_empty(events) != 0) {
 
@@ -459,12 +457,12 @@ struct list_t * BentleyOttmann(const struct list_t * segments) {
 		struct list_t * status = new_list();
 
 
-		/*if (!status) {
+		if (!status) {
 			delete_list(intersection, free);
 			delete_tree(events, free_segment, free);
 			ShowMessage("Error: Could not create status list.\n", 1);
 			return NULL;
-		}*/
+		}
 
 
 		while (tree_is_empty(events) != 1) {
@@ -498,7 +496,7 @@ struct list_t * BentleyOttmann(const struct list_t * segments) {
 
 		delete_tree(events,free, free);
 		delete_list(status, free_segment);
-	}
+	}*/
 
 	return intersection;
 }

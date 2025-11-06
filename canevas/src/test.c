@@ -2389,7 +2389,7 @@ void test_BentleyOttmann2() {
 	view_list(test, print_segment);
 	struct list_t * resultat = BentleyOttmann(test);
 	save_intersections("OttmanVer", resultat);
-	printf("liste resultat bentley ottmann \n\n");
+	printf("\n liste resultat bentley ottmann \n\n");
 	view_list(resultat, print_point);
 }
 
