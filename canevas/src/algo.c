@@ -446,10 +446,7 @@ struct list_t * BentleyOttmann(const struct list_t * segments) {
 	}
 /*
 	struct tree_t * events = initialize_events(segments);
-	printf("HERE 67");
-	view_tree(events, print_point, NULL);
-
-	if (tree_is_empty(events) != 0) {
+	view_tree(events, print_point, NULL);	if (tree_is_empty(events) != 0) {
 
 		if (events == NULL) {
 			delete_list(intersection, free);

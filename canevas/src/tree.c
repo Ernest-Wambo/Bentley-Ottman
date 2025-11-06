@@ -223,46 +223,41 @@ void view_tree(const struct tree_t * T, void (*viewKey)(const void * key), void 
  * @param[in] precedes
  */
 static void insert_tree_node(struct tree_node_t ** curr, void * key, void * data,
-							int (*precedes)(const void * , const void * )) {
+							int (*precedes)(const void *, const void *)) {
 
 	// TODO
 
-	// cas de base : position trouvé
 	if(*curr == NULL) {
 		*curr = new_tree_node(key, data);
 		return;
 	}
-	const void * curr_key = get_tree_node_key(*curr);
 
-	if(precedes(key, curr_key) == 1) {
-		struct tree_node_t * left = get_left(*curr);
-		insert_tree_node(&left, key, data, precedes);
-		if (get_left(*curr) != left) {
-			set_left(*curr, left);
-		}
-	} else {
-		struct tree_node_t * right = get_right(*curr);
-		insert_tree_node(&right, key, data, precedes);
-		if (get_right(*curr) != right) {
-			set_right(*curr, right);
-		}
+	if(precedes(key, (*curr)->key) == 1) {
+		insert_tree_node(&(*curr)->left, key, data, precedes);
+		return;
 	}
+	else
+		insert_tree_node(&(*curr)->right, key, data, precedes);
+
 }
 
 // NB : Utiliser la fonction récursive insert_tree_node.
 void tree_insert(struct tree_t * T, void * key, void * data, int (*precedes)(const void * a, const void * b)) {
 	assert(T);
 	// TODO
-
-	struct tree_node_t * root = get_root(T);
-	insert_tree_node(&root, key, data, precedes);
-
-	if (get_root(T) != root) {
-		set_root(T, root);
+	if (tree_is_empty(T))
+	{
+		insert_tree_node(&T->root, key, data, precedes);
+		increase_tree_size(T);
+	}
+	else if (tree_find_node(T->root, key, precedes) == NULL ){
+		insert_tree_node(&T->root, key, data, precedes);
 		increase_tree_size(T);
 	}
 
+
 }
+
 
 struct tree_node_t * tree_find_min(struct tree_node_t * curr) {
 	assert(curr);
